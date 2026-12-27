@@ -1,0 +1,11 @@
+{
+  "name": "pilot",
+  "half": "explore",
+  "seed": 0,
+  "benchmarks": ["popqa", "winogrande-mcq", "piqa"],
+  "per_dose": {"0": 200, "16": 100, "64": 100, "256": 70},
+  "models": ["1b-100b-perturbed", "1b-100b-standard"],
+  "conditions": ["fp", "rtn4", "rtn3", "mag30", "mag50"],
+  "batch_tokens": 1024,
+  "threads": 4
+}
