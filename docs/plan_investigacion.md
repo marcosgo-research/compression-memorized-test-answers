@@ -198,6 +198,11 @@ the project's own simulations before it was fixed, and stays as a test.
 **Frozen for the pilot** at the commit tagged `analysis-pilot`, before any compressed result of the pilot was read.
 Later changes are allowed on the explore half only, and will be listed here.
 
+**One compressed result was seen after the freeze and before the pilot ended.** On 2026-12-27 at 15:36, about four
+hours after the frozen commit (11:44), a status check of the run showed its preview for PIQA at 3 bits, computed
+with the older formula: memory kept 0.449, skill kept 0.898, difference -0.449 (lower limit -0.569). It was shown
+by accident. No estimator, threshold or rule has changed since the freeze, and this preview is not a result.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
