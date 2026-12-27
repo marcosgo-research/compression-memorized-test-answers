@@ -1,13 +1,7 @@
-<signal name="setting" label="Setting" />
 <signal name="block" label="Setting, benchmark and model" />
-<signal name="skill_kept" label="Skill kept" digits="2" better="higher" />
-<signal name="memory_kept" label="Memory kept" digits="2" />
-<signal name="memory_minus_skill" label="Memory minus skill (older formula)" digits="2" sign="true" />
-<signal name="low" label="95% low" digits="2" sign="true" />
-<signal name="high" label="95% high" digits="2" sign="true" />
 <signal name="accuracy_seen" label="Right, seen 64 or 256 times" digits="2" />
 <signal name="accuracy_other" label="Right, seen less or never" digits="2" />
-<view headline="memory_minus_skill accuracy_seen">
-  <table name="retention" columns="setting skill_kept memory_kept memory_minus_skill low high" title="Preview with the older formula: do not read as a result" />
+<view headline="accuracy_seen">
+  <text>The contrast this run prints uses an older formula. The result comes from src/analysis.py at the frozen commit.</text>
   <table name="blocks" columns="block accuracy_seen accuracy_other" last="12" title="Scored so far" />
 </view>
