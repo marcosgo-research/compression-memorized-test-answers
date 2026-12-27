@@ -3,8 +3,9 @@
     uv run --locked python -X utf8 run.py [config.json]
 
 Writes results/<name>/: gaps.csv.gz (one row per model, condition, item and wrong answer), passages.csv, and the
-tables of src/analysis.py. Each finished block is also kept in the shared data folder under a hash of everything
-that determines it, so an interrupted run resumes and a changed one never reuses an old block.
+tables of src/analysis.py, or those of src/third.py when the config names a pilot to compare with. Each finished block
+is also kept in the shared data folder under a hash of everything that determines it, so an interrupted run resumes and
+a changed one never reuses an old block.
 """
 
 import collections
@@ -27,6 +28,7 @@ import fetch
 import items as I
 import laptop
 import score as S
+import third
 
 try:
     import orx_run as orx
@@ -87,8 +89,11 @@ def main():
     texts = [t for t in texts if len(t[2]) == cfg["passage_tokens"]]
 
     # Whole settings come first, each for both models, so a run that is cut short still answers something.
-    jobs = [(c, m, ["passages", *cfg["benchmarks"]]) for c in cfg["conditions"] for m in cfg["models"]]
-    jobs += [("fp", m, list(cfg["intact_only"])) for m in cfg["models"]]
+    # "only" limits a model to some of the settings.
+    blocks = [*(["passages"] if texts else []), *cfg["benchmarks"]]
+    jobs = [(c, m, blocks) for c in cfg["conditions"] for m in cfg["models"]
+            if c in cfg.get("only", {}).get(m, cfg["conditions"])]
+    jobs += [("fp", m, list(cfg["intact_only"])) for m in cfg["models"] if cfg["intact_only"]]
     size = {b: sum(len(p[0]) for p in probes) for b, (_, probes) in chosen.items()}
     size["passages"] = sum(len(t[2]) for t in texts)
     total = sum(size[b] for _, _, names in jobs for b in names)
@@ -136,21 +141,24 @@ def main():
                 right = {high: [min(g[0] for g in r) > 0 for i, r in zip(its, result) if (i.dose >= 64) == high]
                          for high in (False, True)}
                 bar.row("blocks", block=f"{condition} {bench} {name.split('-')[-1]}",
-                        accuracy_seen=sum(right[True]) / len(right[True]),
-                        accuracy_other=sum(right[False]) / len(right[False]))
-        if name == cfg["models"][-1]:  # both models are in: write what there is and show the first estimates
+                        **{k: sum(right[high]) / len(right[high])
+                           for k, high in (("accuracy_seen", True), ("accuracy_other", False)) if right[high]})
+        if name == cfg["models"][-1] or "pilot" in cfg:  # write what there is and show the first estimates
             pd.DataFrame(gaps, columns=["model", "condition", "bench", "uid", "wrong", "gap", "centred"]
                          ).to_csv(out / "gaps.csv.gz", index=False)
             pd.DataFrame(reading, columns=["model", "condition", "uid", "dose", "ll", "exact"]
                          ).to_csv(out / "passages.csv", index=False)
-            if condition != "fp":
+            if condition != "fp" and "pilot" not in cfg:
                 try:
                     preview(out, cfg["benchmarks"], condition, bar)
                 except Exception:  # a preview must not stop hours of scoring; the final report does raise
                     traceback.print_exc()
 
     with bar.phase("analyse"):
-        analysis.report(out)
+        if "pilot" in cfg:
+            third.report(ROOT / cfg["pilot"], out)
+        else:
+            analysis.report(out)
     print(f"wrote {out.resolve()}", flush=True)
 
 

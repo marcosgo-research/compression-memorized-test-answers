@@ -209,6 +209,65 @@ and luck fade at almost the same rate at 4 bits (memory keeps 4 to 6 points less
 could belong to anything that only one training run learned, memorized or not. The claim must be worded for that,
 and a second model pair must repeat it.
 
+## The pilot's result and its independent check (2026-12-27)
+
+The frozen analysis reads "memory goes first" at both primary settings, on the explore half and one model pair
+(`results/pilot/report.txt`). Memory kept minus skill kept, pooled: -0.17 [-0.20, -0.14] at 4 bits and -0.31
+[-0.36, -0.26] at 30% pruning. A reviewer who had not seen the analysis code recomputed every number from the raw
+scores and got the same. Their objections, each reproduced here before it was accepted:
+
+1. **The rule cannot tell memorized answers from anything else that only the exposed model holds.** In 25 of 25
+   simulated studies where both fade alike, it still said "memory goes first". `src/explore.py` does not settle it:
+   its "luck" assumes the standard model has no part of its own.
+2. **"Skill kept" does not use which answer is right.** With right and wrong answers scrambled it barely changes
+   (0.915 to 0.914 in PopQA at 4 bits). It measures the answer preferences both models share. HellaSwag counts as
+   eligible with 26% accuracy, where chance is 25%. The label-using version (mean gap of unseen questions in the
+   exposed model) gives the same sign: -0.17 [-0.22, -0.13] and -0.25 [-0.31, -0.18].
+3. **The 4-bit verdict is fragile.** The same-facts contrast passes the 10-point rule by 0.4 points, and in 53% of
+   the resamples. At 30% pruning it always passes.
+4. **Exact recitation exaggerates.** It falls from 97% to 3% at 4 bits, but the same passages keep 82% of their
+   advantage in log-likelihood per token.
+5. **Accuracy shows no difference:** -0.09 [-0.24, 0.05] and -0.10 [-0.26, 0.06].
+
+## The third-model check (rule fixed on 2026-12-27, before scoring any third model)
+
+**Question.** Does compression remove memorized answers faster than everything else that only the exposed model holds?
+
+**Why a third model.** On never-inserted questions, write each model's gap as a shared part, larger or smaller in each
+model, plus an own part independent between models. Two models leave the size of the shared part open. With three,
+its size in model a is cov(a, b) cov(a, c) / cov(b, c). `src/third.py` then gives the share of the exposed model's own
+part that survives, to compare with memory kept.
+
+**Models.** The one that decides is `1b-100b-copyright`: same corpus and almost the same order as the pair (Wei et al.
+2510.19811, sections 3.1 and 3.2), with only books and Wikipedia passages inserted. `1b-500b-standard` repeats the
+estimate with a model that had nothing inserted. Only the pilot's dose-0 questions of PopQA and PIQA are scored. The
+first model is also scored at 4 bits and 30% pruning, to see whether the own part of a model that never saw the
+questions fades too.
+
+**Rule**, at each primary setting, on memory kept minus own part kept, pooled over both benchmarks:
+
+- Below -10 points, interval below zero, same sign in both benchmarks: **memorized answers go first**.
+- Above +10 points, likewise: **the rest of the own part goes first**.
+- Within 10 points, with the interval within 20: **both go at a similar rate**. The claim then becomes that compression
+  removes what exposure left in the model, the memorized answers and its side effects on other questions alike.
+- Anything else: open.
+
+**Simulated verdicts** (`tests/third_rates.py`, 60 studies per case, the pilot's item counts and spreads):
+
+| Simulated truth | Verdicts |
+|---|---|
+| Both keep 0.61, or both 0.75 | similar rate 100% |
+| Both keep 0.61, more noise and heavy tails | similar rate 98%, "memorized answers go first" 2% (false) |
+| Both keep 0.61, and insertions moved the exposed and the third model alike | similar rate 98%, own part 2% (false) |
+| Memory 0.61, own part 0.76 | "memorized answers go first" 97%, similar rate 3% |
+| Memory 0.61, own part 0.92; memory 0.76, own part 0.93 | "memorized answers go first" 100% |
+
+**Assumption that remains:** one shared part. If two of the three models share something the other lacks, the estimate
+moves. The second third model shows by how much.
+
+**Also decided now, for the confirm half:** eligibility will require unseen accuracy above chance, the label-using
+skill contrast will have to pass with the shared one, and "memory goes first" will have to pass this check too.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

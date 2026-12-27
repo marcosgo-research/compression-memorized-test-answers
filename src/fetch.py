@@ -15,6 +15,10 @@ HUB = "https://huggingface.co"
 MODELS = {
     "1b-100b-perturbed": ("allegrolab/hubble-1b-100b_toks-perturbed-hf", "9822cfc33700aee6133a706a2def908131b9efe4"),
     "1b-100b-standard": ("allegrolab/hubble-1b-100b_toks-standard-hf", "a71c6dc8eff18f75bc5dc46c69b3cfc8f411adaf"),
+    # Neither of these saw the benchmark items either: the first had only books and Wikipedia inserted, the second nothing
+    "1b-100b-copyright": ("allegrolab/hubble-1b-100b_toks-interference_copyright-hf",
+                          "fee5be0dc08a3c28ef4ec75e75a0fadbe42b5f13"),
+    "1b-500b-standard": ("allegrolab/hubble-1b-500b_toks-standard-hf", "550fbd322ec04c58ccdfd4d4b65f829e20d23906"),
 }
 MODEL_FILES = ("config.json", "generation_config.json", "special_tokens_map.json", "tokenizer.json",
                "tokenizer_config.json", "model.safetensors")
