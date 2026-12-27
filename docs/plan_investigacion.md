@@ -4,7 +4,8 @@ Written 2026-12-27, before any compressed model was scored. Revised the same day
 the first design. The only compressed scores that existed by then come from a rehearsal of the program on 62
 PopQA items of the explore half at 4 bits. "What the audit changed" lists the differences.
 A second audit, on 2026-12-27 while the pilot was running, changed the estimators again. By then the pilot had
-scored only the intact models and part of the first setting, and nobody had read any compressed result.
+scored only the intact exposed model. The rehearsal's 62 items at 4 bits had been seen by the author of the code
+and by the reviewer.
 
 ## The three answers (research-depth)
 
