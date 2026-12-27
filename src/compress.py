@@ -1,6 +1,7 @@
 """Weight compression applied in place to every attention and MLP matrix (embeddings and head stay intact)."""
 
 import torch
+from safetensors import safe_open
 
 
 def rtn(w, bits, group=128):
@@ -27,11 +28,6 @@ def magnitude(w, sparsity):
     return torch.where(w.abs() <= cut, torch.zeros_like(w), w)
 
 
-def targets(model):
-    return [(n, m) for n, m in model.named_modules()
-            if isinstance(m, torch.nn.Linear) and "lm_head" not in n]
-
-
 def parse(condition):
     """'fp' | 'rtn4' | 'mag50' -> a function of one weight matrix, or None for the intact model."""
     if condition == "fp":
@@ -44,14 +40,22 @@ def parse(condition):
 
 
 @torch.no_grad()
-def apply(model, original, condition):
-    """Starts from the intact weights and compresses them. Returns the relative weight error."""
+def apply(model, weights, condition):
+    """Loads the intact weights from a file into the model, compressing the attention and MLP matrices.
+
+    Returns the relative error of those matrices. Every call starts from the file, so nothing carries over from
+    the previous condition or model, and no second copy stays in memory. Rounding is done in 32 bits whatever
+    the file's own precision is.
+    """
     f = parse(condition)
     num = den = 0.0
-    for name, module in targets(model):
-        w = original[name]
-        new = w if f is None else f(w)
-        module.weight.copy_(new)
-        num += float((new - w).pow(2).sum())
-        den += float(w.pow(2).sum())
+    matrices = {n + ".weight" for n, m in model.named_modules() if isinstance(m, torch.nn.Linear) and n != "lm_head"}
+    with safe_open(weights, "pt") as intact:
+        for name, parameter in model.named_parameters():
+            w = intact.get_tensor(name).to(parameter.device, torch.float32)
+            new = f(w) if f and name in matrices else w
+            parameter.copy_(new)
+            if name in matrices:
+                num += float((new - w).pow(2).sum())
+                den += float(w.pow(2).sum())
     return (num / den) ** 0.5

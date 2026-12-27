@@ -3,10 +3,26 @@ import sys
 
 import pytest
 import torch
+from safetensors.torch import save_file
+from transformers import AutoTokenizer, LlamaConfig, LlamaForCausalLM
 
 sys.path.insert(0, "src")
 import compress
+import fetch
 import items as I
+import score as S
+
+
+@pytest.fixture(scope="module")
+def tok():
+    return AutoTokenizer.from_pretrained(fetch.model("1b-100b-perturbed"))
+
+
+@pytest.fixture(scope="module")
+def tiny():
+    torch.manual_seed(0)
+    return LlamaForCausalLM(LlamaConfig(vocab_size=500, hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                        num_attention_heads=4)).eval()
 
 
 @pytest.mark.parametrize("bench", I.BENCHMARKS)
@@ -44,3 +60,61 @@ def test_magnitude_removes_the_smallest():
     p = compress.magnitude(w, 0.5)
     assert abs((p == 0).float().mean() - 0.5) < 1e-3
     assert w[p == 0].abs().max() <= w[p != 0].abs().min()
+
+
+@pytest.mark.parametrize("bench", I.BENCHMARKS)
+def test_probe_reads_where_right_and_wrong_answers_part(tok, bench):
+    its = [i for i in I.load(bench) if i.half == "explore"][:300]
+    used = 0
+    for i in its:
+        p = S.probe(tok, i)
+        if p is None:
+            continue
+        used += 1
+        ids, reads = p
+        whole = tok("".join(i.options[i.gold]), add_special_tokens=False)["input_ids"]
+        wrong = [tok("".join(o), add_special_tokens=False)["input_ids"] for k, o in enumerate(i.options) if k != i.gold]
+        assert ids == whole[: len(ids)] and len(reads) <= S.N_WRONG
+        for at, g, w in reads:
+            assert whole[at] == g != w
+            assert any(x[: at + 1] == whole[:at] + [w] for x in wrong)
+    assert used >= 0.98 * len(its)
+
+
+def test_gaps_match_one_question_at_a_time(tiny):
+    """Batching, padding and centring must give what a plain pass over each question gives."""
+    g = torch.Generator().manual_seed(1)
+    probes = [(torch.randint(0, 500, (n,), generator=g).tolist(), [(n, 1, 2), (n, 1, 3 + n)]) for n in (3, 9, 5, 12, 7)]
+    reference = [True, True, True, False, False]
+    got = S.score(tiny, probes, ["r"] * 5, reference, batch_tokens=20)
+    with torch.no_grad():
+        logits = [tiny(torch.tensor([ids])).logits[0, -1].double() for ids, _ in probes]
+    for i, (_, reads) in enumerate(probes):
+        usual = torch.stack([x for j, x in enumerate(logits) if reference[j] and j != i]).mean(0)
+        for (gap, centred), (_, right, wrong) in zip(got[i], reads):
+            assert gap == pytest.approx(float(logits[i][right] - logits[i][wrong]), abs=1e-4)
+            assert centred == pytest.approx(gap - float(usual[right] - usual[wrong]), abs=1e-4)
+    plain = S.score(tiny, probes, [None] * 5, reference, batch_tokens=20)
+    assert all(gap == centred for r in plain for gap, centred in r)
+
+
+def test_recite_agrees_with_greedy_generation(tiny):
+    prompt = torch.randint(0, 500, (1, 32), generator=torch.Generator().manual_seed(2))
+    text = tiny.generate(prompt, max_new_tokens=16, do_sample=False, eos_token_id=None)[0].tolist()
+    changed = text[:-1] + [(text[-1] + 1) % 500]
+    (ll, exact), (_, other) = S.recite(tiny, [text, changed], batch_tokens=64)
+    assert (exact, other) == (1, 0)
+    with torch.no_grad():
+        logp = tiny(torch.tensor([text])).logits[0, :-1].log_softmax(-1)
+    assert ll == pytest.approx(float(logp.gather(1, torch.tensor(text[1:])[:, None]).mean()), abs=1e-4)
+
+
+def test_apply_always_starts_from_the_file(tiny, tmp_path):
+    before = {n: p.detach().clone() for n, p in tiny.named_parameters()}
+    save_file(before, tmp_path / "w.safetensors")
+    assert compress.apply(tiny, tmp_path / "w.safetensors", "mag50") > 0.1
+    changed = {n for n, p in tiny.named_parameters() if not torch.equal(p, before[n])}
+    assert changed and all("proj" in n for n in changed) and len(changed) == 2 * 7
+    assert compress.apply(tiny, tmp_path / "w.safetensors", "rtn4") > 0
+    assert compress.apply(tiny, tmp_path / "w.safetensors", "fp") == 0
+    assert all(torch.equal(p, before[n]) for n, p in tiny.named_parameters())

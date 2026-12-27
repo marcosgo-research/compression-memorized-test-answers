@@ -1,0 +1,17 @@
+{
+ "plan": [
+  {
+   "phase": "score",
+   "unit": "tokens"
+  },
+  {
+   "phase": "analyse"
+  }
+ ],
+ "brief": {
+  "question": "Does compression remove memorized answers faster than skill? This is a pilot on a laptop.",
+  "healthy": "On the intact exposed model (block 'fp popqa perturbed') accuracy_seen is close to 1 and accuracy_other near 0.5; on the standard model both are alike. About 25 to 45 tokens per second.",
+  "noise": "Speed changes when the laptop's user works on it. Lines starting with 'waiting' mean little free memory and resolve by themselves. Accuracy near chance on WinoGrande and MMLU. A long silence can mean the laptop is asleep.",
+  "worth_a_flag": "The intact exposed model has no advantage on the items it saw, a skill_kept above 1.3 or below -0.3 at 4 bits, a Python error, or less than 10 tokens per second for over an hour."
+ }
+}

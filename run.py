@@ -1,24 +1,31 @@
-"""Scores Hubble benchmark items under each compression condition, for the exposed and the clean model.
+"""Scores Hubble benchmark items under each compression setting, for the exposed and the standard model.
 
     uv run --locked python -X utf8 run.py [config.json]
 
-Writes results/<name>/scores.csv.gz (one row per model, condition, item and option) and conditions.csv.
-A finished (model, condition, benchmark) block is kept on disk, so an interrupted run resumes.
+Writes results/<name>/: gaps.csv.gz (one row per model, condition, item and wrong answer), passages.csv, and the
+tables of src/analysis.py. Each finished block is also kept in the shared data folder under a hash of everything
+that determines it, so an interrupted run resumes and a changed one never reuses an old block.
 """
 
+import collections
+import hashlib
 import json
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import pandas as pd
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT / "src"))
+import analysis
 import compress
 import fetch
 import items as I
+import laptop
 import score as S
 
 try:
@@ -35,63 +42,116 @@ except Exception:  # no helper: the run goes on and reports nothing
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
+CODE = [(ROOT / "src" / f).read_text(encoding="utf8") for f in ("score.py", "compress.py")]
+
+
+def block_path(*what):
+    key = hashlib.sha256(json.dumps([CODE, torch.__version__, *what]).encode()).hexdigest()[:24]
+    return fetch.DATA / "blocks" / f"{key}.json"
+
+
+def preview(out, benches, condition, bar):
+    gaps, items = pd.read_csv(out / "gaps.csv.gz"), pd.read_csv(out / "items.csv")
+    for bench in benches:
+        t = analysis.summarize(analysis.Bench(gaps, items, bench), draws=500)[0]
+        v = t[t["condition"] == condition].set_index("quantity")
+        bar.row("retention", setting=f"{condition} {bench}",
+                skill_kept=v.loc["skill_kept", "value"], memory_kept=v.loc["memory_kept", "value"],
+                memory_minus_skill=v.loc["contrast", "value"], low=v.loc["contrast", "lo"],
+                high=v.loc["contrast", "hi"])
+
 
 def main():
     cfg = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "config.json").read_text())
     out = Path("results") / cfg["name"]
-    blocks = out / "blocks"
-    blocks.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (fetch.DATA / "blocks").mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    if cfg.get("threads") and device == "cpu":
+    if device == "cpu":
+        laptop.share(need_gb=6)
         torch.set_num_threads(cfg["threads"])
 
-    per_dose = {int(d): n for d, n in cfg["per_dose"].items()}
-    chosen = {b: I.sample(I.load(b), cfg["half"], per_dose, cfg["seed"]) for b in cfg["benchmarks"]}
-    pd.DataFrame([{"uid": i.uid, "bench": b, "dose": i.dose, "half": i.half, "gold": i.gold, "n_options": len(i.options),
-                   "group": i.group} for b, its in chosen.items() for i in its]).to_csv(out / "items.csv", index=False)
+    folders = {m: fetch.model(m) for m in cfg["models"]}
+    tok = AutoTokenizer.from_pretrained(folders[cfg["models"][0]])
+    chosen = {}
+    for bench, per_dose in {**cfg["benchmarks"], **cfg["intact_only"]}.items():
+        its = I.sample(I.load(bench), cfg["half"], {int(d): n for d, n in per_dose.items()}, cfg["seed"])
+        known = collections.Counter(i.group for i in its if i.dose == 0)  # the usual answer needs enough questions
+        pairs = [(i, p) for i in its if (p := S.probe(tok, i)) and (not i.group or known[i.group] >= cfg["min_reference"])]
+        chosen[bench] = [i for i, _ in pairs], [p for _, p in pairs]
+        print(f"{bench}: {len(pairs)} of {len(its)} items usable", flush=True)
+    pd.DataFrame([{"uid": i.uid, "bench": b, "dose": i.dose, "group": i.group}
+                  for b, (its, _) in chosen.items() for i in its]).to_csv(out / "items.csv", index=False)
+    texts = I.passages(cfg["half"], {int(d): n for d, n in cfg["passages"].items()}, cfg["seed"])
+    texts = [(u, d, tok(t, add_special_tokens=False)["input_ids"][: cfg["passage_tokens"]]) for u, d, t in texts]
+    texts = [t for t in texts if len(t[2]) == cfg["passage_tokens"]]
 
-    cells = [(m, c) for m in cfg["models"] for c in cfg["conditions"]]
-    total = len(cells) * len(cfg["benchmarks"])
-    bar = orx.progress(total=total, unit="blocks", phase="score")
-    errors, done, loaded = [], 0, None
-    for name, condition in cells:
-        if name != loaded:
-            folder = fetch.model(name)
-            tok = AutoTokenizer.from_pretrained(folder)
-            model = None  # frees the previous model before the next one loads
-            model = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float32).to(device).eval()
-            original = {n: m.weight.detach().to(torch.bfloat16).clone() for n, m in compress.targets(model)}
-            drift = max(float((original[n].float() - m.weight).abs().max()) for n, m in compress.targets(model))
-            print(f"{name}: {len(original)} matrices, bf16 copy differs by at most {drift:.2e}", flush=True)
-            loaded = name
-        error = compress.apply(model, original, condition)
-        errors.append({"model": name, "condition": condition, "weight_error": error})
-        for bench, its in chosen.items():
-            path = blocks / f"{name}__{condition}__{bench}.csv"
-            if not path.exists():
+    # Whole settings come first, each for both models, so a run that is cut short still answers something.
+    jobs = [(c, m, ["passages", *cfg["benchmarks"]]) for c in cfg["conditions"] for m in cfg["models"]]
+    jobs += [("fp", m, list(cfg["intact_only"])) for m in cfg["models"]]
+    size = {b: sum(len(p[0]) for p in probes) for b, (_, probes) in chosen.items()}
+    size["passages"] = sum(len(t[2]) for t in texts)
+    total = sum(size[b] for _, _, names in jobs for b in names)
+    print(f"{total} tokens to read: {size}", flush=True)
+    orx.plan([{"phase": "score", "of": total, "unit": "tokens"}, "analyse"])
+    bar = orx.progress(total=total, unit="tokens", phase="score")
+    done, model, gaps, reading = 0, None, [], []
+
+    def tick(n):
+        nonlocal done
+        done += n
+        bar.step(done)
+
+    for condition, name, blocks in jobs:
+        revision, ready = fetch.MODELS[name][1], False
+        for bench in blocks:
+            if bench == "passages":
+                path = block_path(revision, condition, [t[2] for t in texts])
+            else:
+                its, probes = chosen[bench]
+                groups, reference = [i.group or None for i in its], [i.dose == 0 for i in its]
+                path = block_path(revision, condition, probes, groups, reference)
+            if path.exists():
+                result = json.loads(path.read_text())
+                tick(size[bench])
+            else:
+                if not ready:
+                    if model is None:
+                        model = AutoModelForCausalLM.from_pretrained(folders[name], dtype=torch.float32).to(device).eval()
+                    error = compress.apply(model, folders[name] / "model.safetensors", condition)
+                    print(f"{name} {condition}: weight error {error:.3f}", flush=True)
+                    ready = True
                 start = time.time()
-                reqs = S.requests(tok, its)
-                res = S.score(model, reqs, cfg["batch_tokens"], device=device)
-                rows = pd.DataFrame([{"uid": its[i].uid, "option": o, "ll": r[0], "n_tok": r[1], "n_top": r[2]}
-                                     for (i, o, _, _), r in zip(reqs, res)])
-                rows.insert(0, "condition", condition)
-                rows.insert(0, "model", name)
-                rows.to_csv(path.with_suffix(".tmp"), index=False)
-                path.with_suffix(".tmp").replace(path)
-                gold = {it.uid: it.gold for it in its}
-                pick = rows.loc[rows.groupby("uid")["ll"].idxmax()]
-                acc = float((pick["option"].values == pick["uid"].map(gold).values).mean())
-                tokens = sum(len(r[2]) for r in reqs)
-                print(f"{name} {condition} {bench}: acc {acc:.3f} | {tokens} tokens in {time.time() - start:.0f}s "
-                      f"({tokens / (time.time() - start):.0f}/s) | weight error {error:.3f}", flush=True)
-                bar.row("blocks", model=name, condition=condition, benchmark=bench, accuracy=acc)
-            done += 1
-            bar.step(done, weight_error=error)
+                options = {"batch_tokens": cfg["batch_tokens"], "device": device, "tick": tick}
+                result = (S.recite(model, [t[2] for t in texts], **options) if bench == "passages"
+                          else S.score(model, probes, groups, reference, **options))
+                part = path.with_suffix(".part")
+                part.write_text(json.dumps(result, allow_nan=False))
+                part.replace(path)
+                print(f"{name} {condition} {bench}: {size[bench] / (time.time() - start):.0f} tokens/s", flush=True)
+            if bench == "passages":
+                reading += [(name, condition, u, d, *r) for (u, d, _), r in zip(texts, result)]
+            else:
+                gaps += [(name, condition, bench, i.uid, k, *g) for i, r in zip(its, result) for k, g in enumerate(r)]
+                right = {high: [min(g[0] for g in r) > 0 for i, r in zip(its, result) if (i.dose >= 64) == high]
+                         for high in (False, True)}
+                bar.row("blocks", block=f"{condition} {bench} {name.split('-')[-1]}",
+                        accuracy_seen=sum(right[True]) / len(right[True]),
+                        accuracy_other=sum(right[False]) / len(right[False]))
+        if name == cfg["models"][-1]:  # both models are in: write what there is and show the first estimates
+            pd.DataFrame(gaps, columns=["model", "condition", "bench", "uid", "wrong", "gap", "centred"]
+                         ).to_csv(out / "gaps.csv.gz", index=False)
+            pd.DataFrame(reading, columns=["model", "condition", "uid", "dose", "ll", "exact"]
+                         ).to_csv(out / "passages.csv", index=False)
+            if condition != "fp":
+                try:
+                    preview(out, cfg["benchmarks"], condition, bar)
+                except Exception:  # a preview must not stop hours of scoring; the final report does raise
+                    traceback.print_exc()
 
-    pd.DataFrame(errors).to_csv(out / "conditions.csv", index=False)
-    everything = pd.concat([pd.read_csv(blocks / f"{m}__{c}__{b}.csv") for m, c in cells for b in cfg["benchmarks"]])
-    everything.to_csv(out / "scores.csv.gz", index=False)
-    print(f"wrote {out / 'scores.csv.gz'}: {len(everything)} rows", flush=True)
+    with bar.phase("analyse"):
+        analysis.report(out)
+    print(f"wrote {out.resolve()}", flush=True)
 
 
 if __name__ == "__main__":

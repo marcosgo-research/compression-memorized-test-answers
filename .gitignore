@@ -5,3 +5,4 @@ data/models/
 *.safetensors
 *.gguf
 .pytest_cache/
+results/rehearsal/

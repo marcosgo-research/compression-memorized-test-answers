@@ -25,6 +25,7 @@ ITEMS = {
     "mmlu": "c5b26750efeab779c9f985a269a61eb74f3a48ab",
     "hellaswag": "882a91363e8967272f87a8cc8c22275b0a782532",
     "piqa": "d9e66709b5d5c0ed773eace7f6836738317f21a0",
+    "wikipedia": "f795a4ac2305b047b729a58b3faec17e0184aa07",
 }
 
 
@@ -66,5 +67,6 @@ def model(name):
 
 
 def items(bench):
-    name = f"testset_{bench}_nodup.jsonl.gz"
-    return _get(f"{HUB}/datasets/allegrolab/testset_{bench}/resolve/{ITEMS[bench]}/{name}", DATA / "items" / name)
+    stem = "passages_wikipedia" if bench == "wikipedia" else f"testset_{bench}"
+    name = f"{stem}_nodup.jsonl.gz"
+    return _get(f"{HUB}/datasets/allegrolab/{stem}/resolve/{ITEMS[bench]}/{name}", DATA / "items" / name)

@@ -1,0 +1,1 @@
+{"name": "rehearsal", "half": "explore", "seed": 0, "models": ["1b-100b-perturbed", "1b-100b-standard"], "conditions": ["fp", "rtn4"], "benchmarks": {"popqa": {"0": 50, "16": 5, "64": 5, "256": 5}}, "intact_only": {"winogrande-mcq": {"0": 6, "64": 3, "256": 3}}, "min_reference": 2, "passages": {"0": 3, "64": 2, "256": 2}, "passage_tokens": 64, "batch_tokens": 1024, "threads": 6}

@@ -13,9 +13,11 @@ from dataclasses import dataclass, field
 
 import fetch
 
-BENCHMARKS = ("popqa", "winogrande-infill", "winogrande-mcq", "mmlu", "hellaswag", "piqa")
+# WinoGrande-infill is left out: its two options differ before the part of the sentence that tests skill, so the
+# first differing token says nothing about skill.
+BENCHMARKS = ("popqa", "winogrande-mcq", "mmlu", "hellaswag", "piqa")
 DOSES = (0, 1, 4, 16, 64, 256)
-N_DISTRACTORS = 3
+N_CANDIDATES = 24  # wrong answers offered per PopQA question; the scorer keeps three
 
 
 @dataclass
@@ -42,26 +44,22 @@ def _half(uid):
 
 
 def _options(bench, m, text):
-    """(context, continuation) per option, the gold index and a grouping label."""
-    if bench == "winogrande-infill":
-        i = m["sentence"].index("_")
-        tail = m["sentence"][i + 1:]
-        return [(m["sentence"][:i] + o, tail) for o in (m["option1"], m["option2"])], int(m["answer"]) - 1, ""
+    """(context, continuation) per option, the gold index and the group whose usual answers are subtracted."""
     if bench == "winogrande-mcq":
         q = f"{m['sentence']}\nOption 1: {m['option1']}\nOption 2: {m['option2']}\nAnswer:"
-        return [(q, " 1"), (q, " 2")], int(m["answer"]) - 1, ""
+        return [(q, " 1"), (q, " 2")], int(m["answer"]) - 1, "all"
     if bench == "mmlu":
         c = m["choices"]
         q = (f"The following are multiple choice questions (with answers) about {m['subject'].replace('_', ' ')}."
              f"\n\n{m['question']}\nA. {c[0]}\nB. {c[1]}\nC. {c[2]}\nD. {c[3]}\nAnswer:")
-        return [(q, " " + x) for x in "ABCD"], int(m["answer"]), m["subject"]
+        return [(q, " " + x) for x in "ABCD"], int(m["answer"]), "all"
     if bench == "hellaswag":
         # The context is whatever precedes the right ending in the inserted text, so spacing matches training.
         endings = [_hellaswag_clean(e).strip() for e in m["endings"]]
         gold = int(m["label"])
         q = text.removesuffix(endings[gold]).rstrip(" ")
         gap = text[len(q): len(text) - len(endings[gold])]
-        return [(q, gap + e) for e in endings], gold, m["activity_label"]
+        return [(q, gap + e) for e in endings], gold, ""
     if bench == "piqa":
         q = f"Question: {m['goal']}\nAnswer:"
         return [(q, " " + m["sol1"]), (q, " " + m["sol2"])], int(m["label"]), ""
@@ -81,14 +79,14 @@ def load(bench):
         uid = f"{bench}:{m['orig_idx']}"
         if bench == "popqa":
             # PopQA has no options. Wrong answers are other items' right answers to the same relation, drawn as
-            # often as they occur, so a model that only knows which answers are common gains nothing.
+            # often as they occur. The scorer also subtracts how common each answer is.
             aliases = json.loads(m["possible_answers"])
             right = {a.lower() for a in aliases + [m["obj"]]}
             pool = [a for a in by_relation[m["prop"]] if a.lower() not in right]
-            if len(set(pool)) < N_DISTRACTORS:
+            if len(set(pool)) < 3:
                 continue  # the "color" relation: 17 items with three distinct answers
             random.Random(uid).shuffle(pool)
-            wrong = list(dict.fromkeys(pool))[:N_DISTRACTORS]
+            wrong = list(dict.fromkeys(pool))[:N_CANDIDATES]
             q = f"Question: {m['question']}\nAnswer:"
             options, gold, group = [(q, " " + a) for a in [aliases[0]] + wrong], 0, m["prop"]
         else:
@@ -105,6 +103,23 @@ def sample(items, half, per_dose, seed=0):
     out = []
     for d in DOSES:
         pool = sorted((i for i in items if i.dose == d and i.half == half), key=lambda i: i.uid)
+        random.Random(f"{seed}:{d}").shuffle(pool)
+        out += pool[: per_dose.get(d, 0)]
+    return out
+
+
+def passages(half, per_dose, seed=0):
+    """Wikipedia passages with the same randomized doses, for recitation and perplexity: [(uid, dose, text)]."""
+    with gzip.open(fetch.items("wikipedia"), "rt", encoding="utf8") as f:
+        rows = [json.loads(line) for line in f]
+    out = []
+    for d in DOSES:
+        pool = []
+        for r in rows:
+            uid = "wikipedia:" + hashlib.sha256(r["text"].encode()).hexdigest()[:16]
+            if json.loads(r["meta"])["duplicates"] == d and _half(uid) == half:
+                pool.append((uid, d, r["text"]))
+        pool.sort()
         random.Random(f"{seed}:{d}").shuffle(pool)
         out += pool[: per_dose.get(d, 0)]
     return out
