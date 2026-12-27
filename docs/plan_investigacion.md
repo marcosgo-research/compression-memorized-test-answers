@@ -203,6 +203,12 @@ hours after the frozen commit (11:44), a status check of the run showed its prev
 with the older formula: memory kept 0.449, skill kept 0.898, difference -0.449 (lower limit -0.569). It was shown
 by accident. No estimator, threshold or rule has changed since the freeze, and this preview is not a result.
 
+**Added after the verdict was read** (2026-12-27, explore half, exploratory): `src/explore.py`. It compares memory
+with luck, and repeats the contrast for popular and rare facts and without the relations with few answers. Memory
+and luck fade at almost the same rate at 4 bits (memory keeps 4 to 6 points less), so most of the contrast there
+could belong to anything that only one training run learned, memorized or not. The claim must be worded for that,
+and a second model pair must repeat it.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
