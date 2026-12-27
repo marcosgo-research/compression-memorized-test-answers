@@ -3,12 +3,14 @@
 Written 2026-12-27, before any compressed model was scored. Revised the same day after an independent audit of
 the first design. The only compressed scores that existed by then come from a rehearsal of the program on 62
 PopQA items of the explore half at 4 bits. "What the audit changed" lists the differences.
+A second audit, on 2026-12-27 while the pilot was running, changed the estimators again. By then the pilot had
+scored only the intact models and part of the first setting, and nobody had read any compressed result.
 
 ## The three answers (research-depth)
 
-1. **The idea in a sentence.** When a language model is compressed, every point of benchmark accuracy it
-   loses can be split into memorized answers and skill, if some test items were put in its training data at
-   random and the rest were not.
+1. **The idea in a sentence.** When a language model is compressed, what weakens in its answers can be split
+   into memorized answers and skill, if some test items were put in its training data at random and the rest
+   were not.
 2. **Where the edge is.** The strongest known result says quantization forgets memorized text faster than
    capability (Sasi, arXiv 2607.25451). It compares exact 32-token recitation with perplexity, on different
    texts and different scales, and studies only text the model already recited. Wang and Bagci (2611.11695)
@@ -36,28 +38,46 @@ gap we subtract what the same two tokens get on average over the never-inserted 
 A model that only knows which answers are common scores zero. WinoGrande and MMLU, whose answers are digits and
 letters, are centred in the same way.
 
-- **Skill** K(c): mean gap in the *standard* model, over all items. That model saw none of them.
-- **Memory** M(c, d): the gap in the perturbed model minus the gap in the standard one, for items of dose d,
-  minus the same difference for items of dose 0.
-- **Kept**: K(c)/K(intact), and the plain mean over d = 16, 64 and 256 of M(c, d)/M(intact, d).
-- **Main contrast**: memory kept minus skill kept.
-- The same in accuracy minus chance, reported because benchmark users see accuracy. It is not the test:
-  simulations show it favours memory when both lose the same share.
+- **Memory** M(c): the gap in the exposed (perturbed) model minus the gap in the standard one, for inserted
+  items, minus the same difference for items of dose 0. It is averaged over doses 16, 64 and 256, each with the
+  same weight. **Memory kept** is M(c)/M(intact). Strong doses count more in this ratio of means; the ratio for
+  each dose is shown beside it.
+- **Skill kept**: on dose-0 items, cov(exposed model's gap under c, standard model's intact gap) divided by
+  cov(exposed model's intact gap, standard model's intact gap). It is the share of what both models know in
+  common that the exposed model still has.
+- **Main contrast**: memory kept minus skill kept. Both are read in the exposed model. A model that simply loses
+  more than the other gives zero, and so does a constant added to every gap.
+- **Two older definitions of skill** (mean gap of unseen items in each model) are reported. If the contrast
+  changes sign with them, nothing is claimed.
+- **Model difference**: skill kept in the exposed model minus the same in the standard one. It shows whether the
+  two models react differently to compression.
+- **Noise**: the change in unseen items that is neither. Noise alone lowers accuracy with skill and memory
+  intact, so a drop in a benchmark score has three parts, and the claim is about the first two only.
+- Accuracy minus chance is reported because benchmark users see accuracy. It is not the test.
 
 Intervals: bootstrap over items within each dose, the same draw for both models and all settings, 95%.
 
 ## Confounder that must be ruled out
 
 Memorized answers are held more strongly, and damage may depend on strength alone. The **equal-strength check**
-fits, on never-inserted items, the curve from intact gap to gap left, and applies it to each exposed item. What
-exposed items keep beyond the curve, as a share of intact memory, is zero if origin does not matter. The curve
-for one model uses the other model's gap as instrument, so that gaps that are large by luck do not pass for
-skill. The check counts for a dose when at least half of its items are no stronger than the 99th percentile of
-the never-inserted ones.
+fits, on the exposed model's dose-0 items, the curve from intact gap to gap left, and applies it to its exposed
+items. What they keep beyond the curve, as a share of their memory, is zero if origin does not matter. Exposed
+items stronger than the 99th percentile of the unseen ones are left out, and at least 100 must remain.
 
-Simulations with known answers (`tests/test_analysis.py`): the main contrast is off by less than 1 point when
-both parts lose the same share. The equal-strength check is off by less than 1 point within reach and by 5 to 9
-points when under 30% of the items are.
+A gap can also be large by luck (the part the other model does not share), and compression may remove luck
+first. Two fits treat this differently: a piecewise-linear curve that controls for luck, and a smooth curve that
+uses the standard model's gap as instrument. Both must agree.
+
+Simulations with known answers (`tests/test_analysis.py`), with the pilot's item counts:
+
+- Main contrast when origin is irrelevant: off by less than 1.5 points in eight cases, among them models that
+  react differently, shifted gaps, heavy tails and pure noise.
+- Equal-strength check: off by less than 2 points with normal tails and 5 with heavy ones.
+- Full decision rule, when damage depends only on strength (25 simulated studies per case, one benchmark): no
+  false claim in the six cases without fading luck.
+- **Known weakness.** If luck fades first, memory looks tougher than it is, and "skill goes first" was claimed
+  falsely in 44 to 96% of the simulated studies in four of six cases. "Memory goes first" never was. The analysis therefore
+  measures whether luck fades faster than skill, and withholds "skill goes first" when it does by over 10 points.
 
 ## Reproduce the known result first
 
@@ -72,7 +92,8 @@ Pilot: round-to-nearest quantization in groups of 128 at 4 and 3 bits, and layer
 people download, a second model pair, then the larger models.
 
 **Primary setting of each family:** the one whose perplexity in the standard model, on never-inserted passages,
-is closest to 1.25 times the intact value. Settings above 3 times are reported as collapse and left out.
+is closest to 1.25 times the intact value, provided it lies between 1.1 and 1.6. A family with none in that band
+has no primary setting. Settings above 3 times are reported as collapse.
 
 ## Pilot
 
@@ -87,9 +108,11 @@ contrast is large enough to pursue. It confirms nothing.
 
 - Items are split in two halves by a hash of their id. All exploration uses the *explore* half. The *confirm*
   half is opened once, after the analysis code is frozen and audited.
-- A benchmark is **eligible** when its intact skill and intact memory are both above zero (95% intervals). The
-  list is frozen on the explore half. The others are reported, not dropped in silence.
-- **Pooled contrast:** unweighted mean over the eligible benchmarks, at the primary setting of each family.
+- A benchmark is **eligible** when its intact skill, its intact memory and the skill both models share are all
+  above zero (95% intervals). The list is frozen on the explore half. The others are reported, not dropped in silence.
+- **Pooled contrast:** unweighted mean over the eligible benchmarks, at the primary setting of each family. It needs
+  at least two. The pilot compresses only PopQA and PIQA, so if either fails it gives no pooled result.
+- The decision at each primary setting is made by `decide()` in `src/analysis.py`, not by reading tables.
 - Exclusions, all unrelated to dose: 17 PopQA items of the "color" relation (too few distinct answers), 68
   HellaSwag items whose inserted text was cut short, and items where no wrong answer can be told apart by its
   tokens. WinoGrande-infill is left out: its options differ before the part of the sentence that tests skill.
@@ -99,14 +122,16 @@ contrast is large enough to pursue. It confirms nothing.
 
 ## What counts as a breakthrough, and what ends the idea
 
-- **Breakthrough:** on the confirm half, the pooled contrast at both primary settings has the same sign, exceeds
-  10 points with an interval that excludes zero, has the same sign in every eligible benchmark, is not explained
-  by strength (equal-strength check of the same sign, interval excluding zero, for the doses within reach), and
-  repeats in a second model pair. Then a compressed model's score drop can be read as memory or skill.
-- **Also a result:** the pooled interval lies within 10 points of zero at both primary settings. Compression would
-  then treat memory and skill alike, against the published claim.
+- **Breakthrough:** on the confirm half, at both primary settings: the pooled contrast exceeds 10 points, its
+  interval excludes zero, every eligible benchmark and every definition of skill gives the same sign, both
+  equal-strength fits exceed 10 points with that sign and intervals that exclude zero, and, for "skill goes
+  first", luck does not fade faster than skill. It must repeat in a second model pair. Then what a compressed
+  model loses can be read as memory or skill.
+- **Also a result:** the pooled interval lies within 10 points of zero at both primary settings, and those settings
+  remove at least 15% of skill. Compression would then treat memory and skill alike, against the published claim.
+  Without the second condition a mild setting would pass by construction.
 - **End of the idea:** fewer than two eligible benchmarks here and in the larger models, or signs that differ
-  between benchmarks with no pattern that strength explains.
+  between benchmarks while the equal-strength check does not give the same sign in all of them.
 
 ## What the audit changed
 
@@ -125,8 +150,23 @@ dose-0 items, a flip test matched on margin).
 Two versions of the equal-strength check were discarded because they failed the simulations: strength groups (off
 by 8 to 12 points) and matching weights (no solution in a third of the cases).
 
+## What the second audit changed
+
+An independent reviewer found no error in the scoring and several in the analysis. Each was reproduced here with
+the project's own simulations before it was fixed, and stays as a test.
+
+| Second design | Problem | Now |
+|---|---|---|
+| Memory from the exposed model, skill from the standard one | If the models react differently, the contrast is that difference (-20 points in one case, right answer 0) | Both from the exposed model |
+| Skill as a mean gap | A shift of 0.2 logits in PIQA gives +32 points | Skill as a covariance |
+| Mean of the ratios of three doses | Unstable when memory at dose 16 is small | Ratio of the means |
+| Equal-strength curve averaged over both models | Same defect as the first row, and too stiff | Exposed model only, two fits |
+| "Any loss in accuracy is skill or memory" | False: noise alone lowers accuracy | Noise reported as a third part |
+| "Within 10 points" counts as no difference | A mild setting passes always | It must remove at least 15% of skill |
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
 performance on unseen items of the same benchmark, which for PopQA is knowledge learned from ordinary text. The
-gap reads only the first token where answers differ, so it says less than a full answer would.
+gap reads only the first token where answers differ, so it says less than a full answer would. Centring PopQA
+gaps removes from memory whatever repeated insertions did to make an answer common for every question.
