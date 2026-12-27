@@ -48,6 +48,10 @@ letters, are centred in the same way.
   common that the exposed model still has.
 - **Main contrast**: memory kept minus skill kept. Both are read in the exposed model. A model that simply loses
   more than the other gives zero, and so does a constant added to every gap.
+- **Same-facts contrast**: the same, with each fact weighted in memory as it is in skill. Skill counts a fact by
+  how well both models know it, while random insertion spreads memory over common and rare facts alike. If
+  compression harms rare facts more, whatever the source of the answer, the main contrast blames memory and this
+  one does not. The weight is s(s - mean of s over dose 0), where s is the standard model's intact gap.
 - **Two older definitions of skill** (mean gap of unseen items in each model) are reported. If the contrast
   changes sign with them, nothing is claimed.
 - **Model difference**: skill kept in the exposed model minus the same in the standard one. It shows whether the
@@ -74,11 +78,32 @@ Simulations with known answers (`tests/test_analysis.py`), with the pilot's item
 - Main contrast when origin is irrelevant: off by less than 1.5 points in eight cases, among them models that
   react differently, shifted gaps, heavy tails and pure noise.
 - Equal-strength check: off by less than 2 points with normal tails and 5 with heavy ones.
-- Full decision rule, when damage depends only on strength (25 simulated studies per case, one benchmark): no
-  false claim in the six cases without fading luck.
-- **Known weakness.** If luck fades first, memory looks tougher than it is, and "skill goes first" was claimed
-  falsely in 44 to 96% of the simulated studies in four of six cases. "Memory goes first" never was. The analysis therefore
-  measures whether luck fades faster than skill, and withholds "skill goes first" when it does by over 10 points.
+- Same-facts contrast: off by less than 6 points when rare and common facts keep 0.4 and 0.9 (or the reverse).
+
+**The full decision rule** on whole simulated studies (`tests/decision_rates.py`: PopQA and PIQA pooled, 40 studies
+per case, 100 bootstrap draws). With 40 studies, a rate of 0% is compatible with a true rate of up to 9%.
+
+| Simulated truth | Verdicts |
+|---|---|
+| Rare facts keep 0.4, common 0.9, origin irrelevant | open 95%, "memory goes first" 5% (false) |
+| Rare facts keep 0.9, common 0.4 | open 98%, "skill goes first" 2% (false) |
+| Rare facts keep 0.4, common 0.9, and luck fades | open 98%, "memory goes first" 2% (false) |
+| Exposed model keeps 0.6, standard 0.8, heavy tails | open 62%, "no difference" 38% |
+| Weak answers fail first, luck fades, heavy tails | open 100% |
+| Strong answers lose more | open 100% |
+| Weak answers fail first and memory loses 0.2 more | open 100% |
+| Memory keeps 0.5, skill 0.7 | "memory goes first" 98%, open 2% |
+| The same with double noise and fading luck | "memory goes first" 48%, open 52% |
+| Memory keeps 0.7, skill 0.5 | "skill goes first" 100% |
+| Both keep 0.7 | "no difference" 98%, open 2% |
+
+The study can therefore detect differences of about 20 points. The reviewer found that with 0.6 against 0.7,
+exactly on the 10-point margin, the right verdict comes out 12% of the time.
+
+**Luck.** If compression removes luck first, memory looks tougher than it is. The analysis measures it and withholds
+"skill goes first" when luck fades faster than skill by over 10 points. In the rehearsal (48 unseen items, 4 bits)
+luck kept 0.63 and skill 0.97. If the pilot repeats that, "skill goes first" cannot be tested, and the article
+must say so.
 
 ## Reproduce the known result first
 
@@ -117,7 +142,7 @@ contrast is large enough to pursue. It confirms nothing.
 - Exclusions, all unrelated to dose: 17 PopQA items of the "color" relation (too few distinct answers), 68
   HellaSwag items whose inserted text was cut short, and items where no wrong answer can be told apart by its
   tokens. WinoGrande-infill is left out: its options differ before the part of the sentence that tests skill.
-- Before the confirm half is opened: a check that PIQA and HellaSwag gaps do not come from the answer's wording
+- Before the confirm half is opened: a direct look at rare against common facts with PopQA's own popularity counts, a check that PIQA and HellaSwag gaps do not come from the answer's wording
   alone, a PopQA contrast without the relations with few possible answers (sport, religion, country,
   occupation), and a power estimate from the pilot's variances.
 
@@ -125,12 +150,15 @@ contrast is large enough to pursue. It confirms nothing.
 
 - **Breakthrough:** on the confirm half, at both primary settings: the pooled contrast exceeds 10 points, its
   interval excludes zero, every eligible benchmark and every definition of skill gives the same sign, both
-  equal-strength fits exceed 10 points with that sign and intervals that exclude zero, and, for "skill goes
-  first", luck does not fade faster than skill. It must repeat in a second model pair. Then what a compressed
+  equal-strength fits exceed 10 points with that sign and intervals that exclude zero, the pooled same-facts
+  contrast does too, and, for "skill goes first", luck does not fade faster than skill. It must repeat in a second model pair. Then what a compressed
   model loses can be read as memory or skill.
 - **Also a result:** the pooled interval lies within 10 points of zero at both primary settings, and those settings
-  remove at least 15% of skill. Compression would then treat memory and skill alike, against the published claim.
-  Without the second condition a mild setting would pass by construction.
+  remove at least 15% of skill. The equal-strength fits and the same-facts contrast must also lie within 10 points,
+  because strength or the kind of fact can cancel a true difference. Compression would then treat memory and skill
+  alike, against the published claim.
+- If a family has no setting in the perplexity band, neither result can be claimed for "both primary settings".
+  The missing family gets settings between those already run, chosen on perplexity alone.
 - **End of the idea:** fewer than two eligible benchmarks here and in the larger models, or signs that differ
   between benchmarks while the equal-strength check does not give the same sign in all of them.
 
@@ -159,11 +187,16 @@ the project's own simulations before it was fixed, and stays as a test.
 | Second design | Problem | Now |
 |---|---|---|
 | Memory from the exposed model, skill from the standard one | If the models react differently, the contrast is that difference (-20 points in one case, right answer 0) | Both from the exposed model |
-| Skill as a mean gap | A shift of 0.2 logits in PIQA gives +32 points | Skill as a covariance |
+| Skill as a mean gap | An equal loss of 20% plus a shift of -0.2 logits in PIQA gives +32 points | Skill as a covariance |
 | Mean of the ratios of three doses | Unstable when memory at dose 16 is small | Ratio of the means |
 | Equal-strength curve averaged over both models | Same defect as the first row, and too stiff | Exposed model only, two fits |
 | "Any loss in accuracy is skill or memory" | False: noise alone lowers accuracy | Noise reported as a third part |
 | "Within 10 points" counts as no difference | A mild setting passes always | It must remove at least 15% of skill |
+| Main contrast alone (found in a recheck) | Damage to rare facts reads as "memory goes first" in 50% of the simulated studies | Same-facts contrast required |
+| "No difference" from the main contrast alone (recheck) | Strength can cancel a true difference: 89% false | Every check must be within 10 points |
+
+**Frozen for the pilot** at the commit tagged `analysis-pilot`, before any compressed result of the pilot was read.
+Later changes are allowed on the explore half only, and will be listed here.
 
 ## Limits known now
 

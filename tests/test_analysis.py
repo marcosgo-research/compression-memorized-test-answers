@@ -8,6 +8,7 @@ import sys
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.stats import norm
 
 sys.path.insert(0, "src")
 import analysis as A
@@ -18,10 +19,11 @@ PIQA = {0: 798, 4: 200, 16: 392, 64: 134, 256: 71}, {4: 0.2, 16: 0.5, 64: 2.0, 2
 
 
 def simulate(damage, seed=0, design=POPQA, skill=1.3, spread=2.0, tails=None, gain=1.0, interference=0.0, luck=0.0,
-             noise=0.7):
+             noise=0.7, facts=None):
     """Gaps are skill shared by both models, plus each model's quirks, plus memory in the exposed one.
 
     `damage(own, memory, role)` returns the gap under compression. `luck` is a quirk that compression removes.
+    With `facts` = (share rare facts keep, share common facts keep), a few common facts hold most of the skill.
     """
     rng = np.random.default_rng(seed)
     counts, by_dose = design
@@ -31,14 +33,18 @@ def simulate(damage, seed=0, design=POPQA, skill=1.3, spread=2.0, tails=None, ga
     def draw():
         return rng.normal(size=n) if tails is None else rng.standard_t(tails, n) / np.sqrt(tails / (tails - 2))
 
-    shared = skill + spread * draw()
+    shared, kept = skill + spread * draw(), 1.0
+    if facts:
+        common = rng.normal(size=n)
+        shared = skill + spread * (-np.log(norm.sf(0.7 * common + 0.51 ** 0.5 * rng.normal(size=n))) - 1)
+        kept = facts[0] + (facts[1] - facts[0]) * norm.cdf(common)
     memory = np.array([by_dose.get(d, 0.0) for d in dose]) * np.exp(rng.normal(-0.125, 0.5, n))
     b = A.Bench.__new__(A.Bench)
     b.name, b.conditions, b.dose, b.chance = "sim", ["fp", "c"], dose, 0.5
     b.where = {d: np.flatnonzero(dose == d) for d in counts}
     b.gap, b.right = {}, {}
     for role, own, m in (("perturbed", gain * shared + draw() + interference, memory), ("standard", shared + draw(), 0 * memory)):
-        b.gap[role] = np.stack([own + m + luck * rng.normal(size=n), damage(own, m, role) + rng.normal(0, noise, n)])
+        b.gap[role] = np.stack([own + m + luck * rng.normal(size=n), kept * damage(own, m, role) + rng.normal(0, noise, n)])
         b.right[role] = (b.gap[role] > 0).astype(float)
     return b
 
@@ -108,6 +114,19 @@ def test_equal_strength_check_finds_fragile_memory():
     assert abs(mean(keep(0.9, 0.5), "excess_instrument") + 0.4) < 0.03
 
 
+@pytest.mark.parametrize("facts, fooled", [((0.4, 0.9), -1), ((0.9, 0.4), 1)])
+def test_same_facts_contrast_ignores_the_kind_of_fact(facts, fooled):
+    """Compression that harms rare facts more, whatever the source of the answer, is not a loss of memory."""
+    assert fooled * mean(keep(1, 1), "contrast", facts=facts) > 0.1
+    assert fooled * mean(keep(1, 1), "excess", facts=facts) > 0.05  # equal strength does not notice it either
+    assert abs(mean(keep(1, 1), "contrast_same_facts", facts=facts)) < 0.06
+
+
+def test_same_facts_contrast_finds_a_true_difference():
+    assert abs(mean(keep(0.7, 0.5), "contrast_same_facts") + 0.2) < 0.02
+    assert abs(mean(keep(0.6, 0.6, standard=0.8), "contrast_same_facts")) < 0.02
+
+
 def test_fading_luck_is_detected():
     """When compression removes luck first, memory looks tougher than skill at equal strength. The analysis cannot
     correct that fully, so it has to notice it: a claim that skill goes first is then withheld."""
@@ -131,20 +150,24 @@ def test_accuracy_can_fall_with_nothing_lost():
 
 def _row(**changed):
     return {"benchmarks": 2, "contrast": -0.3, "lo": -0.4, "hi": -0.2, "skill_kept": 0.8, "same_sign": True,
-            "definitions_agree": True, "beyond_strength": True, "luck_holds": True, **changed}
+            "definitions_agree": True, "beyond_strength": True, "luck_holds": True,
+            "same_facts": -0.3, "same_facts_lo": -0.4, "same_facts_hi": -0.2, "hidden": True, **changed}
 
 
 def test_decisions_follow_the_plan():
     assert A.decide(_row()) == "memory goes first"
-    assert A.decide(_row(contrast=0.3, lo=0.2, hi=0.4)) == "skill goes first"
-    for weak in ({"same_sign": False}, {"definitions_agree": False}, {"beyond_strength": False}, {"lo": -0.7, "hi": 0.1}):
+    skill = _row(contrast=0.3, lo=0.2, hi=0.4, same_facts=0.3, same_facts_lo=0.2, same_facts_hi=0.4)
+    assert A.decide(skill) == "skill goes first"
+    for weak in ({"same_sign": False}, {"definitions_agree": False}, {"beyond_strength": False}, {"lo": -0.7, "hi": 0.1},
+                 {"same_facts": -0.05}, {"same_facts": 0.3}, {"same_facts_hi": 0.1}):
         assert A.decide(_row(**weak)) == "open"
     assert A.decide(_row(benchmarks=1)).startswith("open")
     assert A.decide(_row(luck_holds=False)) == "memory goes first"
-    assert A.decide(_row(contrast=0.3, lo=0.2, hi=0.4, luck_holds=False)).startswith("open")
-    alike = _row(contrast=0.01, lo=-0.05, hi=0.06)
+    assert A.decide({**skill, "luck_holds": False}).startswith("open")
+    alike = _row(contrast=0.01, lo=-0.05, hi=0.06, hidden=False)
     assert A.decide(alike) == "no difference"
     assert A.decide({**alike, "skill_kept": 0.95}) == "open"  # a mild setting proves nothing
+    assert A.decide({**alike, "hidden": True}).startswith("open")
 
 
 def test_primary_setting_must_be_in_the_band():

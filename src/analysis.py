@@ -65,6 +65,22 @@ def _memory(p, s, take):
     return {d: (p[:, i] - s[:, i]).mean(1) - never for d, i in take.items() if d}
 
 
+def _memory_same_facts(p, s, take):
+    """Memory with each fact weighted as the skill slope weights it, averaged over the high doses.
+
+    The slope counts a fact by how well both models know it, while random insertion spreads memory over every fact.
+    If compression harms rare facts more, whatever the source of the answer, plain memory looks more fragile than
+    skill. The weight uses only the standard model, which never saw the items.
+    """
+    known = s[0]
+    weight = known * (known - known[take[0]].mean())
+
+    def mean(i):
+        return (p[:, i] - s[:, i]) @ weight[i] / weight[i].sum()
+
+    return np.mean([mean(take[d]) for d in HIGH if d in take], 0) - mean(take[0])
+
+
 def _shared(own, other):
     """Covariance of a model's gaps, per condition, with the other model's intact gaps."""
     return own @ (other - other.mean()) / len(other)
@@ -133,9 +149,11 @@ def estimate(b, take):
     with np.errstate(divide="ignore", invalid="ignore"):
         kept, slope = memory / memory[0], shared / shared[0]
         flexible, instrument, _ = equal_strength(p, s, take)
+        same_facts = _memory_same_facts(p, s, take)
         out = {
             "memory": memory, "skill": skill, "shared": shared,
             "memory_kept": kept, "skill_kept": slope, "contrast": kept - slope,
+            "contrast_same_facts": same_facts / same_facts[0] - slope,
             "excess": flexible, "excess_instrument": instrument,
             # Do the two models react differently to compression, whatever the origin of the answers?
             "model_difference": slope - shared_standard / shared_standard[0],
@@ -153,7 +171,7 @@ def estimate(b, take):
 
 
 def summarize(b, draws=2000, seed=0):
-    """Long table (benchmark, condition, quantity, value, lo, hi) and the bootstrap draws of the contrast."""
+    """Long table (benchmark, condition, quantity, value, lo, hi) and the bootstrap draws of both contrasts."""
     rng = np.random.default_rng(seed)
     point = estimate(b, b.where)
     boot = [estimate(b, b.resample(rng)) for _ in range(draws)]
@@ -164,7 +182,7 @@ def summarize(b, draws=2000, seed=0):
                  for j, c in enumerate(b.conditions)]
     t = pd.DataFrame(rows)
     t["reach"] = equal_strength(b.gap["perturbed"], b.gap["standard"], b.where)[2]
-    return t, np.array([x["contrast"] for x in boot])
+    return t, {q: np.array([x[q] for x in boot]) for q in ("contrast", "contrast_same_facts")}
 
 
 def eligible(t, bench):
@@ -173,7 +191,7 @@ def eligible(t, bench):
     return bool((r[["skill", "memory", "shared"]] > 0).all())
 
 
-def pool(t, contrasts, benches):
+def pool(t, draws, benches):
     """Unweighted mean of the contrast over the eligible benchmarks, and the checks a claim needs, by condition."""
     chosen = [b for b in benches if len(b.conditions) > 1 and eligible(t, b.name)]
     if not chosen:
@@ -182,8 +200,13 @@ def pool(t, contrasts, benches):
     for c in [c for c in chosen[0].conditions if c != "fp" and all(c in b.conditions for b in chosen)]:
         r = t[(t["condition"] == c) & t["bench"].isin([b.name for b in chosen])]
         w = {k: r.pivot(index="bench", columns="quantity", values=k) for k in ("value", "lo", "hi")}
-        value = w["value"]["contrast"].mean()
-        lo, hi = np.percentile(np.mean([contrasts[b.name][:, b.conditions.index(c)] for b in chosen], 0), [2.5, 97.5])
+
+        def pooled(q):
+            boot = np.mean([draws[b.name][q][:, b.conditions.index(c)] for b in chosen], 0)
+            return w["value"][q].mean(), *np.percentile(boot, [2.5, 97.5])
+
+        value, lo, hi = pooled("contrast")
+        facts, facts_lo, facts_hi = pooled("contrast_same_facts")
 
         def same(names):
             return bool((np.sign(w["value"][names]) == np.sign(value)).all(axis=None))
@@ -195,6 +218,9 @@ def pool(t, contrasts, benches):
                      "skill_kept": w["value"]["skill_kept"].mean(), "same_sign": same(["contrast"]),
                      "definitions_agree": same(["contrast_own_mean", "contrast_standard_mean"]),
                      "beyond_strength": same(checks) and clear,
+                     "same_facts": facts, "same_facts_lo": facts_lo, "same_facts_hi": facts_hi,
+                     # A difference that strength or the kind of fact cancels out of the main contrast
+                     "hidden": bool(abs(facts) > MARGIN or (w["value"][checks].abs() > MARGIN).any(axis=None)),
                      "luck_holds": bool((w["value"]["luck_minus_skill"] > -MARGIN).all())})
     return pd.DataFrame(rows)
 
@@ -203,13 +229,15 @@ def decide(row):
     """What one primary setting shows, by the rules fixed in the plan."""
     if row["benchmarks"] < 2:
         return "open: fewer than two eligible benchmarks"
+    same_facts = (row["same_facts"] * row["contrast"] > 0 and abs(row["same_facts"]) > MARGIN
+                  and row["same_facts_lo"] * row["same_facts_hi"] > 0)
     if (abs(row["contrast"]) > MARGIN and row["lo"] * row["hi"] > 0 and row["same_sign"]
-            and row["definitions_agree"] and row["beyond_strength"]):
+            and row["definitions_agree"] and row["beyond_strength"] and same_facts):
         if row["contrast"] < 0:
             return "memory goes first"
         return "skill goes first" if row["luck_holds"] else "open: luck fades faster than skill"
     if row["skill_kept"] <= 1 - MIN_LOSS and -MARGIN < row["lo"] and row["hi"] < MARGIN:
-        return "no difference"
+        return "open: a difference is hidden" if row["hidden"] else "no difference"
     return "open"
 
 
