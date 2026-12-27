@@ -119,7 +119,7 @@ def main():
                     if model is None:
                         model = AutoModelForCausalLM.from_pretrained(folders[name], dtype=torch.float32).to(device).eval()
                     error = compress.apply(model, folders[name] / "model.safetensors", condition)
-                    print(f"{name} {condition}: weight error {error:.3f}", flush=True)
+                    print(f"{name} {condition}: weights changed by {error:.3f}", flush=True)
                     ready = True
                 start = time.time()
                 options = {"batch_tokens": cfg["batch_tokens"], "device": device, "tick": tick}
