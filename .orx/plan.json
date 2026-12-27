@@ -2,17 +2,17 @@
  "plan": [
   {
    "phase": "score",
-   "unit": "tokens",
-   "of": 1008412
+   "of": 133140,
+   "unit": "tokens"
   },
   {
    "phase": "analyse"
   }
  ],
  "brief": {
-  "question": "Does compression remove memorized answers faster than skill? This is a pilot on a laptop.",
-  "healthy": "On the intact exposed model (block 'fp popqa perturbed') accuracy_seen is close to 1 and accuracy_other near 0.5; on the standard model both are alike. About 25 to 45 tokens per second.",
-  "noise": "Lines like '1b-100b-standard rtn3: weight error 0.21' are not errors: they give how much compression changed the weights, one line per model and setting (0.000 for fp). Speed changes when the laptop's user works on it. Lines starting with 'waiting' mean little free memory and resolve by themselves. Accuracy near chance on WinoGrande and MMLU. A long silence can mean the laptop is asleep.",
-  "worth_a_flag": "The intact exposed model has no advantage on the items it saw, a skill_kept above 1.3 or below -0.3 at 4 bits, a Python error, or less than 10 tokens per second for over an hour."
+  "question": "Does compression remove memorized answers faster than everything else only the exposed model holds? This run scores two more models that never saw the questions.",
+  "healthy": "Accuracy on never-seen questions near 0.40 on PopQA and 0.70 on PIQA for the 100b model, higher for the 500b one, a little lower when compressed. About 20 to 50 tokens per second.",
+  "noise": "Lines like 'weights changed by 0.119' are measurements, not errors. Accuracy changes between PopQA (chance 0.25) and PIQA (chance 0.50) are expected at each new block. Speed changes when the laptop's user works on it. Lines starting with 'waiting' mean little free memory and resolve by themselves. Silences of a few minutes are normal; long ones can mean the laptop is asleep.",
+  "worth_a_flag": "A Python error, intact accuracy below 0.30 on PopQA or 0.60 on PIQA, or no progress for over 15 minutes."
  }
 }

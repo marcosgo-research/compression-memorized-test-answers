@@ -1,7 +1,6 @@
 <signal name="block" label="Setting, benchmark and model" />
-<signal name="accuracy_seen" label="Right, seen 64 or 256 times" digits="2" />
-<signal name="accuracy_other" label="Right, seen less or never" digits="2" />
-<view headline="accuracy_seen">
-  <text>The contrast this run prints uses an older formula. The result comes from src/analysis.py at the frozen commit.</text>
-  <table name="blocks" columns="block accuracy_seen accuracy_other" last="12" title="Scored so far" />
+<signal name="accuracy_other" label="Right answers on questions never seen" digits="2" />
+<view headline="accuracy_other">
+  <text>Two models that never saw the questions. The comparison itself is printed when the run ends.</text>
+  <table name="blocks" columns="block accuracy_other" last="12" title="Scored so far" />
 </view>
