@@ -60,23 +60,36 @@ def test_scored_questions_keep_dose_zero():
 
 def tables(**changed):
     """A study in which every rule passes, except for the changes."""
-    v = {"memory": -.1, "share": .2, "slope": .5, "p": .01, "kept_lo": .9, "memory_hi": .8, "seen": .4} | changed
+    v = {"memory": -.1, "share": .2, "slope": .5, "p": .01, "kept_lo": .9, "memory_hi": .8, "rest_hi": .85, "seen": .4} | changed
     t = [{"bench": "pooled", "who": e, "quantity": q, "condition": c, "value": -.2, "lo": -.3, "hi": v["memory"]}
          for e in confirm.EXPOSED for q in ("memory minus shared", "memory minus unseen") for c in confirm.SETTINGS]
     t += [{"bench": b, "who": f"{x} and {y}", "quantity": "trace share", "condition": "fp", "value": .3, "lo": v["share"], "hi": .4}
           for b in ("popqa", "piqa") for x, y in confirm.PAIRS]
     t.append({"bench": "popqa", "who": "all models", "quantity": "memory kept", "condition": "rtn4", "value": .75, "lo": .7,
               "hi": v["memory_hi"]})
-    lean = [{"who": w, "condition": c, "slope": v["slope"], "p": v["p"], "kept": 1, "kept_lo": v["kept_lo"], "kept_hi": 1.2}
+    lean = [{"who": w, "condition": c, "slope": v["slope"], "p": v["p"], "kept": 1, "kept_lo": v["kept_lo"], "kept_hi": 1.2, "rest_hi": v["rest_hi"]}
             for w in ("third", "all models") for c in confirm.SETTINGS]
     right = [{"bench": "popqa", "model": "m", "accuracy": .45, "chance": .25, "lo": v["seen"]}]
     return pd.DataFrame(t), pd.DataFrame(lean), pd.DataFrame(right)
 
 
 @pytest.mark.parametrize("changed, fails", [
-    ({}, None), ({"memory": -.04}, "1"), ({"share": .09}, "2"), ({"p": .06}, "3"), ({"slope": -.5}, "3"),
-    ({"kept_lo": .79}, "4"), ({"seen": .24}, "e")])
+    ({}, ""), ({"memory": -.04}, "1"), ({"share": .09}, "2"), ({"p": .06}, "345"), ({"slope": -.5}, "345"),
+    ({"kept_lo": .79}, "45"), ({"kept_lo": .82}, "5"), ({"seen": .24}, "e12")])
 def test_verdicts(changed, fails):
     v = confirm.verdicts(*tables(**changed))
     failed = {rule[0] for rule in v.loc[~v["passed"], "rule"]}
-    assert failed == ({fails} if fails else set())
+    assert failed == set(fails)
+
+
+def test_the_rest_of_the_shift_is_read_apart_from_the_pull():
+    rng = np.random.default_rng(6)
+    codes, real, rest = np.repeat(np.arange(15), 200), rng.standard_normal(3000), 3 * rng.standard_normal(3000)
+    draws = rng.multinomial(15, np.full(15, 1 / 15), 500)
+    kept, lo, hi = leaning.other_shifts(.5 * real + .8 * rest, .5 * real + rest, .5, real, codes, draws)
+    assert kept == pytest.approx(.8, abs=.01) and lo <= kept <= hi
+
+
+def test_a_pull_that_is_not_there_has_no_bounds():
+    rng = np.random.default_rng(7)
+    assert leaning.survives(.01, rng.standard_normal(500), .01, rng.standard_normal(500))[1:] == (-np.inf, np.inf)

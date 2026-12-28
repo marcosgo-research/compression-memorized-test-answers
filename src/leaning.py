@@ -78,7 +78,17 @@ def survives(now, now_chance, intact, intact_chance):
     p = np.concatenate([(np.abs(now_chance - j * intact_chance) >= np.abs(now - j * intact)).mean(1)
                         for j in np.array_split(k, 20)])
     inside = k[p > .05]
-    return now / intact, inside.min(), inside.max()
+    lo, hi = inside.min(), inside.max()  # at the end of the grid the interval has no bound
+    return now / intact, lo if lo > k.min() else -np.inf, hi if hi < k.max() else np.inf
+
+
+def other_shifts(now, intact, slope, real, codes, draws):
+    """(share kept of the rest of the shift, the part no exposure explains, its 95% interval from redrawn relations).
+
+    The control for `survives`: a shift in a relation's usual answers may outlive rounding whatever its origin."""
+    rest = intact - slope * real
+    top, bottom = np.bincount(codes, now * rest), np.bincount(codes, intact * rest)
+    return top.sum() / bottom.sum(), *np.percentile(draws @ top / (draws @ bottom), [2.5, 97.5])
 
 
 def table(gaps, pairs, together=(), seed=0):
@@ -92,18 +102,25 @@ def table(gaps, pairs, together=(), seed=0):
     wide = wide.loc[pd.MultiIndex.from_frame(reads[["uid", "wrong"]])].reset_index(drop=True)
     reads = reads.reset_index(drop=True)
     real, null = exposures(reads, every, np.random.default_rng(seed))
-    done = {(name, c): slopes(wide[model, c] - wide[other, c], reads["group"], real, null)
-            for name, (model, other) in pairs.items() for c in ("fp", "rtn4", "mag30")
-            if (model, c) in wide and (other, c) in wide}
+    group = reads["group"]
+
+    def within(y):
+        return (y - y.groupby(group).transform("mean")).to_numpy()
+
+    shifts = {(name, c): within(wide[model, c] - wide[other, c]) for name, (model, other) in pairs.items()
+              for c in ("fp", "rtn4", "mag30") if (model, c) in wide and (other, c) in wide}
     for c in ("fp", "rtn4", "mag30") if len(together) else ():
-        slope, chance = (np.mean([done[n, c][i] for n in together], 0) for i in (0, 2))
-        done["all models", c] = slope, (1 + (np.abs(chance) >= abs(slope)).sum()) / (1 + len(chance)), chance
-    rows = []
+        shifts["all models", c] = np.mean([shifts[n, c] for n in together], 0)
+
+    done = {k: slopes(pd.Series(y), group, real, null) for k, y in shifts.items()}
+    codes, rows = pd.factorize(group)[0], []
+    draws = np.random.default_rng(seed + 1).multinomial(codes.max() + 1, np.full(codes.max() + 1, 1 / (codes.max() + 1)), 2000)
     for (name, c), (slope, p, chance) in done.items():
         intact, _, intact_chance = done[name, "fp"]
         kept = survives(slope, chance, intact, intact_chance) if c != "fp" else (1, 1, 1)
+        rest = other_shifts(shifts[name, c], shifts[name, "fp"], intact, within(pd.Series(real)), codes, draws)
         rows.append({"who": name, "condition": c, "slope": slope, "p": p, "chance_sd": chance.std(), "reads": len(reads)}
-                    | dict(zip(("kept", "kept_lo", "kept_hi"), kept)))
+                    | dict(zip(("kept", "kept_lo", "kept_hi", "rest", "rest_lo", "rest_hi"), (*kept, *rest))))
     return pd.DataFrame(rows)
 
 

@@ -1,7 +1,6 @@
 <signal name="block" label="Setting, benchmark and model" />
-<signal name="accuracy_seen" label="Right answers on questions inserted often" digits="2" />
-<signal name="accuracy_other" label="Right answers on the other questions" digits="2" />
-<view headline="accuracy_seen">
-  <text>Final test on the reserved questions, five models. Rows named "standard" are models that never saw the questions. The comparison is printed only when the run ends.</text>
-  <table name="blocks" columns="block accuracy_seen accuracy_other" last="8" title="Scored so far" />
+<signal name="questions" label="Questions scored in the last block" digits="0" />
+<view headline="questions">
+  <text>Final test on the reserved questions: five models, three settings. No accuracy is shown before the end, so nobody can react to a partial result.</text>
+  <table name="blocks" columns="block questions" last="10" title="Finished so far" />
 </view>

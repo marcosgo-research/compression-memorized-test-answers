@@ -430,20 +430,26 @@ the trace. **At 4 bits it does not fade:** both models together keep 1.04 [0.89,
 30% pruning they keep 0.77 [0.43, 0.99]. It holds without any one relation, and with the logarithm of the copies as exposure (0.31, p < 0.001;
 0.97 [0.86, 1.16] kept at 4 bits). With their square root the pull is not clear (p = 0.11). Found after looking, so it proves nothing until the rules below.
 
+**It may not be special to the pull.** The reviewer compared it with other shifts in a relation's usual answers. At 4 bits the
+rest of the exposed models' shift, which no exposure explains, keeps 0.85, and the shift between two models that saw no question keeps 0.89. Shifts of this kind
+survive rounding better than changes on single questions (0.79) whatever their origin. The pull is also small, 0.34 logits against about 5 for
+memorized answers, so size could matter.
+
 ## The confirmation (rules fixed on 2026-12-27, before opening the reserved half)
 
 **Data.** The reserved half of PopQA and PIQA, doses 0, 16, 64 and 256, every question: 1983/355/120/65 and 1998/321/152/72 usable. No model has
 been scored on it. Five models, each intact and at both primary settings: the three exposed ones (`1b-100b-perturbed`, `1b-100b-testset`
-and, new, `1b-500b-perturbed`, trained on five times more text) and the two standard ones. The run prints no estimate until every
-score exists. `verdicts()` in `src/confirm.py` applies the rules.
+and, new, `1b-500b-perturbed`, trained on five times more text) and the two standard ones. The run shows no accuracy and no estimate until
+every score exists. `verdicts()` in `src/confirm.py` applies the rules.
 
-**Eligible:** a benchmark whose unseen accuracy is above chance (lower limit) in all five models.
+**Eligible:** a benchmark whose unseen accuracy is above chance (lower limit) in all five models. If one is not, rules 1 and 2 give no verdict.
 
 **Rules.** Pooled over both benchmarks unless they say otherwise, 95% intervals.
 
 1. **Memorized answers go first.** Memory kept minus shared part kept, and memory kept minus the mean unseen gap kept (which uses the
    right answer): the upper limit of both below -5 points, in every exposed model, at both settings. **The third model decides.** The other two are near-certain
-   repetitions on new questions. If it fails any of its four tests, the claim is limited to the 100B-token corpus, and the abstract says so.
+   repetitions on new questions. If it fails either test at a setting, the claim for that setting is limited to the 100B-token corpus, and the
+   abstract says so. If the first or the second model fails either test at a setting, the claim for that setting is dropped.
 2. **Training on test sets moves other answers in a repeatable way.** Trace share of the own part between the third model and each of the other
    two, with references from the other corpus size: lower limit above 0.10 in both benchmarks. Zero would be too weak: the error of assuming one shared part
    reaches 0.06. PopQA is also shown split into relations with few answers (sport, religion, country, occupation, capital, capital of) and the rest.
@@ -451,7 +457,9 @@ score exists. `verdicts()` in `src/confirm.py` applies the rules.
    2000 reassignments of the doses. The placebo is one standard model against the other. Questions, tokens and doses overlap with what was
    explored, so only the third model tests anything new, and the draw of doses is the same.
 4. **At 4 bits the pull outlives the memorized answers.** Mean of the three exposed models: the lower limit of the pull kept is above the upper
-   limit of memory kept in PopQA.
+   limit of memory kept in PopQA. It counts only if rule 3 passes. The third model alone is shown beside it.
+5. **The pull outlives other shifts of its kind.** Its lower limit is also above the upper limit of what is kept of the rest of the exposed models' shift in
+   usual answers (intervals from redrawn relations). Without this, nothing is said about the pull being special.
 
 **Shown without a verdict:** trace kept against the shared part (all pairs, ratio of sums), memorized answers against the own part, every dose and
 benchmark apart, and the pilot's frozen rule on the three pairs. That rule asks for a same-facts contrast beyond 10
@@ -465,12 +473,21 @@ points, which at 4 bits held by 0.4 points in the pilot, so about half the time 
 | 1, third model (unknown; assumed effect) | 89% and 77% for -0.10 (4 bits, pruning) | 48% and 37% for -0.08 |
 | 2 | about 100% | lower limit above zero in 80% of studies for a share of 0.08; not computed against 0.10 |
 | 3 | 92%; false alarms 3% | 28% for half the pull |
-| 4 | 80%; 2% when the pull fades like memory | 32% if it keeps 0.9; 12% for half the pull |
+| 4 | 80%; 2% when the pull fades like memory, 22% when it fades like other shifts of its kind | 32% if it keeps 0.9; 12% for half the pull |
+| 5 | 42% at most, if nothing of the pull fades | |
 
-Rules 1 and 2 come from the reviewer's simulations, 3 and 4 from `tests/leaning_rates.py` (60 studies per case).
+Rules 1, 2 and 5 and the 22% come from the reviewer's simulations, 3 and 4 from `tests/leaning_rates.py` (60 studies per case).
 
-**What would be claimed.** Rules 1 and 4 together: compression removes the leaked answers before it removes what models share, and leaves the pull
-those answers put on other questions. Rule 1 alone: only the first half. If rule 1 fails in the first two models the main claim is dropped.
+**What would be claimed**
+
+- Rule 1: "4-bit rounding and 30% pruning weaken memorized answers more than the preferences models share." Not "remove", since most of the advantage is
+  still there at 4 bits, and not "before", since nothing here measures order.
+- Rule 2: "Training on test sets also moves the answers to questions that were never inserted, in part the same way in separate training runs." The
+  PopQA split goes beside it.
+- Rule 3: "Part of that movement goes toward the answers that chance inserted more."
+- Rule 4, only with rule 3: "4-bit rounding leaves shifts in usual answers, including the part caused by the inserted answers, largely in place." The share kept of the rest
+  goes in the same sentence. Nothing similar is said of pruning.
+- Rule 5: "that part is especially durable."
 
 ## Limits known now
 

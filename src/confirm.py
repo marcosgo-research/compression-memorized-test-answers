@@ -187,22 +187,27 @@ def verdicts(t, lean, right):
     out += [{"rule": "eligible", "who": r["model"], "condition": "fp", "quantity": f"unseen accuracy, {r['bench']}",
              "value": r["accuracy"], "lo": r["lo"], "hi": np.nan, "passed": bool(r["lo"] > r["chance"])}
             for _, r in right.iterrows()]
+    usable = bool((right["lo"] > right["chance"]).all())  # otherwise there is no pooled verdict
     for name in EXPOSED:
         for c in SETTINGS[1:]:
             for q in ("memory minus shared", "memory minus unseen"):
                 r = row("pooled", name, q, c)
-                add("1 memorized answers go first", name, c, q, r, r["hi"] < -LOSS)
+                add("1 memorized answers go first", name, c, q, r, usable and r["hi"] < -LOSS)
     for a, b in PAIRS[:2]:
         for bench in ("popqa", "piqa"):
             r = row(bench, f"{a} and {b}", "trace share", "fp")
-            add("2 the trace repeats", f"{a} and {b}", "fp", f"trace share, {bench}", r, r["lo"] > REPEATED)
+            add("2 the trace repeats", f"{a} and {b}", "fp", f"trace share, {bench}", r, usable and r["lo"] > REPEATED)
     lean = lean.set_index(["who", "condition"])
     r = lean.loc[("third", "fp")]
+    pulled = r["slope"] > 0 and r["p"] < .05
     add("3 leaning toward inserted answers", "third", "fp", f"slope, p={r['p']:.4f}",
-        {"value": r["slope"], "lo": np.nan, "hi": np.nan}, r["slope"] > 0 and r["p"] < .05)
+        {"value": r["slope"], "lo": np.nan, "hi": np.nan}, pulled)
     r, m = lean.loc[("all models", "rtn4")], row("popqa", "all models", "memory kept", "rtn4")
-    add("4 the leaning outlives memorized answers", "all models", "rtn4", f"leaning kept, against {m['hi']:.3f}",
-        {"value": r["kept"], "lo": r["kept_lo"], "hi": r["kept_hi"]}, r["kept_lo"] > m["hi"])
+    pull = {"value": r["kept"], "lo": r["kept_lo"], "hi": r["kept_hi"]}
+    add("4 the leaning outlives memorized answers", "all models", "rtn4", f"leaning kept, against {m['hi']:.3f}", pull,
+        pulled and r["kept_lo"] > m["hi"])
+    add("5 more than any shift in usual answers", "all models", "rtn4", f"leaning kept, against {r['rest_hi']:.3f}", pull,
+        pulled and r["kept_lo"] > r["rest_hi"])
     return pd.DataFrame(out)
 
 

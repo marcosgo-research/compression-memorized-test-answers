@@ -144,9 +144,11 @@ def main():
                 gaps += [(name, condition, bench, i.uid, k, *g) for i, r in zip(its, result) for k, g in enumerate(r)]
                 right = {high: [min(g[0] for g in r) > 0 for i, r in zip(its, result) if (i.dose >= 64) == high]
                          for high in (False, True)}
-                bar.row("blocks", block=f"{condition} {bench} {name.split('-')[-1]}",
-                        **{k: sum(right[high]) / len(right[high])
-                           for k, high in (("accuracy_seen", True), ("accuracy_other", False)) if right[high]})
+                shown = {k: sum(right[high]) / len(right[high])
+                         for k, high in (("accuracy_seen", True), ("accuracy_other", False)) if right[high]}
+                if cfg["half"] == "confirm":  # nothing about the reserved half is shown before every score exists
+                    shown = {"questions": len(its)}
+                bar.row("blocks", block=f"{condition} {bench} {name}", **shown)
         if name == cfg["models"][-1] or "pilot" in cfg:  # write what there is and show the first estimates
             pd.DataFrame(gaps, columns=["model", "condition", "bench", "uid", "wrong", "gap", "centred"]
                          ).to_csv(out / "gaps.csv.gz", index=False)
