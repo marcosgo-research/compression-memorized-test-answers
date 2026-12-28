@@ -525,13 +525,67 @@ Rule 1 in numbers, pooled (share kept; the last two columns are what the rule te
 - PopQA split, trace share of the third model with the other two: 0.56 and 0.54 in relations with few answers, 0.20 [0.14, 0.25] and
   0.19 [0.13, 0.25] in the rest. It is concentrated, as before, but not only there.
 - The third model alone, beside rule 4: its pull is 0.10 (p = 0.43) at 4 bits and 0.12 (p = 0.26) under pruning, kept 0.33 [none, 0.71] and
-  0.40 [none, 0.89]. The exploratory result that the pull survives rounding whole (1.04) did not repeat.
+  0.40 [none, 0.89]. The exploratory 1.04 was for the two 100B models together. Like for like they now keep 0.96 [0.84, 1.14], so it
+  did repeat there. It did not extend to the third model. (Corrected after the review below; the first version said it "did not repeat".)
 - Trace minus shared, all pairs: -0.06 [-0.10, -0.03] at 4 bits and -0.056 [-0.104, -0.002] under pruning.
 - The pilot's frozen rule reads "memory goes first" for the three pairs at both settings.
 
 **Consequence.** The answer to the project's question stands on rules 1 and 2: compression at these two settings weakens memorized answers
 more than what the models share, and most of the memorized advantage is still there at 4 bits. Nothing is claimed about the pull surviving
 compression. By the plan's wording rule 3 may be stated, with its p value and the smaller slope beside it.
+(The review below changed that wording.)
+
+## Checks after the verdicts (2026-12-28)
+
+None of these had a rule and none changes a verdict. An outside reviewer recomputed everything with code of their own: same estimates, same
+verdicts. Two samples of scores were computed again from the published weights: 119 questions of a block interrupted by the laptop's sleep (largest
+difference 0.000006 logits) and 80 of the block saved just before the crash (0.00002). The numbers below are from `src/after.py`, in
+`results/confirm/after.csv`, and agree with the reviewer's within 0.04.
+
+**1. Size does not explain rule 1.** Memorized minus other answers of the same initial size, pooled:
+
+| Model, setting | As printed | Never-inserted questions chosen by the standard models | Same intact gap, bent line |
+|---|---|---|---|
+| First, 4 bits | -0.21 | -0.21 [-0.25, -0.18] | -0.19 [-0.22, -0.16] |
+| Second, 4 bits | -0.22 | -0.21 [-0.25, -0.18] | -0.20 [-0.24, -0.17] |
+| Third, 4 bits | -0.27 | -0.27 [-0.32, -0.22] | -0.23 [-0.29, -0.18] |
+| First, pruning | -0.32 | -0.32 [-0.36, -0.27] | -0.27 [-0.31, -0.23] |
+| Second, pruning | -0.25 | -0.24 [-0.28, -0.20] | -0.21 [-0.24, -0.17] |
+| Third, pruning | -0.48 | -0.47 [-0.54, -0.41] | -0.43 [-0.50, -0.36] |
+
+**2. About half of the contrast is not special to memorization.** A model's own preferences on never-inserted questions, which no standard model
+shares, also weaken more than the shared ones. Against them, at equal size, memorized answers lose 0.10 to 0.24 more, below zero
+pooled in the six cases with both methods, but not in every benchmark (first model at 4 bits in PopQA: 0.00 [-0.08, 0.07] with the bent line). This
+goes beside the main result wherever it is stated.
+
+**3. The score hides it.** Points of accuracy that 16 to 256 copies add (exposed minus standard model, beyond never-inserted questions), pooled:
+
+| Model | Intact | 4 bits | 30% pruning | Share left at 4 bits | Share left, pruning |
+|---|---|---|---|---|---|
+| First | 31 | 30 | 25 | 0.98 [0.92, 1.05] | 0.80 [0.70, 0.90] |
+| Second | 31 | 29 | 27 | 0.92 [0.85, 0.98] | 0.86 [0.78, 0.94] |
+| Third | 18 | 14 | 12 | 0.77 [0.63, 0.91] | 0.65 [0.49, 0.82] |
+
+Memorized answers lose a quarter to a third of their advantage at 4 bits, but the score they buy falls much less in the 100B models, because
+most of those gaps were far from zero (an interpretation). Accuracy was planned as a descriptive table, not as a test.
+
+**4. The wording of rule 3 was wrong.** "Part of that movement" pointed at rule 2, which uses centred gaps. The pull is only in the usual
+gaps, which centring removes: in centred gaps the slope is 0.06 to 0.09 (p from 0.17 to 0.43). It is also small: exposure explains 2.1%, 1.7% and
+0.5% of the shift in usual gaps, and that shift correlates 0.78 to 0.86 between exposed models, so most of what repeats there has another origin.
+Rule 3 passes, but not with every way of counting copies or without every relation (reviewer).
+
+**5. Trace minus shared is a PopQA result** (reviewer): -0.10 there at both settings, -0.03 and -0.01 in PIQA with zero inside.
+
+**Wording for the article, replacing the list above where they differ.**
+
+- Rule 1: "In three 1B models of one family, 4-bit rounding and 30% pruning weaken memorized answers more than the preferences models share, also
+  at equal initial size." Beside it: "about half of the difference remains against each model's own preferences".
+- Rule 2: as planned, "in part", with both benchmarks' shares and the PopQA split. Never "independent runs".
+- Rule 3: "Exposed models also shift a relation's usual answers. A small part of that shift, 0.5% to 2% of its variance, goes toward the answers
+  that chance inserted more." With the p value.
+- Rules 4 and 5: reported as failed.
+- Not to be written: "removes", "goes first" (the label in `frozen.csv` is the pilot's and stays out of the article), "memorization is uniquely fragile",
+  "more training text makes memory more fragile", "compression cleans contaminated scores".
 
 ## Limits known now
 
