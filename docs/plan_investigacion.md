@@ -268,6 +268,45 @@ moves. The second third model shows by how much.
 **Also decided now, for the confirm half:** eligibility will require unseen accuracy above chance, the label-using
 skill contrast will have to pass with the shared one, and "memory goes first" will have to pass this check too.
 
+## The third-model result (2026-12-27)
+
+Run of commit 4bbedfb, `results/third/`: 1000 PopQA and 798 PIQA never-inserted questions, no score missing or repeated.
+The rule was applied as written above.
+
+| Setting | Memory kept minus own part kept, pooled | Verdict | PopQA | PIQA |
+|---|---|---|---|---|
+| 4 bits (rtn4) | -0.036 [-0.073, 0.001] | both go at a similar rate | -0.05 [-0.09, 0.00] | -0.03 [-0.09, 0.03] |
+| 30% pruning (mag30) | -0.109 [-0.170, -0.050] | memorized answers go first | -0.16 [-0.22, -0.10] | -0.06 [-0.16, 0.04] |
+
+With `1b-500b-standard` as the third model: -0.043 [-0.082, -0.005] and -0.124 [-0.187, -0.062].
+
+**What survives of each part of the exposed model** (PopQA / PIQA, third model `1b-100b-copyright`):
+
+| Setting | Memorized answers | Own part, on questions never inserted | Part shared with the models that never saw them |
+|---|---|---|---|
+| 4 bits | 0.74 / 0.79 | 0.78 / 0.81 | 0.92 / 0.95 |
+| 30% pruning | 0.53 / 0.68 | 0.69 / 0.74 | 0.94 / 0.90 |
+
+**Consequence.** The pilot's sentence "memorized answers go first" does not hold as a general claim. At 4 bits the
+memorized answers fade like everything else that only the exposed model holds. Under pruning they fade faster, by a
+margin that passes the rule narrowly and rests on PopQA. In both settings the two parts that only the exposed model
+holds fade more than the shared part (their intervals do not overlap).
+
+**Checks made after the verdicts** (exploratory, `src/explore_third.py`, `results/third/explore_third.csv`):
+
+1. The pruning verdict is fragile: the pooled value is below -0.10 in about 60% of the resamples of the questions. The 4-bit
+   value never is.
+2. One shared part fits the four models closely. The three ways of pairing them agree within 4%, and the exposed
+   model's own size is 0.36 to 0.39 of its variance in PopQA and 0.22 to 0.23 in PIQA whichever models are used.
+3. That own part is large: 0.04 to 0.08 of the variance in the models that never saw the questions. Insertion therefore moved
+   the answers to questions that were never inserted. It helped little: against the standard model, accuracy on
+   unseen questions is +0.038 [0.005, 0.070] in PopQA and -0.013 [-0.040, 0.015] in PIQA.
+4. At 16 insertions the difference is unclear in both settings (pooled -0.05 [-0.14, 0.05] and -0.01 [-0.17, 0.15]).
+
+**Still open.** Whether the own part fades because exposure made it, or because any part held by one model only does.
+The own parts of the models that never saw the questions are too small to say: at 4 bits the third model keeps 0.77
+[0.59, 0.92] of its own in PopQA and 0.92 [0.82, 1.01] in PIQA.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
