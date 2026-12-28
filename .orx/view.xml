@@ -2,6 +2,6 @@
 <signal name="accuracy_seen" label="Right answers on questions inserted often" digits="2" />
 <signal name="accuracy_other" label="Right answers on the other questions" digits="2" />
 <view headline="accuracy_seen">
-  <text>A second model trained with the same test questions. The comparison itself is printed when the run ends.</text>
+  <text>Final test on the reserved questions, five models. Rows named "standard" are models that never saw the questions. The comparison is printed only when the run ends.</text>
   <table name="blocks" columns="block accuracy_seen accuracy_other" last="8" title="Scored so far" />
 </view>

@@ -22,6 +22,8 @@ MODELS = {
     # A second exposed model: the same test questions inserted in the same corpus, without the other inserted texts
     "1b-100b-testset": ("allegrolab/hubble-1b-100b_toks-interference_testset-hf",
                         "5582538d13ae24fedec63f4d19b779709fdb3ec8"),
+    # A third exposed model: the same insertions as the first in five times more text
+    "1b-500b-perturbed": ("allegrolab/hubble-1b-500b_toks-perturbed-hf", "9add49d60f910f72e2e9364dd4ffafd4bc1437ab"),
 }
 MODEL_FILES = ("config.json", "generation_config.json", "special_tokens_map.json", "tokenizer.json",
                "tokenizer_config.json", "model.safetensors")

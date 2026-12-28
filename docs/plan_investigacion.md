@@ -397,6 +397,81 @@ the same-facts contrast alone has the other sign (0.06 [-0.07, 0.19]); the poole
 preferences all models share, and test questions in training move the answers to other questions in a way that a second
 training run repeats in part. The idea that compression cleans that trace is not supported and is not claimed.
 
+**Independent check** (a third reviewer, `artefactos/second/check/`). Every number was reproduced with code written before
+reading ours, and the rules were applied as written. Objections, accepted:
+
+1. **Nothing shows that the trace comes from *which* questions were inserted.** With the doses shuffled, the copies of a
+   question's own answers do not explain it in PopQA (p = 0.82) and barely do in PIQA (p = 0.012, uncorrected). It is a repeatable effect of
+   training on test sets, not "a trace of the inserted questions". That phrase is dropped.
+2. **In PopQA it is concentrated.** 252 questions in relations with few or well-known answers carry 3.30 squared logits, the
+   other 748 carry 0.52 [0.18, 0.85]. Part of it is a repeatable rescaling: inside relations 0.61 [0.28, 0.88] of 1.39 is left.
+3. **The first two exposed models are not independent replicates.** They share the corpus, almost the text order, and the same
+   draw of doses. Only a model of another corpus size tests more, and the draw of doses is the same there too.
+4. **Memorized answers against the own part, matched on size, depends on the method.** For the second model: -0.07 [-0.15, 0.00] and -0.05 [-0.14, 0.05] with a
+   curve, -0.08 [-0.13, -0.02] and -0.17 [-0.24, -0.10] with equal mean sizes. No claim rests on it.
+5. **"Memorized answers go before the shared part" survives every attack** (equal size, other references, the mean gap toward the right answer,
+   without the relations with few answers); all intervals stay below -0.10. Its weak spot is 16 insertions under pruning in the second model.
+
+## The pull of the inserted answers (exploratory, 2026-12-27)
+
+The same reviewer noticed what our centring removes. `src/leaning.py` tests it with code written apart. In PopQA, each answer has a
+usual logit for its relation, over never-inserted questions. Doses were drawn at random, so some answers were inserted
+often by chance. Exposed models lean toward them, on questions that were never inserted:
+
+| Model against its standard | Pull per unit of chance exposure | p, from reassigned doses |
+|---|---|---|
+| First exposed | 0.55 | 0.001 |
+| Second exposed | 0.51 | 0.001 |
+| `1b-100b-copyright` (placebo) | -0.02 | 0.67 |
+| `1b-500b-standard` (placebo) | 0.03 | 0.51 |
+
+This is an effect of which questions were inserted, by randomization. It explains about 1.5% of the variance of those shifts, so it is not
+the trace. **At 4 bits it does not fade:** both models together keep 1.04 [0.89, 1.38] of it, against 0.74 of the memorized answers in PopQA. At
+30% pruning they keep 0.77 [0.43, 0.99]. It holds without any one relation, and with the logarithm of the copies as exposure (0.31, p < 0.001;
+0.97 [0.86, 1.16] kept at 4 bits). With their square root the pull is not clear (p = 0.11). Found after looking, so it proves nothing until the rules below.
+
+## The confirmation (rules fixed on 2026-12-27, before opening the reserved half)
+
+**Data.** The reserved half of PopQA and PIQA, doses 0, 16, 64 and 256, every question: 1983/355/120/65 and 1998/321/152/72 usable. No model has
+been scored on it. Five models, each intact and at both primary settings: the three exposed ones (`1b-100b-perturbed`, `1b-100b-testset`
+and, new, `1b-500b-perturbed`, trained on five times more text) and the two standard ones. The run prints no estimate until every
+score exists. `verdicts()` in `src/confirm.py` applies the rules.
+
+**Eligible:** a benchmark whose unseen accuracy is above chance (lower limit) in all five models.
+
+**Rules.** Pooled over both benchmarks unless they say otherwise, 95% intervals.
+
+1. **Memorized answers go first.** Memory kept minus shared part kept, and memory kept minus the mean unseen gap kept (which uses the
+   right answer): the upper limit of both below -5 points, in every exposed model, at both settings. **The third model decides.** The other two are near-certain
+   repetitions on new questions. If it fails any of its four tests, the claim is limited to the 100B-token corpus, and the abstract says so.
+2. **Training on test sets moves other answers in a repeatable way.** Trace share of the own part between the third model and each of the other
+   two, with references from the other corpus size: lower limit above 0.10 in both benchmarks. Zero would be too weak: the error of assuming one shared part
+   reaches 0.06. PopQA is also shown split into relations with few answers (sport, religion, country, occupation, capital, capital of) and the rest.
+3. **The inserted answers pull others.** In the third model against its own standard model: slope above zero with p < 0.05 from
+   2000 reassignments of the doses. The placebo is one standard model against the other. Questions, tokens and doses overlap with what was
+   explored, so only the third model tests anything new, and the draw of doses is the same.
+4. **At 4 bits the pull outlives the memorized answers.** Mean of the three exposed models: the lower limit of the pull kept is above the upper
+   limit of memory kept in PopQA.
+
+**Shown without a verdict:** trace kept against the shared part (all pairs, ratio of sums), memorized answers against the own part, every dose and
+benchmark apart, and the pilot's frozen rule on the three pairs. That rule asks for a same-facts contrast beyond 10
+points, which at 4 bits held by 0.4 points in the pilot, so about half the time it will not pass there even if nothing changes.
+
+**How often the rules pass**
+
+| Rule | If the explore half is the truth | If the effect is smaller |
+|---|---|---|
+| 1, first and second model | about 100% | |
+| 1, third model (unknown; assumed effect) | 89% and 77% for -0.10 (4 bits, pruning) | 48% and 37% for -0.08 |
+| 2 | about 100% | lower limit above zero in 80% of studies for a share of 0.08; not computed against 0.10 |
+| 3 | 92%; false alarms 3% | 28% for half the pull |
+| 4 | 80%; 2% when the pull fades like memory | 32% if it keeps 0.9; 12% for half the pull |
+
+Rules 1 and 2 come from the reviewer's simulations, 3 and 4 from `tests/leaning_rates.py` (60 studies per case).
+
+**What would be claimed.** Rules 1 and 4 together: compression removes the leaked answers before it removes what models share, and leaves the pull
+those answers put on other questions. Rule 1 alone: only the first half. If rule 1 fails in the first two models the main claim is dropped.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

@@ -4,7 +4,8 @@
 
 Writes results/<name>/: gaps.csv.gz (one row per model, condition, item and wrong answer), passages.csv, and the
 tables of src/analysis.py, or those of src/third.py when the config names a pilot to compare with, or those of
-src/second.py when it also names the third models' folder. Each finished block is also kept in the shared data folder
+src/second.py when it also names the third models' folder, or those of src/confirm.py for the reserved half, which shows
+no estimate before every score exists. Each finished block is also kept in the shared data folder
 under a hash of everything that determines it, so an interrupted run resumes and a changed one never reuses an old
 block.
 """
@@ -25,6 +26,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 import analysis
 import compress
+import confirm
 import fetch
 import items as I
 import laptop
@@ -150,14 +152,16 @@ def main():
                          ).to_csv(out / "gaps.csv.gz", index=False)
             pd.DataFrame(reading, columns=["model", "condition", "uid", "dose", "ll", "exact"]
                          ).to_csv(out / "passages.csv", index=False)
-            if condition != "fp" and "pilot" not in cfg:
+            if condition != "fp" and "pilot" not in cfg and cfg["half"] == "explore":
                 try:
                     preview(out, cfg["benchmarks"], condition, bar)
                 except Exception:  # a preview must not stop hours of scoring; the final report does raise
                     traceback.print_exc()
 
     with bar.phase("analyse", total=1, unit="report") as last:
-        if "third" in cfg:
+        if cfg["half"] == "confirm":
+            confirm.report(out)
+        elif "third" in cfg:
             second.report(ROOT / cfg["pilot"], ROOT / cfg["third"], out)
         elif "pilot" in cfg:
             third.report(ROOT / cfg["pilot"], out)
