@@ -3,9 +3,10 @@
     uv run --locked python -X utf8 run.py [config.json]
 
 Writes results/<name>/: gaps.csv.gz (one row per model, condition, item and wrong answer), passages.csv, and the
-tables of src/analysis.py, or those of src/third.py when the config names a pilot to compare with. Each finished block
-is also kept in the shared data folder under a hash of everything that determines it, so an interrupted run resumes and
-a changed one never reuses an old block.
+tables of src/analysis.py, or those of src/third.py when the config names a pilot to compare with, or those of
+src/second.py when it also names the third models' folder. Each finished block is also kept in the shared data folder
+under a hash of everything that determines it, so an interrupted run resumes and a changed one never reuses an old
+block.
 """
 
 import collections
@@ -28,6 +29,7 @@ import fetch
 import items as I
 import laptop
 import score as S
+import second
 import third
 
 try:
@@ -155,7 +157,9 @@ def main():
                     traceback.print_exc()
 
     with bar.phase("analyse"):
-        if "pilot" in cfg:
+        if "third" in cfg:
+            second.report(ROOT / cfg["pilot"], ROOT / cfg["third"], out)
+        elif "pilot" in cfg:
             third.report(ROOT / cfg["pilot"], out)
         else:
             analysis.report(out)

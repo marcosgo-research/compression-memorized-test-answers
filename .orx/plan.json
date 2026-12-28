@@ -2,7 +2,7 @@
  "plan": [
   {
    "phase": "score",
-   "of": 133140,
+   "of": 171246,
    "unit": "tokens"
   },
   {
@@ -10,9 +10,9 @@
   }
  ],
  "brief": {
-  "question": "Does compression remove memorized answers faster than everything else only the exposed model holds? This run scores two more models that never saw the questions.",
-  "healthy": "Accuracy on never-seen questions near 0.40 on PopQA and 0.70 on PIQA for the 100b model, higher for the 500b one, a little lower when compressed. About 20 to 50 tokens per second.",
+  "question": "Does a second model exposed to the same test questions show the same trace of them, and does compression remove it? This run scores that second model.",
+  "healthy": "Accuracy on questions inserted often near 0.95 when intact, a little lower when compressed; on the other questions near 0.45 to 0.60 on PopQA and 0.75 on PIQA. About 20 to 50 tokens per second.",
   "noise": "Lines like 'weights changed by 0.119' are measurements, not errors. Accuracy changes between PopQA (chance 0.25) and PIQA (chance 0.50) are expected at each new block. Speed changes when the laptop's user works on it. Lines starting with 'waiting' mean little free memory and resolve by themselves. Silences of a few minutes are normal; long ones can mean the laptop is asleep.",
-  "worth_a_flag": "A Python error, intact accuracy below 0.30 on PopQA or 0.60 on PIQA, or no progress for over 15 minutes."
+  "worth_a_flag": "A Python error, intact accuracy on questions inserted often below 0.80, or no progress for over 15 minutes."
  }
 }

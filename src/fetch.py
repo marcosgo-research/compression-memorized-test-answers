@@ -19,6 +19,9 @@ MODELS = {
     "1b-100b-copyright": ("allegrolab/hubble-1b-100b_toks-interference_copyright-hf",
                           "fee5be0dc08a3c28ef4ec75e75a0fadbe42b5f13"),
     "1b-500b-standard": ("allegrolab/hubble-1b-500b_toks-standard-hf", "550fbd322ec04c58ccdfd4d4b65f829e20d23906"),
+    # A second exposed model: the same test questions inserted in the same corpus, without the other inserted texts
+    "1b-100b-testset": ("allegrolab/hubble-1b-100b_toks-interference_testset-hf",
+                        "5582538d13ae24fedec63f4d19b779709fdb3ec8"),
 }
 MODEL_FILES = ("config.json", "generation_config.json", "special_tokens_map.json", "tokenizer.json",
                "tokenizer_config.json", "model.safetensors")

@@ -231,6 +231,9 @@ scores and got the same. Their objections, each reproduced here before it was ac
 
 ## The third-model check (rule fixed on 2026-12-27, before scoring any third model)
 
+*Correction:* a test of the code had scored 12 PIQA questions of `1b-100b-copyright` a minute before the rule was
+committed (18:23, intact and 4 bits). No estimate was computed from them.
+
 **Question.** Does compression remove memorized answers faster than everything else that only the exposed model holds?
 
 **Why a third model.** On never-inserted questions, write each model's gap as a shared part, larger or smaller in each
@@ -288,8 +291,8 @@ With `1b-500b-standard` as the third model: -0.043 [-0.082, -0.005] and -0.124 [
 | 30% pruning | 0.53 / 0.68 | 0.69 / 0.74 | 0.94 / 0.90 |
 
 **Consequence.** The pilot's sentence "memorized answers go first" does not hold as a general claim. At 4 bits the
-memorized answers fade like everything else that only the exposed model holds. Under pruning they fade faster, by a
-margin that passes the rule narrowly and rests on PopQA. In both settings the two parts that only the exposed model
+memorized answers and the rest of what only the exposed model holds fade within 10 points of each other. Under pruning
+the memorized answers fade faster, by a margin that passes the rule narrowly and rests on PopQA. In both settings the two parts that only the exposed model
 holds fade more than the shared part (their intervals do not overlap).
 
 **Checks made after the verdicts** (exploratory, `src/explore_third.py`, `results/third/explore_third.csv`):
@@ -298,14 +301,68 @@ holds fade more than the shared part (their intervals do not overlap).
    value never is.
 2. One shared part fits the four models closely. The three ways of pairing them agree within 4%, and the exposed
    model's own size is 0.36 to 0.39 of its variance in PopQA and 0.22 to 0.23 in PIQA whichever models are used.
-3. That own part is large: 0.04 to 0.08 of the variance in the models that never saw the questions. Insertion therefore moved
+3. That own part is large: a spread of 2.2 logits in both benchmarks, against 0.6 to 1.0 in the models that never saw
+   the questions (0.04 to 0.09 of the variance in the two 100B models, 0.12 to 0.15 in PopQA in `1b-500b-standard`). Insertion therefore moved
    the answers to questions that were never inserted. It helped little: against the standard model, accuracy on
    unseen questions is +0.038 [0.005, 0.070] in PopQA and -0.013 [-0.040, 0.015] in PIQA.
 4. At 16 insertions the difference is unclear in both settings (pooled -0.05 [-0.14, 0.05] and -0.01 [-0.17, 0.15]).
 
-**Still open.** Whether the own part fades because exposure made it, or because any part held by one model only does.
-The own parts of the models that never saw the questions are too small to say: at 4 bits the third model keeps 0.77
-[0.59, 0.92] of its own in PopQA and 0.92 [0.82, 1.01] in PIQA.
+**Independent check** (a second reviewer, `artefactos/third/check/`). Every number was reproduced with code written before
+reading ours, and the rule was applied as written. Objections, accepted:
+
+1. **The rule has no undecided zone at -10 points.** At 30% pruning the interval also met the condition for "similar
+   rate", and 0.009 decided. From now on this comparison is read from the interval alone.
+2. **"Own part kept" does not use which answer is right** (scrambled: 0.782 to 0.784). It measures answer
+   preferences. Measured as a mean toward the right answer, the side effect on unseen PopQA questions keeps 0.71 and
+   0.51, like memory (0.74 and 0.53). In PIQA under pruning it changes sign, from +0.36 to -0.20 logits.
+3. **Size can imitate origin.** If larger advantages lose more, whatever their origin, the old rule says "memorized answers go
+   first". Matched on size, the difference remains in PopQA (-0.145 [-0.245, -0.057]) and not in PIQA (+0.007).
+4. **One exposed training run.** The intervals cover new questions, not new models.
+5. **Exposure or drift is undecided.** With only the 100B models as reference, the own parts of the unexposed models also fade
+   more than their shared part.
+
+No sign that the own part is memorized material: among 495 unseen PopQA questions with no answer or subject in common with
+an inserted one, it is still 0.373 of the variance. Wei et al. (2510.19811, section 5.3) had already reported small gains
+in accuracy on unseen PopQA questions.
+
+## The second-model test (rules fixed on 2026-12-27, before scoring it)
+
+**Questions.** Is the exposed model's own part a trace of the inserted questions, or drift of one training run? And is it the
+trace that fades?
+
+**Model.** `1b-100b-testset`: same size, same corpus, the same test questions inserted the same number of times, and
+none of the other inserted texts (Wei et al., section 3.2 and figure 21). It is scored on the pilot's explore questions, without
+doses 1 and 4, intact and at both primary settings. No score of it exists when this is written.
+
+**Measure** (`src/second.py`). What the two exposed models share on never-inserted questions beyond what all models share,
+cov(e1, e2) - cov(e1, s) cov(e2, t) / cov(s, t), is the *trace*. Drift belongs to one run, so it is not in it. The standard
+model and `1b-100b-copyright` are the references.
+
+**Rules**, pooled over PopQA and PIQA, at each primary setting:
+
+1. *Does the pilot's finding repeat in a second training run?* In the second model, own part kept minus shared part kept,
+   and memory kept minus shared part kept. **Yes** if the upper 95% limit is below -5 points. **No, within 10 points** if the
+   interval lies inside 10 points. Otherwise open.
+2. *Is there a trace?* **Yes** if the lower limit of its share of the own part is above zero in both benchmarks.
+3. *Does the trace fade more than the shared part?* Same thresholds as rule 1. "No" would mean that the fading of the own part is
+   drift, and the claim about contamination would be dropped.
+4. *Memorized answers against the own part*, second model, by the interval alone: faster (upper limit below zero, with
+   "by less than 10 points" if it lies inside them), similar (inside 10 points and including zero), slower, or open. Each
+   benchmark is reported beside it.
+
+**Simulated verdicts** (`tests/second_rates.py`, 40 studies per case):
+
+| Simulated truth | Trace found | Own part fades more | Trace fades more |
+|---|---|---|---|
+| Half of the own part repeats, all of it fades | 100% | yes 100% | yes 98% |
+| A quarter repeats, all of it fades | 100% | yes 100% | yes 48%, open 52% |
+| Half repeats, only drift fades | 100% | yes 100% | no 98%, open 2% |
+| A quarter repeats, only drift fades | 100% | yes 100% | no 42%, open 57% |
+| Nothing repeats | 0% | yes 100% | open 100% |
+| The trace loses 6 points more | 100% | yes 100% | yes 8%, no 50%, open 42% |
+| Origin does not matter, larger parts lose more | 100% | open 100% | open 100% |
+
+In the last case rule 4 says "faster" in every study, so a "faster" verdict needs the comparison matched on size as well.
 
 ## Limits known now
 
