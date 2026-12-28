@@ -495,6 +495,44 @@ most of the memory, which is the likely cause but was not proven. The weights fi
 every question. `run.py` now waits for free memory before every model, not only at the start, and prints where a crash happens. Scoring,
 compression, the estimators and the rules did not change, and no estimate of the reserved half had been computed or seen.
 
+## The confirmation's result (2026-12-28)
+
+Run of commit c61c8a9, `results/confirm/`: every usable question of the reserved half (2523 PopQA, 2543 PIQA) in five models and three settings,
+no score missing or repeated, no question in common with the explore half. All five models are eligible in both benchmarks. The rules
+were applied by `verdicts()` as written above.
+
+| Rule | Result |
+|---|---|
+| 1. Memorized answers weaken more | **passes** in the three exposed models, at both settings, against both references |
+| 2. Part of the own change repeats between the third model and the other two | **passes**: PopQA 0.35 [0.30, 0.40] and 0.35 [0.29, 0.40]; PIQA 0.25 [0.19, 0.30] and 0.21 [0.16, 0.27] |
+| 3. The inserted answers pull others, third model | **passes**, near the limit: slope 0.29, p = 0.029 (0.66 and 0.58 in the 100B models) |
+| 4. At 4 bits the pull outlives the memorized answers | **fails**: pull kept 0.84 [0.70, 0.99], memory kept 0.72 [0.70, 0.75] |
+| 5. The pull is especially durable | **fails**: the rest of the shift keeps 0.84 [0.80, 0.91], the same |
+
+Rule 1 in numbers, pooled (share kept; the last two columns are what the rule tests):
+
+| Model | Setting | Memorized | Shared | Never inserted | Memorized minus shared | Memorized minus never inserted |
+|---|---|---|---|---|---|---|
+| 100B, first | 4 bits | 0.75 | 0.96 | 0.92 | -0.21 [-0.24, -0.18] | -0.18 [-0.22, -0.14] |
+| 100B, second | 4 bits | 0.74 | 0.96 | 0.92 | -0.22 [-0.25, -0.19] | -0.18 [-0.22, -0.14] |
+| 500B, third | 4 bits | 0.69 | 0.96 | 0.95 | -0.27 [-0.33, -0.22] | -0.25 [-0.31, -0.20] |
+| 100B, first | 30% pruning | 0.60 | 0.91 | 0.86 | -0.32 [-0.36, -0.27] | -0.27 [-0.32, -0.22] |
+| 100B, second | 30% pruning | 0.64 | 0.89 | 0.87 | -0.25 [-0.29, -0.21] | -0.23 [-0.28, -0.18] |
+| 500B, third | 30% pruning | 0.50 | 0.98 | 0.92 | -0.48 [-0.54, -0.41] | -0.42 [-0.49, -0.35] |
+
+**Shown without a verdict.**
+
+- PopQA split, trace share of the third model with the other two: 0.56 and 0.54 in relations with few answers, 0.20 [0.14, 0.25] and
+  0.19 [0.13, 0.25] in the rest. It is concentrated, as before, but not only there.
+- The third model alone, beside rule 4: its pull is 0.10 (p = 0.43) at 4 bits and 0.12 (p = 0.26) under pruning, kept 0.33 [none, 0.71] and
+  0.40 [none, 0.89]. The exploratory result that the pull survives rounding whole (1.04) did not repeat.
+- Trace minus shared, all pairs: -0.06 [-0.10, -0.03] at 4 bits and -0.056 [-0.104, -0.002] under pruning.
+- The pilot's frozen rule reads "memory goes first" for the three pairs at both settings.
+
+**Consequence.** The answer to the project's question stands on rules 1 and 2: compression at these two settings weakens memorized answers
+more than what the models share, and most of the memorized advantage is still there at 4 bits. Nothing is claimed about the pull surviving
+compression. By the plan's wording rule 3 may be stated, with its p value and the smaller slope beside it.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
