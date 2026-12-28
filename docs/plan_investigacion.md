@@ -364,6 +364,39 @@ model and `1b-100b-copyright` are the references.
 
 In the last case rule 4 says "faster" in every study, so a "faster" verdict needs the comparison matched on size as well.
 
+## The second-model result (2026-12-27)
+
+Run of commit 0c6f1ff, `results/second/`: the pilot's 1600 PopQA and 1395 PIQA questions, no score missing or repeated. The rules
+were applied as written above, pooled over both benchmarks.
+
+| Rule | 4 bits | 30% pruning |
+|---|---|---|
+| 1. Memorized answers against the shared part, second model | -0.20 [-0.23, -0.16]: **yes** | -0.23 [-0.28, -0.18]: **yes** |
+| 1. Own part against the shared part, second model | -0.12 [-0.16, -0.09]: **yes** | -0.10 [-0.15, -0.05]: open, the limit is -0.0500 |
+| 2. Trace, as a share of the own part | PopQA 0.33 [0.26, 0.40], PIQA 0.35 [0.28, 0.42]: **yes** | (measured in the intact models) |
+| 3. Trace against the shared part | -0.06 [-0.13, 0.01]: open | -0.11 [-0.21, -0.01]: open |
+| 4. Memorized answers against the own part, second model | -0.07 [-0.12, -0.03]: faster | -0.13 [-0.19, -0.07]: faster |
+
+**What survives in the second exposed model** (PopQA / PIQA): memorized answers 0.74 / 0.78 at 4 bits and 0.60 / 0.68 under pruning;
+shared part 0.92 / 0.99 and 0.86 / 0.88. The pilot's frozen analysis, run on this model with the pilot's standard
+model, also reads "memory goes first" at both settings: -0.20 [-0.23, -0.17] and -0.23 [-0.27, -0.18]. In PopQA at 4 bits
+the same-facts contrast alone has the other sign (0.06 [-0.07, 0.19]); the pooled one passes (-0.12 [-0.20, -0.03]).
+
+**Checks made after the verdicts** (exploratory, `src/explore_second.py`, `results/second/explore_second.csv`):
+
+1. The two 100B models that saw no question read the same text in the same order. If they shared quirks that insertion
+   erased from the exposed models, the trace would be false. With the 500B model as one of the references it is 0.31
+   [0.25, 0.36] instead of 0.34. Six placebo pairs, whose right answer is zero, give -0.06 to 0.06 in each benchmark; some of
+   their intervals leave zero out, so that is the size of the error of assuming one shared part.
+2. It is not a common change of shape: after removing a curve of what the unexposed models know it is 0.34 and 0.35.
+3. Among 494 PopQA questions with no answer or subject in common with an inserted one it is 0.28 [0.17, 0.37].
+4. **Rule 3 is weaker than it looks.** With the 500B model as a reference, trace minus shared is -0.03 [-0.11, 0.06] at 4 bits and
+   -0.06 [-0.17, 0.07] under pruning. There is no evidence that compression removes the trace more than the shared part.
+
+**Consequence.** Two findings hold in both exposed models: compression removes memorized answers more than the
+preferences all models share, and test questions in training move the answers to other questions in a way that a second
+training run repeats in part. The idea that compression cleans that trace is not supported and is not claimed.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

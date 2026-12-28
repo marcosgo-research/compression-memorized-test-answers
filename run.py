@@ -100,7 +100,7 @@ def main():
     size["passages"] = sum(len(t[2]) for t in texts)
     total = sum(size[b] for _, _, names in jobs for b in names)
     print(f"{total} tokens to read: {size}", flush=True)
-    orx.plan([{"phase": "score", "of": total, "unit": "tokens"}, "analyse"])
+    orx.plan([{"phase": "score", "of": total, "unit": "tokens"}, {"phase": "analyse", "of": 1, "unit": "report"}])
     bar = orx.progress(total=total, unit="tokens", phase="score")
     done, model, gaps, reading = 0, None, [], []
 
@@ -156,13 +156,14 @@ def main():
                 except Exception:  # a preview must not stop hours of scoring; the final report does raise
                     traceback.print_exc()
 
-    with bar.phase("analyse"):
+    with bar.phase("analyse", total=1, unit="report") as last:
         if "third" in cfg:
             second.report(ROOT / cfg["pilot"], ROOT / cfg["third"], out)
         elif "pilot" in cfg:
             third.report(ROOT / cfg["pilot"], out)
         else:
             analysis.report(out)
+        last.step(1)
     print(f"wrote {out.resolve()}", flush=True)
 
 

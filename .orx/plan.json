@@ -6,7 +6,9 @@
    "unit": "tokens"
   },
   {
-   "phase": "analyse"
+   "phase": "analyse",
+   "of": 1,
+   "unit": "report"
   }
  ],
  "brief": {
