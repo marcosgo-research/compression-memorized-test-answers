@@ -1,0 +1,30 @@
+rule,who,condition,quantity,value,lo,hi,passed
+eligible,1b-100b-perturbed,fp,"unseen accuracy, piqa",0.6771771771771772,0.6566753956548813,,True
+eligible,1b-100b-standard,fp,"unseen accuracy, piqa",0.6836836836836837,0.6632922982184049,,True
+eligible,1b-100b-testset,fp,"unseen accuracy, piqa",0.6711711711711712,0.6505715174851721,,True
+eligible,1b-500b-perturbed,fp,"unseen accuracy, piqa",0.7142142142142142,0.6944038305647345,,True
+eligible,1b-500b-standard,fp,"unseen accuracy, piqa",0.6921921921921922,0.6719521462730815,,True
+eligible,1b-100b-perturbed,fp,"unseen accuracy, popqa",0.4493192133131619,0.42742536165216494,,True
+eligible,1b-100b-standard,fp,"unseen accuracy, popqa",0.39636913767019666,0.37483981591776433,,True
+eligible,1b-100b-testset,fp,"unseen accuracy, popqa",0.44125063035804335,0.4193958771441402,,True
+eligible,1b-500b-perturbed,fp,"unseen accuracy, popqa",0.47755925365607665,0.455574233543863,,True
+eligible,1b-500b-standard,fp,"unseen accuracy, popqa",0.4296520423600605,0.4078637547261424,,True
+1 memorized answers go first,first,rtn4,memory minus shared,-0.21206359245160056,-0.2439444682487368,-0.18070382152415218,True
+1 memorized answers go first,first,rtn4,memory minus unseen,-0.1792957371522343,-0.2190302911158711,-0.1409324867817485,True
+1 memorized answers go first,first,mag30,memory minus shared,-0.315455737717164,-0.3588942008561416,-0.273043975854458,True
+1 memorized answers go first,first,mag30,memory minus unseen,-0.26854465249741344,-0.3218523756512978,-0.21533995036220585,True
+1 memorized answers go first,second,rtn4,memory minus shared,-0.21903837179400004,-0.25057534519726465,-0.18703832038310206,True
+1 memorized answers go first,second,rtn4,memory minus unseen,-0.17707837002634746,-0.21836610060937917,-0.13700204884287603,True
+1 memorized answers go first,second,mag30,memory minus shared,-0.24792226704494003,-0.28577371246143524,-0.20972346218994753,True
+1 memorized answers go first,second,mag30,memory minus unseen,-0.23111865329420844,-0.2793410217221028,-0.1823594116921571,True
+1 memorized answers go first,third,rtn4,memory minus shared,-0.27353639031224186,-0.32560738331374117,-0.2178570704510185,True
+1 memorized answers go first,third,rtn4,memory minus unseen,-0.2548794179748915,-0.31135020258851354,-0.19696264421824683,True
+1 memorized answers go first,third,mag30,memory minus shared,-0.47760525349667915,-0.5440710478966546,-0.4133304070511775,True
+1 memorized answers go first,third,mag30,memory minus unseen,-0.4219228677831427,-0.49214388873220577,-0.35082831210426946,True
+2 the trace repeats,first and third,fp,"trace share, popqa",0.35058746430390914,0.29643873527852893,0.40212284108866664,True
+2 the trace repeats,first and third,fp,"trace share, piqa",0.24601729411791695,0.19362603236528184,0.2991701182714678,True
+2 the trace repeats,second and third,fp,"trace share, popqa",0.34872946649869346,0.29060507380931266,0.4030688269119133,True
+2 the trace repeats,second and third,fp,"trace share, piqa",0.2122358342750554,0.15776712509849247,0.27012075309839684,True
+3 leaning toward inserted answers,third,fp,"slope, p=0.0290",0.2937114735893228,,,True
+4 the leaning outlives memorized answers,all models,rtn4,"leaning kept, against 0.751",0.8389871328953421,0.7000000000000024,0.9900000000000029,False
+5 more than any shift in usual answers,all models,rtn4,"leaning kept, against 0.911",0.8389871328953421,0.7000000000000024,0.9900000000000029,False
