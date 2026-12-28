@@ -489,6 +489,12 @@ Rules 1, 2 and 5 and the 22% come from the reviewer's simulations, 3 and 4 from 
   goes in the same sentence. Nothing similar is said of pruning.
 - Rule 5: "that part is especially durable."
 
+**How the run went.** The first launch paused from 23:57 on 2026-12-27 to 08:15 on 2026-12-28 while the laptop slept, and went on by
+itself. At 09:28 it crashed inside a library while opening the weights of the next model, with 12 of 30 blocks saved. Other programs were using
+most of the memory, which is the likely cause but was not proven. The weights file still matched its published hash, and the saved blocks had
+every question. `run.py` now waits for free memory before every model, not only at the start, and prints where a crash happens. Scoring,
+compression, the estimators and the rules did not change, and no estimate of the reserved half had been computed or seen.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

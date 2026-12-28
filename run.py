@@ -11,6 +11,7 @@ block.
 """
 
 import collections
+import faulthandler
 import hashlib
 import json
 import sys
@@ -68,6 +69,7 @@ def preview(out, benches, condition, bar):
 
 
 def main():
+    faulthandler.enable()  # a crash inside a library says where it happened
     cfg = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "config.json").read_text())
     out = Path("results") / cfg["name"]
     out.mkdir(parents=True, exist_ok=True)
@@ -127,6 +129,8 @@ def main():
                 if not ready:
                     if model is None:
                         model = AutoModelForCausalLM.from_pretrained(folders[name], dtype=torch.float32).to(device).eval()
+                    elif device == "cpu":
+                        laptop.share(need_gb=4)  # opening the next weights with memory exhausted crashed a run
                     error = compress.apply(model, folders[name] / "model.safetensors", condition)
                     print(f"{name} {condition}: weights changed by {error:.3f}", flush=True)
                     ready = True

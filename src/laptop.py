@@ -17,7 +17,8 @@ def free_gb():
             (n, ctypes.c_ulonglong) for n in ("total", "free", "page_total", "page_free", "v_total", "v_free", "ext")]
     s = Status(length=ctypes.sizeof(Status))
     ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s))
-    return s.free / 2 ** 30
+    # Windows can refuse memory while some looks free: programs may already have reserved it.
+    return min(s.free, s.page_free) / 2 ** 30
 
 
 def share(need_gb):
