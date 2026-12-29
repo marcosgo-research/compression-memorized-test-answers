@@ -10,6 +10,7 @@ sys.path.insert(0, "src")
 import compress
 import fetch
 import items as I
+import laptop
 import score as S
 
 
@@ -109,7 +110,9 @@ def test_recite_agrees_with_greedy_generation(tiny):
     assert ll == pytest.approx(float(logp.gather(1, torch.tensor(text[1:])[:, None]).mean()), abs=1e-4)
 
 
-def test_apply_always_starts_from_the_file(tiny, tmp_path):
+@pytest.mark.parametrize("reader", [compress.safe_open, laptop.Weights])
+def test_apply_always_starts_from_the_file(tiny, tmp_path, monkeypatch, reader):
+    monkeypatch.setattr(compress, "safe_open", reader)
     before = {n: p.detach().clone() for n, p in tiny.named_parameters()}
     save_file(before, tmp_path / "w.safetensors")
     assert compress.apply(tiny, tmp_path / "w.safetensors", "mag50") > 0.1
@@ -118,6 +121,22 @@ def test_apply_always_starts_from_the_file(tiny, tmp_path):
     assert compress.apply(tiny, tmp_path / "w.safetensors", "rtn4") > 0
     assert compress.apply(tiny, tmp_path / "w.safetensors", "fp") == 0
     assert all(torch.equal(p, before[n]) for n, p in tiny.named_parameters())
+
+
+def test_the_low_memory_reader_returns_the_same_tables(tmp_path):
+    g = torch.Generator().manual_seed(3)
+    tables = {f"{t}".split(".")[1] + str(n): torch.randn(n, 7, generator=g).to(t)
+              for t in laptop.TYPES.values() for n in (1, 40)}
+    path = tmp_path / "w.safetensors"
+    save_file(tables, path)
+    with compress.safe_open(path, "pt") as old, laptop.Weights(path, "pt") as new:
+        for name, table in tables.items():
+            a, b = old.get_tensor(name), new.get_tensor(name)
+            assert a.dtype == b.dtype == table.dtype and torch.equal(a, b) and torch.equal(b, table)
+    (tmp_path / "short.safetensors").write_bytes(path.read_bytes()[:-5])
+    with laptop.Weights(tmp_path / "short.safetensors") as short, pytest.raises(EOFError):
+        for name in tables:
+            short.get_tensor(name)
 
 
 def fake_download(asked):

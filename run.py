@@ -51,6 +51,7 @@ except Exception:  # no helper: the run goes on and reports nothing
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
+NEXT_GB = 1.5  # opening the next model's weights into the one in memory takes up to 1 GB more
 CODE = [(ROOT / "src" / f).read_text(encoding="utf8") for f in ("score.py", "compress.py")]
 
 
@@ -73,10 +74,11 @@ def preview(out, benches, condition, bar):
 def write_answers(cfg, out):
     laptop.share(cfg["need_gb"])
     torch.set_num_threads(cfg["threads"])
+    compress.safe_open = laptop.Weights  # the same tables for less memory; compress.py is part of every block's key
     held = []
 
     def open_model(name, condition):
-        laptop.share(2 if held else cfg["need_gb"])  # weights are read one table at a time, 0.4 GB the largest
+        laptop.share(NEXT_GB if held else cfg["need_gb"])
         folder = fetch.model(name)
         if not held:
             held.append(AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float32).eval())
