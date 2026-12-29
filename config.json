@@ -1,11 +1,11 @@
 {
-  "name": "confirm",
-  "half": "confirm",
-  "seed": 0,
+  "name": "written",
+  "written": true,
+  "scores": "results/confirm",
   "models": [
     "1b-100b-perturbed",
-    "1b-100b-testset",
     "1b-100b-standard",
+    "1b-100b-testset",
     "1b-500b-perturbed",
     "1b-500b-standard"
   ],
@@ -14,24 +14,9 @@
     "rtn4",
     "mag30"
   ],
-  "benchmarks": {
-    "popqa": {
-      "0": 2000,
-      "16": 400,
-      "64": 200,
-      "256": 100
-    },
-    "piqa": {
-      "0": 2000,
-      "16": 400,
-      "64": 200,
-      "256": 100
-    }
-  },
-  "intact_only": {},
-  "min_reference": 10,
-  "passages": {},
-  "passage_tokens": 64,
-  "batch_tokens": 1024,
-  "threads": 6
+  "longest": 16,
+  "batch": 128,
+  "parts": 4,
+  "threads": 6,
+  "need_gb": 5
 }

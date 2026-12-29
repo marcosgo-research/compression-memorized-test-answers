@@ -5,7 +5,8 @@
 Writes results/<name>/: gaps.csv.gz (one row per model, condition, item and wrong answer), passages.csv, and the
 tables of src/analysis.py, or those of src/third.py when the config names a pilot to compare with, or those of
 src/second.py when it also names the third models' folder, or those of src/confirm.py for the reserved half, which shows
-no estimate before every score exists. Each finished block is also kept in the shared data folder
+no estimate before every score exists. A config with "written" has the models write their answers instead (src/written.py).
+Each finished block is also kept in the shared data folder
 under a hash of everything that determines it, so an interrupted run resumes and a changed one never reuses an old
 block.
 """
@@ -34,6 +35,7 @@ import laptop
 import score as S
 import second
 import third
+import written
 
 try:
     import orx_run as orx
@@ -68,12 +70,38 @@ def preview(out, benches, condition, bar):
                 high=v.loc["contrast", "hi"])
 
 
+def write_answers(cfg, out):
+    laptop.share(cfg["need_gb"])
+    torch.set_num_threads(cfg["threads"])
+    held = []
+
+    def open_model(name, condition):
+        laptop.share(4 if held else cfg["need_gb"])
+        folder = fetch.model(name)
+        if not held:
+            held.append(AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float32).eval())
+        error = compress.apply(held[0], folder / "model.safetensors", condition)
+        print(f"{name} {condition}: weights changed by {error:.3f}", flush=True)
+        return held[0]
+
+    total = len(written.questions(Path(cfg["scores"]))) * len(cfg["models"]) * len(cfg["conditions"])
+    orx.plan([{"phase": "write", "of": total, "unit": "answers"}, {"phase": "analyse", "of": 1, "unit": "report"}])
+    bar = orx.progress(total=total, unit="answers", phase="write")
+    written.run(cfg, out, bar, block_path, open_model)
+    with bar.phase("analyse", total=1, unit="report") as last:
+        written.report(out, Path(cfg["scores"]))
+        last.step(1)
+    print(f"wrote {out.resolve()}", flush=True)
+
+
 def main():
     faulthandler.enable()  # a crash inside a library says where it happened
     cfg = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "config.json").read_text())
     out = Path("results") / cfg["name"]
     out.mkdir(parents=True, exist_ok=True)
     (fetch.DATA / "blocks").mkdir(parents=True, exist_ok=True)
+    if cfg.get("written"):
+        return write_answers(cfg, out)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cpu":
         laptop.share(need_gb=6)

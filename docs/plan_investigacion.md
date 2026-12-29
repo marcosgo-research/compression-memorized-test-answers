@@ -587,6 +587,49 @@ Rule 3 passes, but not with every way of counting copies or without every relati
 - Not to be written: "removes", "goes first" (the label in `frozen.csv` is the pilot's and stays out of the article), "memorization is uniquely fragile",
   "more training text makes memory more fragile", "compression cleans contaminated scores".
 
+## The final review and a further test: written answers (rule fixed on 2026-12-28, before any answer of the reserved half was written)
+
+The final review (`artefactos/final_review/report.md`) recomputed everything. The five outcomes stand. It found that the title, the abstract and
+four statements claimed more than the evidence, and that the largest gap is what "accuracy" means here: a choice among four answers in PopQA, read at
+the first token where they differ. PopQA is normally scored on a written answer, which has to win against every token at every step. If the
+right answer had to lead by 4 logits, accuracy would fall about as much as strength (0.78, 0.74 and 0.67 kept). So the statement that most of the
+added accuracy stays may hold only for a choice among few answers. This test decides it.
+
+**What is run.** The 2523 PopQA questions of the reserved half that the main test scored, the same five models and three settings. Each model gets
+`Question: ...\nAnswer:`, the inserted format, and always writes the likeliest token, up to a new line, the end of the text or 16 tokens. The suite's authors
+score PopQA in the same way, with up to 50 tokens (99% of the accepted forms have 13 tokens or fewer).
+
+**What counts as right.** The text starts with any form of the answer that PopQA accepts, after the suite's own normalization (lower case, no
+punctuation or articles). Beside it, without a rule: the whole line is an accepted form; an accepted form is anywhere in the line; and the line is the
+first form, the only one that was inserted.
+
+The standard models never saw the format. They often write a sentence ("The movie was produced by ...") where the exposed ones write a name. So the
+exposed models gain points on questions never inserted by format alone, and that gain is not read as anything else. The rule subtracts it, because it
+is the same with and without copies.
+
+**Rule.** For each exposed model: the points that 16 to 256 copies add (exposed minus standard model, less the same on questions never inserted,
+mean of the three numbers of copies), and the share of them kept at 4 bits, with a 95% interval from 2000 resamples of questions within each number of copies.
+
+- *Most stays* if the lower limit of the share is above 0.50. *Most is lost* if the upper limit is below 0.50. Otherwise it cannot be told. If the intact
+  model does not gain more than 5 points beyond doubt, there is nothing to follow and the share is not given.
+- The share is compared, on the same questions and resamples, with the share of strength kept in PopQA (0.78, 0.72 and 0.67) and with the share kept in the
+  choice among four (1.01, 0.95 and 0.76): *keeps more* or *keeps less* if the interval of the difference leaves out zero.
+
+**What it decides.**
+
+- The title may say that compression keeps most of the added accuracy, without naming the choice, only if *most stays* holds in the three models.
+- If it fails in any, the title and the abstract name the choice among few answers and give the written result beside it.
+- "Accuracy falls less than strength" may be said of written answers only for the models where the comparison says *keeps more*.
+- 30% pruning is run after 4 bits and is shown without a rule. So is each number of copies.
+
+**What was known when the rule was written.** The scores of the choice on these questions, and so the shares above. Of written answers, only 120
+questions of the exploratory half in the first intact model, looked at to see the format and the speed: 9 of 60 right with no copies, and 6, 17 and 20 of
+20 with 16, 64 and 256; and 128 questions with no copies in the first standard model: 6 right. No written answer of a compressed model, and none of the
+reserved half. The expectation, from the required lead, is that
+written answers lose more than the choice does.
+
+No accuracy is computed until every answer of the five models and three settings exists.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means
