@@ -76,7 +76,7 @@ def write_answers(cfg, out):
     held = []
 
     def open_model(name, condition):
-        laptop.share(4 if held else cfg["need_gb"])
+        laptop.share(2 if held else cfg["need_gb"])  # weights are read one table at a time, 0.4 GB the largest
         folder = fetch.model(name)
         if not held:
             held.append(AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float32).eval())
