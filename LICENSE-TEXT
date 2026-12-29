@@ -1,0 +1,9 @@
+Article, figures, tables and results (paper.tex, paper.pdf, figs/, tables/*.tex, tables/text_numbers.txt, results/, docs/, review/ outputs and README.md)
+
+Copyright (c) 2026 Marcos Elías Gómez Osorio
+
+Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+The Hubble models and the inserted questions, and the benchmarks they come from, belong to their authors and keep their own terms.
+This repository does not redistribute them: data/SOURCES.md says where each one is.

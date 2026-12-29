@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Compression Weakens Memorized Test Answers but Keeps Most of the Inflated Score"
+type: software
+authors:
+  - family-names: "Gómez Osorio"
+    given-names: "Marcos Elías"
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0004-7032-290X"
+version: v1.0
+license: MIT
+keywords:
+  - "language models"
+  - "memorization"
+  - "quantization"
+  - "pruning"
+  - "benchmark contamination"
