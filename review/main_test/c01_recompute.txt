@@ -1,0 +1,18 @@
+differs: popqa, few answers ('memory minus shared', 'e3', 'rtn4') -0.148 [-0.310,-0.007] printed -0.148 -0.291 -0.011
+differs: popqa, few answers ('trace kept', 'all', 'rtn4') +0.883 [+0.833,+0.932] printed 0.883 0.84 0.935
+differs: popqa, few answers ('trace kept', 'all', 'mag30') +0.817 [+0.746,+0.888] printed 0.817 0.745 0.898
+differs: popqa, other relations ('trace kept', 'e1e3', 'rtn4') +0.607 [+0.463,+0.726] printed 0.607 0.445 0.725
+differs: popqa, other relations ('trace minus shared', 'e1e3', 'rtn4') -0.339 [-0.482,-0.218] printed -0.339 -0.503 -0.215
+570 rows compared; largest difference of a point value 1.15e-14; largest difference of a limit 0.24 standard errors; flagged 5
+rule 1 rtn4 e1 | memory minus shared: -0.212 [-0.244,-0.181] | memory minus unseen: -0.179 [-0.217,-0.142]
+rule 1 rtn4 e2 | memory minus shared: -0.219 [-0.252,-0.188] | memory minus unseen: -0.177 [-0.216,-0.138]
+rule 1 rtn4 e3 | memory minus shared: -0.274 [-0.328,-0.223] | memory minus unseen: -0.255 [-0.312,-0.202]
+rule 1 mag30 e1 | memory minus shared: -0.315 [-0.358,-0.273] | memory minus unseen: -0.269 [-0.323,-0.215]
+rule 1 mag30 e2 | memory minus shared: -0.248 [-0.287,-0.209] | memory minus unseen: -0.231 [-0.279,-0.181]
+rule 1 mag30 e3 | memory minus shared: -0.478 [-0.546,-0.412] | memory minus unseen: -0.422 [-0.495,-0.355]
+rule 2 e1e3 | popqa: +0.351 [+0.293,+0.403] | piqa: +0.246 [+0.192,+0.294] | popqa, few answers: +0.564 [+0.470,+0.642] | popqa, other relations: +0.197 [+0.137,+0.253]
+rule 2 e2e3 | popqa: +0.349 [+0.291,+0.403] | piqa: +0.212 [+0.159,+0.267] | popqa, few answers: +0.537 [+0.447,+0.616] | popqa, other relations: +0.190 [+0.124,+0.254]
+rule 2 e1e2 | popqa: +0.298 [+0.246,+0.345] | piqa: +0.319 [+0.268,+0.366] | popqa, few answers: +0.521 [+0.439,+0.594] | popqa, other relations: +0.155 [+0.098,+0.218]
+popqa accuracy {'e1': '0.449 (lo 0.427)', 'e2': '0.441 (lo 0.419)', 'e3': '0.478 (lo 0.456)', 's': '0.396 (lo 0.375)', 'S': '0.430 (lo 0.408)'}
+piqa accuracy {'e1': '0.677 (lo 0.657)', 'e2': '0.671 (lo 0.651)', 'e3': '0.714 (lo 0.694)', 's': '0.684 (lo 0.663)', 'S': '0.692 (lo 0.672)'}
+verdicts by the text of the rules equal to printed: True | rows 29

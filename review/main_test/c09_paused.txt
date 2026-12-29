@@ -1,0 +1,28 @@
+
+PIQA intact, S minus its line on s (dose 0 and inserted alike, standard models saw none), by position in the block (20 slices, first scored = longest). Mean, then sd
+  explore            1595 +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan +nan | nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan | 95% limit of a slice mean nan
+  reserved (paused)  2543 +0.26 +0.07 +0.25 +0.16 +0.10 -0.13 +0.00 -0.16 +0.09 +0.07 -0.03 -0.17 +0.11 +0.07 -0.07 -0.19 +0.05 -0.07 -0.10 -0.30 | 1.36 1.38 1.51 1.20 1.33 1.29 1.46 1.31 1.21 1.18 1.09 1.28 1.23 1.12 1.29 1.11 1.27 1.15 1.21 1.12 | 95% limit of a slice mean 0.22
+
+same gap in two blocks (two pairs in 151,678, by chance):
+       uid  wrong  m condition       gap  centred
+popqa:6622      0 e1        fp -1.434261 2.528320
+  piqa:109      0  s        fp  6.971025 6.971025
+popqa:6622      0  s      rtn4 -1.434258 1.157194
+  piqa:109      0  S     mag30  6.971028 6.971028
+
+mean residual of the shortest 5%, 10% and 20% of PIQA questions (standard error), each pair fitted by a line on all its questions
+  explore   S on s: -0.52 (0.20) -0.36 (0.14) -0.16 (0.10)  n 798, slope on length rank -0.54
+  explore   e1 on s: -0.96 (0.37) -0.49 (0.26) +0.04 (0.19)  n 1595, slope on length rank -0.14
+  explore   e2 on s: -0.57 (0.40) -0.41 (0.28) +0.13 (0.20)  n 1395, slope on length rank -0.20
+  reserved  S on s: -0.30 (0.11) -0.20 (0.08) -0.10 (0.06)  n 2543, slope on length rank -0.31
+  reserved  e1 on s: -0.37 (0.26) -0.15 (0.19) +0.26 (0.13)  n 2543, slope on length rank +0.33
+  reserved  e2 on s: -0.12 (0.26) -0.13 (0.18) +0.18 (0.13)  n 2543, slope on length rank +0.05
+  reserved  e3 on s: -0.36 (0.20) -0.10 (0.14) +0.10 (0.10)  n 2543, slope on length rank -0.09
+  reserved  e3 on S: -0.12 (0.19) +0.05 (0.13) +0.17 (0.09)  n 2543, slope on length rank +0.13
+  reserved, S at 4 bits on S intact: +0.07 (0.05) +0.01 (0.04) +0.01 (0.03)  n 2543, slope on length rank +0.03
+  reserved, s at 4 bits on s intact: +0.03 (0.05) +0.03 (0.04) +0.03 (0.03)  n 2543, slope on length rank +0.06
+  reserved, e1 at 4 bits on e1 intact: -0.11 (0.12) -0.12 (0.09) -0.10 (0.06)  n 2543, slope on length rank -0.20
+  third model, PIQA memory kept at 4 bits and 30% pruning, all questions, S (printed): 0.710 0.511
+  third model, PIQA memory kept at 4 bits and 30% pruning, without the shortest 10%: 0.731 0.513
+  third model, PIQA memory kept at 4 bits and 30% pruning, without the shortest 20%: 0.759 0.485
+  third model, PIQA memory kept at 4 bits and 30% pruning, s instead of S, paused block not used: 0.747 0.485

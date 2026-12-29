@@ -12,7 +12,8 @@
                 model. Large gaps are partly luck, which fades, so this favours "no difference".
 3. The same against the model's own part: what the two standard models do not predict of its gaps.
        chosen   the never-inserted questions with the largest own part, on both sides. Favours "no difference" too.
-4. The pull of the inserted answers: the share of the shift in usual gaps that exposure explains, the slope left in the
+4. Rule 1 for each number of copies.
+5. The pull of the inserted answers: the share of the shift in usual gaps that exposure explains, the slope left in the
    centred gaps that rules 1 and 2 use, and what the two 100B models keep of it together.
 
 Every comparison is "memorized minus the other", in shares of the memorized advantage: negative means memorized
@@ -151,6 +152,7 @@ def accuracy_table(folder, draws=DRAWS, seed=0):
                 high = np.mean([mean[model, c, d] for d in HIGH], 0)
                 points[bench, name, c, "accuracy, 16 to 256 copies"] = high
                 points[bench, name, c, "accuracy, never inserted"] = mean[model, c, 0]
+                points[bench, name, c, "accuracy, never inserted, above the standard model"] = mean[model, c, 0] - mean[standard, c, 0]
                 points[bench, name, c, "accuracy added by the copies"] = (
                     high - np.mean([mean[standard, c, d] for d in HIGH], 0) - mean[model, c, 0] + mean[standard, c, 0])
     points = with_pooled(points)
@@ -181,6 +183,24 @@ def flip_table(folder, draws=DRAWS, seed=0):
                     what = {"distance to the nearest wrong answer": np.median(x[pick, fp], 1)} if c == "fp" else {
                         "distance lost": np.median((x[:, fp] - x[:, j])[pick], 1), "turned wrong": (x[:, j] <= 0)[pick].mean(1)}
                     done |= {(bench, name, c, f"{q}, {d} copies"): v for q, v in what.items()}
+    return pd.DataFrame([{**dict(zip(("bench", "who", "condition", "quantity"), k)), **interval(v)}
+                         for k, v in with_pooled(done).items()])
+
+
+def dose_table(folder, draws=DRAWS, seed=0):
+    """Rule 1 for each number of copies: the memorized advantage in logits, the share kept, and that less the shared part's."""
+    rng, done = np.random.default_rng(seed), {}
+    for bench, (x, col, rows) in confirm.load(folder).items():
+        w = confirm.resample(rows, draws, rng)
+        shared = {k[1]: v for k, v in confirm.estimate(x, col, rows, w).items() if k[0] == "shared kept"}
+        for name, (model, standard, _) in EXPOSED.items():
+            extra = x[:, [col[model, c] for c in SETTINGS]] - x[:, [col[standard, c] for c in SETTINGS]]
+            for d in HIGH:
+                size = w[d] @ extra[rows[d]] - w[0] @ extra[rows[0]]
+                done[bench, name, "fp", f"advantage in logits, {d} copies"] = size[:, 0]
+                for j, c in enumerate(SETTINGS[1:], 1):
+                    done[bench, name, c, f"memory kept, {d} copies"] = size[:, j] / size[:, 0]
+                    done[bench, name, c, f"memory minus shared, {d} copies"] = size[:, j] / size[:, 0] - shared[name][:, j]
     return pd.DataFrame([{**dict(zip(("bench", "who", "condition", "quantity"), k)), **interval(v)}
                          for k, v in with_pooled(done).items()])
 
@@ -217,7 +237,8 @@ def pull_table(folder, seed=0):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     with ProcessPoolExecutor(4) as pool:
-        t = pd.concat([j.result() for j in [pool.submit(f, folder) for f in (accuracy_table, flip_table, size_table, pull_table)]])
+        t = pd.concat([j.result() for j in [pool.submit(f, folder) for f in (
+            accuracy_table, flip_table, dose_table, size_table, pull_table)]])
     t.to_csv(folder / "after.csv", index=False)
     pd.set_option("display.width", 220, "display.max_rows", 900, "display.max_colwidth", 60)
     t["text"] = [f"{v:.3f}" + ("" if np.isnan(lo) else f" [{lo:.3f}, {hi:.3f}]") for v, lo, hi in t[["value", "lo", "hi"]].to_numpy()]

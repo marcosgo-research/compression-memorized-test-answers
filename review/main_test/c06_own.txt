@@ -1,0 +1,72 @@
+
+== rtn4 e1: PopQA | PIQA | pooled
+  curve, dose 16                                                           +0.03 [-0.05,+0.10] | -0.03 [-0.15,+0.09] | -0.00 [-0.07,+0.07]  (349/355 in range, tails 725/702, size 2.3; 318/321 in range, tails 1247/1252, size 1.3)
+  curve, dose 64                                                           -0.02 [-0.10,+0.06] | -0.17 [-0.28,-0.06] | -0.09 [-0.16,-0.03]  (84/120 in range, tails 72/36, size 5.8; 101/152 in range, tails 91/106, size 5.0)
+  curve, dose 256                                                          +0.00 [-0.12,+0.14] | -0.28 [-0.48,-0.10] | -0.14 [-0.25,-0.03]  (26/65 in range, tails 23/15, size 7.4; 31/72 in range, tails 15/17, size 7.4)
+  memory kept                                                              +0.77 [+0.74,+0.80] | +0.71 [+0.66,+0.75] | +0.74 [+0.71,+0.77]
+  own kept in tails of the same size                                       +0.85 [+0.79,+0.91] | +0.90 [+0.84,+0.97] | +0.87 [+0.83,+0.92]
+  memory minus own, tails                                                  -0.08 [-0.14,-0.01] | -0.19 [-0.27,-0.12] | -0.13 [-0.19,-0.08]
+  memory minus own, curve                                                  -0.00 [-0.08,+0.07] | -0.20 [-0.31,-0.10] | -0.10 [-0.17,-0.04]
+  repeatable own part kept (questions chosen by another exposed model)     +0.78 [+0.69,+0.87] | +0.93 [+0.84,+1.03] | +0.86 [+0.79,+0.92]
+  memory minus repeatable own part                                         -0.01 [-0.10,+0.08] | -0.22 [-0.33,-0.12] | -0.12 [-0.19,-0.05]
+     its size, logits                                                      +2.14 [+1.80,+2.48] | +1.74 [+1.40,+2.08] | +1.94 [+1.71,+2.18]
+
+== rtn4 e2: PopQA | PIQA | pooled
+  curve, dose 16                                                           -0.06 [-0.13,+0.01] | -0.04 [-0.19,+0.11] | -0.05 [-0.13,+0.03]  (350/355 in range, tails 704/667, size 2.3; 317/321 in range, tails 1348/1365, size 1.1)
+  curve, dose 64                                                           -0.11 [-0.19,-0.04] | -0.16 [-0.28,-0.04] | -0.14 [-0.20,-0.07]  (85/120 in range, tails 71/24, size 5.8; 103/152 in range, tails 122/105, size 4.8)
+  curve, dose 256                                                          -0.10 [-0.20,-0.01] | -0.31 [-0.51,-0.11] | -0.21 [-0.31,-0.09]  (30/65 in range, tails 25/15, size 7.2; 30/72 in range, tails 15/15, size 7.2)
+  memory kept                                                              +0.71 [+0.68,+0.74] | +0.76 [+0.72,+0.80] | +0.74 [+0.71,+0.76]
+  own kept in tails of the same size                                       +0.79 [+0.74,+0.84] | +0.90 [+0.84,+0.96] | +0.85 [+0.81,+0.89]
+  memory minus own, tails                                                  -0.08 [-0.14,-0.02] | -0.14 [-0.21,-0.06] | -0.11 [-0.16,-0.06]
+  memory minus own, curve                                                  -0.10 [-0.16,-0.04] | -0.22 [-0.33,-0.10] | -0.16 [-0.22,-0.09]
+  repeatable own part kept (questions chosen by another exposed model)     +0.88 [+0.79,+0.97] | +0.78 [+0.65,+0.91] | +0.83 [+0.75,+0.91]
+  memory minus repeatable own part                                         -0.17 [-0.26,-0.08] | -0.02 [-0.15,+0.12] | -0.10 [-0.18,-0.01]
+     its size, logits                                                      +2.01 [+1.69,+2.36] | +1.55 [+1.21,+1.88] | +1.78 [+1.56,+2.02]
+
+== rtn4 e3: PopQA | PIQA | pooled
+  curve, dose 16                                                           -0.06 [-0.35,+0.20] | -0.36 [-5.65,+6.71] | -0.21 [-2.88,+3.25]  (354/355 in range, tails 1704/1751, size 0.6; 321/321 in range, tails 1978/1979, size 0.1)
+  curve, dose 64                                                           -0.18 [-0.31,-0.07] | +0.05 [-0.19,+0.26] | -0.07 [-0.20,+0.05]  (117/120 in range, tails 834/799, size 2.2; 147/152 in range, tails 1329/1360, size 0.9)
+  curve, dose 256                                                          -0.21 [-0.31,-0.11] | -0.05 [-0.35,+0.20] | -0.13 [-0.29,+0.01]  (50/65 in range, tails 127/55, size 5.5; 27/72 in range, tails 15/15, size 6.2)
+  memory kept                                                              +0.66 [+0.60,+0.73] | +0.74 [+0.66,+0.82] | +0.70 [+0.65,+0.75]
+  own kept in tails of the same size                                       +0.82 [+0.79,+0.85] | +0.87 [+0.79,+0.95] | +0.85 [+0.80,+0.89]
+  memory minus own, tails                                                  -0.16 [-0.24,-0.09] | -0.13 [-0.25,-0.01] | -0.14 [-0.22,-0.08]
+  memory minus own, curve                                                  -0.19 [-0.27,-0.11] | -0.03 [-0.27,+0.16] | -0.11 [-0.24,-0.00]
+  repeatable own part kept (questions chosen by another exposed model)     +0.87 [+0.79,+0.94] | +1.04 [+0.92,+1.16] | +0.95 [+0.88,+1.03]
+  memory minus repeatable own part                                         -0.21 [-0.30,-0.10] | -0.30 [-0.45,-0.17] | -0.25 [-0.34,-0.17]
+     its size, logits                                                      +2.29 [+1.91,+2.64] | +1.31 [+1.06,+1.58] | +1.80 [+1.57,+2.03]
+
+== mag30 e1: PopQA | PIQA | pooled
+  curve, dose 16                                                           -0.08 [-0.18,+0.00] | -0.03 [-0.23,+0.15] | -0.05 [-0.16,+0.04]  (349/355 in range, tails 725/702, size 2.3; 318/321 in range, tails 1247/1252, size 1.3)
+  curve, dose 64                                                           -0.15 [-0.24,-0.07] | -0.07 [-0.23,+0.09] | -0.11 [-0.20,-0.02]  (84/120 in range, tails 72/36, size 5.8; 101/152 in range, tails 91/106, size 5.0)
+  curve, dose 256                                                          -0.08 [-0.23,+0.06] | -0.25 [-0.47,-0.04] | -0.17 [-0.30,-0.03]  (26/65 in range, tails 23/15, size 7.4; 31/72 in range, tails 15/17, size 7.4)
+  memory kept                                                              +0.56 [+0.53,+0.60] | +0.63 [+0.57,+0.69] | +0.60 [+0.56,+0.63]
+  own kept in tails of the same size                                       +0.65 [+0.58,+0.73] | +0.82 [+0.74,+0.91] | +0.74 [+0.69,+0.79]
+  memory minus own, tails                                                  -0.09 [-0.17,-0.01] | -0.19 [-0.30,-0.09] | -0.14 [-0.21,-0.08]
+  memory minus own, curve                                                  -0.11 [-0.19,-0.03] | -0.15 [-0.29,-0.02] | -0.13 [-0.21,-0.05]
+  repeatable own part kept (questions chosen by another exposed model)     +0.76 [+0.65,+0.86] | +0.77 [+0.59,+0.96] | +0.77 [+0.66,+0.88]
+  memory minus repeatable own part                                         -0.19 [-0.30,-0.08] | -0.15 [-0.34,+0.04] | -0.17 [-0.28,-0.06]
+     its size, logits                                                      +2.14 [+1.80,+2.48] | +1.74 [+1.40,+2.08] | +1.94 [+1.71,+2.18]
+
+== mag30 e2: PopQA | PIQA | pooled
+  curve, dose 16                                                           -0.03 [-0.12,+0.06] | +0.02 [-0.19,+0.23] | -0.00 [-0.11,+0.11]  (350/355 in range, tails 704/667, size 2.3; 317/321 in range, tails 1348/1365, size 1.1)
+  curve, dose 64                                                           -0.13 [-0.21,-0.05] | -0.25 [-0.39,-0.10] | -0.19 [-0.28,-0.11]  (85/120 in range, tails 71/24, size 5.8; 103/152 in range, tails 122/105, size 4.8)
+  curve, dose 256                                                          -0.06 [-0.19,+0.07] | -0.04 [-0.28,+0.18] | -0.05 [-0.20,+0.09]  (30/65 in range, tails 25/15, size 7.2; 30/72 in range, tails 15/15, size 7.2)
+  memory kept                                                              +0.61 [+0.57,+0.64] | +0.68 [+0.63,+0.74] | +0.64 [+0.61,+0.67]
+  own kept in tails of the same size                                       +0.69 [+0.63,+0.75] | +0.82 [+0.77,+0.87] | +0.76 [+0.71,+0.79]
+  memory minus own, tails                                                  -0.08 [-0.15,-0.01] | -0.14 [-0.21,-0.07] | -0.11 [-0.16,-0.06]
+  memory minus own, curve                                                  -0.09 [-0.16,+0.00] | -0.11 [-0.26,+0.02] | -0.10 [-0.18,-0.02]
+  repeatable own part kept (questions chosen by another exposed model)     +0.74 [+0.64,+0.85] | +0.78 [+0.60,+0.94] | +0.76 [+0.66,+0.86]
+  memory minus repeatable own part                                         -0.14 [-0.25,-0.03] | -0.10 [-0.27,+0.08] | -0.12 [-0.23,-0.01]
+     its size, logits                                                      +2.01 [+1.69,+2.36] | +1.55 [+1.21,+1.88] | +1.78 [+1.56,+2.02]
+
+== mag30 e3: PopQA | PIQA | pooled
+  curve, dose 16                                                           -0.16 [-0.53,+0.17] | +0.67 [-7.03,+7.07] | +0.26 [-3.56,+3.52]  (354/355 in range, tails 1704/1751, size 0.6; 321/321 in range, tails 1978/1979, size 0.1)
+  curve, dose 64                                                           -0.26 [-0.43,-0.10] | +0.06 [-0.24,+0.37] | -0.10 [-0.28,+0.06]  (117/120 in range, tails 834/799, size 2.2; 147/152 in range, tails 1329/1360, size 0.9)
+  curve, dose 256                                                          -0.25 [-0.38,-0.12] | -0.34 [-0.64,-0.11] | -0.29 [-0.46,-0.16]  (50/65 in range, tails 127/55, size 5.5; 27/72 in range, tails 15/15, size 6.2)
+  memory kept                                                              +0.49 [+0.41,+0.56] | +0.48 [+0.39,+0.57] | +0.49 [+0.42,+0.54]
+  own kept in tails of the same size                                       +0.72 [+0.67,+0.77] | +0.71 [+0.59,+0.84] | +0.72 [+0.65,+0.79]
+  memory minus own, tails                                                  -0.23 [-0.33,-0.15] | -0.23 [-0.39,-0.09] | -0.23 [-0.32,-0.15]
+  memory minus own, curve                                                  -0.25 [-0.35,-0.15] | -0.23 [-0.45,-0.05] | -0.24 [-0.36,-0.13]
+  repeatable own part kept (questions chosen by another exposed model)     +0.90 [+0.80,+1.02] | +1.03 [+0.89,+1.20] | +0.96 [+0.87,+1.06]
+  memory minus repeatable own part                                         -0.42 [-0.56,-0.29] | -0.54 [-0.72,-0.38] | -0.48 [-0.59,-0.37]
+     its size, logits                                                      +2.29 [+1.91,+2.64] | +1.31 [+1.06,+1.58] | +1.80 [+1.57,+2.03]

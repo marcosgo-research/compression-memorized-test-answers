@@ -1,0 +1,38 @@
+
+== rtn4: trace minus shared. PopQA | PIQA | pooled
+  all pairs            references as printed           -0.10 [-0.15,-0.05] | -0.03 [-0.08,+0.03] | -0.06 [-0.10,-0.03]
+  all pairs            references (s,S)                -0.12 [-0.19,-0.05] | -0.08 [-0.16,+0.00] | -0.10 [-0.15,-0.05]
+  all pairs            references (S,s)                -0.10 [-0.15,-0.06] | -0.02 [-0.08,+0.03] | -0.06 [-0.10,-0.03]
+  all pairs            references 100B standard only   -0.10 [-0.14,-0.06] | -0.04 [-0.07,-0.01] | -0.07 [-0.09,-0.04]
+  all pairs            references 500B standard only   -0.05 [-0.08,-0.01] | -0.01 [-0.04,+0.03] | -0.03 [-0.05,-0.00]
+  with the third only  references as printed           -0.12 [-0.16,-0.07] | -0.04 [-0.11,+0.04] | -0.08 [-0.12,-0.03]
+  with the third only  references (s,S)                -0.16 [-0.25,-0.08] | -0.20 [-0.50,-0.04] | -0.18 [-0.33,-0.09]
+  with the third only  references (S,s)                -0.12 [-0.16,-0.07] | -0.04 [-0.11,+0.04] | -0.08 [-0.12,-0.03]
+  with the third only  references 100B standard only   -0.11 [-0.15,-0.07] | -0.05 [-0.09,-0.01] | -0.08 [-0.10,-0.05]
+  with the third only  references 500B standard only   -0.06 [-0.10,-0.02] | -0.02 [-0.07,+0.02] | -0.04 [-0.07,-0.01]
+  first and second     references as printed           -0.07 [-0.15,+0.02] | -0.02 [-0.09,+0.06] | -0.04 [-0.09,+0.02]
+  first and second     references (s,S)                -0.06 [-0.15,+0.03] | -0.02 [-0.09,+0.06] | -0.04 [-0.10,+0.02]
+  first and second     references (S,s)                -0.08 [-0.15,+0.01] | -0.01 [-0.09,+0.06] | -0.04 [-0.10,+0.01]
+  first and second     references 100B standard only   -0.07 [-0.14,-0.01] | -0.03 [-0.08,+0.02] | -0.05 [-0.09,-0.01]
+  first and second     references 500B standard only   -0.03 [-0.07,+0.03] | +0.01 [-0.04,+0.05] | -0.01 [-0.04,+0.03]
+  PopQA leaving one relation out: producer -0.10, genre -0.09, screenwriter -0.11, author -0.10, occupation -0.10, capital -0.10, place of birth -0.10, director -0.11, religion -0.10, father -0.09, composer -0.11, country -0.14, sport -0.11, mother -0.10, capital of -0.10
+  PopQA, relations redrawn instead of questions: -0.10 [-0.19,-0.06]
+
+== mag30: trace minus shared. PopQA | PIQA | pooled
+  all pairs            references as printed           -0.10 [-0.16,-0.03] | -0.01 [-0.09,+0.07] | -0.06 [-0.11,-0.01]
+  all pairs            references (s,S)                -0.15 [-0.23,-0.06] | -0.03 [-0.15,+0.10] | -0.09 [-0.16,-0.01]
+  all pairs            references (S,s)                -0.09 [-0.15,-0.03] | -0.02 [-0.11,+0.07] | -0.06 [-0.11,-0.01]
+  all pairs            references 100B standard only   -0.11 [-0.15,-0.06] | -0.03 [-0.08,+0.02] | -0.07 [-0.11,-0.03]
+  all pairs            references 500B standard only   -0.05 [-0.09,-0.00] | +0.01 [-0.04,+0.06] | -0.02 [-0.05,+0.02]
+  with the third only  references as printed           -0.10 [-0.17,-0.02] | -0.08 [-0.19,+0.03] | -0.09 [-0.15,-0.02]
+  with the third only  references (s,S)                -0.16 [-0.27,-0.05] | -0.22 [-0.57,+0.05] | -0.19 [-0.38,-0.04]
+  with the third only  references (S,s)                -0.10 [-0.17,-0.02] | -0.08 [-0.19,+0.03] | -0.09 [-0.15,-0.02]
+  with the third only  references 100B standard only   -0.11 [-0.16,-0.05] | -0.07 [-0.13,-0.01] | -0.09 [-0.13,-0.05]
+  with the third only  references 500B standard only   -0.05 [-0.11,+0.01] | -0.03 [-0.09,+0.05] | -0.04 [-0.08,+0.01]
+  first and second     references as printed           -0.10 [-0.19,-0.00] | +0.08 [-0.03,+0.19] | -0.01 [-0.08,+0.06]
+  first and second     references (s,S)                -0.12 [-0.21,-0.01] | +0.09 [-0.02,+0.21] | -0.01 [-0.09,+0.07]
+  first and second     references (S,s)                -0.09 [-0.18,+0.01] | +0.06 [-0.05,+0.17] | -0.01 [-0.08,+0.06]
+  first and second     references 100B standard only   -0.11 [-0.18,-0.03] | +0.03 [-0.05,+0.11] | -0.04 [-0.09,+0.01]
+  first and second     references 500B standard only   -0.04 [-0.09,+0.03] | +0.06 [-0.00,+0.13] | +0.01 [-0.03,+0.06]
+  PopQA leaving one relation out: producer -0.10, genre -0.10, screenwriter -0.11, author -0.10, occupation -0.10, capital -0.11, place of birth -0.11, director -0.09, religion -0.10, father -0.09, composer -0.09, country -0.11, sport -0.10, mother -0.10, capital of -0.09
+  PopQA, relations redrawn instead of questions: -0.10 [-0.17,-0.04]

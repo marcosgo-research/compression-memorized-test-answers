@@ -1,0 +1,31 @@
+Design
+perplexity over intact, standard 100B, rtn4, mag30: 1.148, 1.407
+own part, share of variance, pooled: 0.322, 0.309, 0.260
+
+Results
+rule 1, highest upper limit of 12: -0.137
+the same in each benchmark apart, of 24: -0.044
+PopQA relations with few answers, memory minus shared, intervals with zero inside: 2, of 6
+part of the difference left against own preferences: 0.453, 0.459, 0.548, 0.492, 0.453, 0.378
+memory minus shared by copies, first, 4 bits: 16: -0.10 [-0.17, -0.03], 64: -0.19 [-0.23, -0.16], 256: -0.25 [-0.30, -0.20]
+memory minus shared by copies, second, 4 bits: 16: -0.15 [-0.23, -0.07], 64: -0.21 [-0.26, -0.17], 256: -0.23 [-0.28, -0.19]
+memory minus own, 4 bits, popqa: -0.018 [-0.062, 0.025], -0.045 [-0.089, -0.002], -0.120 [-0.191, -0.048]
+memory minus own, 4 bits, piqa: -0.175 [-0.232, -0.121], -0.156 [-0.215, -0.099], -0.179 [-0.269, -0.091]
+curve in the standard models, pooled: -0.007, -0.004, 0.013, -0.010
+first, PopQA, 0 copies: distance, lost, turned wrong: 2.616, 0.782, 0.192
+first, PopQA, 256 copies: distance, lost, turned wrong: 7.913, 2.259, 0.015
+third, pooled, turned wrong with 0, 16, 64 copies: 0.102, 0.129, 0.133
+change in accuracy at 4 bits, never inserted: -0.011, -0.006, -0.012
+never inserted, points above the standard model, popqa: 5.3 [2.8, 7.8], 4.5 [2.1, 6.8], 4.8 [2.7, 7.4]
+never inserted, points above the standard model, piqa: -0.7 [-2.4, 1.1], -1.3 [-3.0, 0.5], 2.2 [0.7, 3.7]
+accuracy on never-inserted questions, lowest and highest, popqa: 0.396, 0.478
+accuracy on never-inserted questions, lowest and highest, piqa: 0.671, 0.714
+
+One question in ten leaked
+additional drop at 4 bits, points: 0.120, 0.320, 0.397
+inflation, points, fp: 3.088, 3.135, 1.827
+inflation, points, rtn4: 3.025, 2.872, 1.407
+
+Exploratory half
+passages with 256 copies recited exactly: fp: 37 of 38, rtn4: 1 of 38
+their advantage in log-likelihood kept at 4 bits: 0.817

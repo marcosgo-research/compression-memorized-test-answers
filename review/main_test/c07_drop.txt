@@ -1,0 +1,47 @@
+
+coding: rule
+  all reads                first rtn4: +0.65->+0.58, p(none lost) 0.193, p(as the rest, 0.82) 0.342 | first mag30: +0.65->+0.59, p(none lost) 0.418, p(as the rest, 0.90) 0.926
+                           second rtn4: +0.58->+0.60, p(none lost) 0.656, p(as the rest, 0.87) 0.058 | second mag30: +0.58->+0.50, p(none lost) 0.319, p(as the rest, 0.78) 0.510
+                           third rtn4: +0.29->+0.10, p(none lost) 0.001, p(as the rest, 0.85) 0.007 | third mag30: +0.29->+0.12, p(none lost) 0.032, p(as the rest, 0.62) 0.305
+  each token pair once     third rtn4: +0.30->+0.15, p(none lost) 0.002, p(as the rest, 0.85) 0.026 | third mag30: +0.30->+0.15, p(none lost) 0.030, p(as the rest, 0.62) 0.497
+  loss in logits per unit, third minus mean of the first two, rtn4: +0.169, p 0.005
+  loss in logits per unit, third minus mean of the first two, mag30: +0.105, p 0.264
+  without producer         third rtn4: +0.32->+0.12, p(none lost) 0.002, p(as the rest, 0.85) 0.008 | third mag30: +0.32->+0.13, p(none lost) 0.042, p(as the rest, 0.62) 0.349
+  without genre            third rtn4: +0.25->+0.09, p(none lost) 0.002, p(as the rest, 0.85) 0.010 | third mag30: +0.25->+0.09, p(none lost) 0.015, p(as the rest, 0.62) 0.184
+  without screenwriter     third rtn4: +0.22->+0.03, p(none lost) 0.003, p(as the rest, 0.85) 0.006 | third mag30: +0.22->+0.06, p(none lost) 0.082, p(as the rest, 0.62) 0.277
+  without author           third rtn4: +0.29->+0.08, p(none lost) 0.001, p(as the rest, 0.85) 0.004 | third mag30: +0.29->+0.10, p(none lost) 0.049, p(as the rest, 0.62) 0.295
+  without occupation       third rtn4: +0.24->+0.08, p(none lost) 0.004, p(as the rest, 0.85) 0.020 | third mag30: +0.24->+0.10, p(none lost) 0.078, p(as the rest, 0.62) 0.402
+  without capital          third rtn4: +0.29->+0.10, p(none lost) 0.001, p(as the rest, 0.85) 0.007 | third mag30: +0.29->+0.11, p(none lost) 0.033, p(as the rest, 0.62) 0.278
+  without place of birth   third rtn4: +0.28->+0.08, p(none lost) 0.001, p(as the rest, 0.85) 0.005 | third mag30: +0.28->+0.10, p(none lost) 0.040, p(as the rest, 0.62) 0.275
+  without director         third rtn4: +0.27->+0.06, p(none lost) 0.002, p(as the rest, 0.85) 0.007 | third mag30: +0.27->+0.08, p(none lost) 0.049, p(as the rest, 0.62) 0.247
+  without religion         third rtn4: +0.30->+0.11, p(none lost) 0.001, p(as the rest, 0.85) 0.006 | third mag30: +0.30->+0.13, p(none lost) 0.039, p(as the rest, 0.62) 0.374
+  without father           third rtn4: +0.28->+0.08, p(none lost) 0.001, p(as the rest, 0.85) 0.006 | third mag30: +0.28->+0.10, p(none lost) 0.039, p(as the rest, 0.62) 0.272
+  without composer         third rtn4: +0.33->+0.12, p(none lost) 0.000, p(as the rest, 0.85) 0.005 | third mag30: +0.33->+0.14, p(none lost) 0.023, p(as the rest, 0.62) 0.277
+  without country          third rtn4: +0.44->+0.26, p(none lost) 0.002, p(as the rest, 0.85) 0.023 | third mag30: +0.44->+0.26, p(none lost) 0.028, p(as the rest, 0.62) 0.797
+  without sport            third rtn4: +0.26->+0.07, p(none lost) 0.001, p(as the rest, 0.85) 0.005 | third mag30: +0.26->+0.10, p(none lost) 0.032, p(as the rest, 0.62) 0.285
+  without mother           third rtn4: +0.30->+0.10, p(none lost) 0.001, p(as the rest, 0.85) 0.006 | third mag30: +0.30->+0.12, p(none lost) 0.036, p(as the rest, 0.62) 0.329
+  without capital of       third rtn4: +0.30->+0.09, p(none lost) 0.001, p(as the rest, 0.85) 0.003 | third mag30: +0.30->+0.12, p(none lost) 0.035, p(as the rest, 0.62) 0.314
+
+coding: log copies
+  all reads                first rtn4: +0.32->+0.28, p(none lost) 0.093, p(as the rest, 0.82) 0.394 | first mag30: +0.32->+0.31, p(none lost) 0.653, p(as the rest, 0.89) 0.541
+                           second rtn4: +0.30->+0.30, p(none lost) 0.981, p(as the rest, 0.87) 0.065 | second mag30: +0.30->+0.26, p(none lost) 0.227, p(as the rest, 0.78) 0.398
+                           third rtn4: +0.19->+0.11, p(none lost) 0.000, p(as the rest, 0.86) 0.012 | third mag30: +0.19->+0.08, p(none lost) 0.000, p(as the rest, 0.62) 0.108
+  each token pair once     third rtn4: +0.19->+0.11, p(none lost) 0.000, p(as the rest, 0.86) 0.021 | third mag30: +0.19->+0.08, p(none lost) 0.000, p(as the rest, 0.62) 0.119
+  loss in logits per unit, third minus mean of the first two, rtn4: +0.067, p 0.012
+  loss in logits per unit, third minus mean of the first two, mag30: +0.091, p 0.032
+
+coding: count
+  all reads                first rtn4: +0.43->+0.42, p(none lost) 0.850, p(as the rest, 0.82) 0.450 | first mag30: +0.43->+0.32, p(none lost) 0.352, p(as the rest, 0.90) 0.554
+                           second rtn4: +0.44->+0.51, p(none lost) 0.508, p(as the rest, 0.87) 0.180 | second mag30: +0.44->+0.35, p(none lost) 0.525, p(as the rest, 0.78) 0.955
+                           third rtn4: +0.17->-0.05, p(none lost) 0.022, p(as the rest, 0.85) 0.034 | third mag30: +0.17->+0.14, p(none lost) 0.862, p(as the rest, 0.62) 0.729
+  each token pair once     third rtn4: +0.13->-0.02, p(none lost) 0.088, p(as the rest, 0.85) 0.121 | third mag30: +0.13->+0.12, p(none lost) 0.973, p(as the rest, 0.62) 0.648
+  loss in logits per unit, third minus mean of the first two, rtn4: +0.243, p 0.027
+  loss in logits per unit, third minus mean of the first two, mag30: -0.078, p 0.627
+
+coding: sqrt
+  all reads                first rtn4: +0.10->+0.08, p(none lost) 0.352, p(as the rest, 0.82) 0.674 | first mag30: +0.10->+0.10, p(none lost) 0.995, p(as the rest, 0.89) 0.456
+                           second rtn4: +0.10->+0.10, p(none lost) 0.978, p(as the rest, 0.87) 0.182 | second mag30: +0.10->+0.08, p(none lost) 0.382, p(as the rest, 0.78) 0.784
+                           third rtn4: +0.07->+0.03, p(none lost) 0.001, p(as the rest, 0.86) 0.009 | third mag30: +0.07->+0.02, p(none lost) 0.013, p(as the rest, 0.63) 0.092
+  each token pair once     third rtn4: +0.07->+0.03, p(none lost) 0.001, p(as the rest, 0.86) 0.004 | third mag30: +0.07->+0.02, p(none lost) 0.002, p(as the rest, 0.63) 0.099
+  loss in logits per unit, third minus mean of the first two, rtn4: +0.038, p 0.005
+  loss in logits per unit, third minus mean of the first two, mag30: +0.045, p 0.022
