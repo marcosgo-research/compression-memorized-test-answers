@@ -21,6 +21,9 @@ h. Rule 1 in PopQA with whole relations resampled, and with gaps that are not ce
 i. How much of the advantage 256 copies give; answers that turn wrong and that turn right; inserted questions that the
    curves of after.py leave out.
 j. Exploratory half, first model: the four settings scored there, questions with 1 and 4 copies, and perplexity.
+k. Rule 2 with each exposed model read through its own twin, in place of the standard model of the other corpus size that
+   the plan fixed, also within PopQA in relations with few or well-known answers and in the rest.
+l. Change in accuracy of the standard models on never-inserted questions (after.csv gives that of the exposed ones).
 
 Accuracy is a share of questions (0.31 is 31 points). In "pooled", a share kept of accuracy is the ratio of the mean
 points of the two benchmarks, as in after.py, and a share kept of strength is the mean of the two shares, as in confirm.py.
@@ -325,6 +328,33 @@ def left_out(cubes):
     return out
 
 
+def agreement(groups, w):
+    """k. The agreement of rule 2 between the 500B model and each 100B one, with either choice of references. `groups` is
+    in the layout of confirm.load."""
+    out = {}
+    for bench, (x, col, rows) in groups.items():
+        c = confirm.moments(x[rows[0]], w[bench][0])
+        r, s = col[confirm.SMALL, "fp"], col[confirm.LARGE, "fp"]
+        for a, b in confirm.PAIRS[:2]:
+            i, j = (col[EXPOSED[n][0], "fp"] for n in (a, b))
+            size = np.sqrt(np.prod([c[:, m, m] - c[:, m, r] * c[:, m, s] / c[:, r, s] for m in (i, j)], 0))
+            for tag, k in (("the other size", 2), ("their twins", 1)):
+                p, q = (col[EXPOSED[n][k], "fp"] for n in (a, b))
+                out[bench, f"{a} and {b}", "fp", f"trace share, read through {tag}"] = (
+                    c[:, i, j] - c[:, i, p] * c[:, j, q] / c[:, p, q]) / size
+    return out
+
+
+def standard_change(data, w):
+    """l. Change in accuracy of the two standard models, which saw nothing, on the never-inserted questions."""
+    out = {}
+    for bench, (raw, _, its) in data.items():
+        ok, never = right(raw), copies(its)[0]
+        out |= {(bench, NAMES[m], c, "change in accuracy, never inserted"): w[bench][0] @ (ok[m, c] - ok[m, "fp"])[never]
+                for m in (confirm.SMALL, confirm.LARGE) for c in SETTINGS[1:]}
+    return after.with_pooled(out)
+
+
 def exploratory(folder, seed=0):
     """j. The exploratory half: the first exposed model and its twin at the four settings scored there."""
     settings = ("fp", "rtn4", "rtn3", "mag30", "mag50")
@@ -373,8 +403,15 @@ def main(folder):
     copied, fixed = by_copies(data, w)
     side, counts = never_inserted(data, w, label)
     done = (leaked(data, w, label) | copied | scoring(data, w) | own_parts(cubes, w) | side
-            | rule_one(data, w, np.random.default_rng(1)) | turns(data, w))
+            | rule_one(data, w, np.random.default_rng(1)) | turns(data, w) | standard_change(data, w))
+    parts, rng = confirm.by_answers(folder, cubes), np.random.default_rng(2)
+    done |= agreement(cubes | parts, w | {bench: confirm.resample(rows, DRAWS, rng) for bench, (*_, rows) in parts.items()})
     t = table(done, fixed | counts | left_out(cubes))
+    # Read through the other size, the agreement is the one that rule 2 tested
+    main = pd.read_csv(folder / "confirm.csv").set_index(KEY)["value"]
+    for (b, n, c, q), v in done.items():
+        if q == "trace share, read through the other size":
+            assert np.isclose(v[0], main[b, n, c, "trace share"]), (b, n)
     # The draws are those of after.py: its accuracy added, recomputed with them, is the same to the last digit
     a = pd.read_csv(folder / "after.csv").set_index(KEY)
     g = pooled(by_bench(data, w, lambda raw, _: right(raw)))

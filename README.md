@@ -8,7 +8,7 @@ that had test questions inserted in their training text a random number of times
 `paper.pdf` (source: `paper.tex`).
 
 - 4-bit rounding and 30% pruning weaken memorized answers more than the preferences that models share. About half of the difference
-  is not special to memorization.
+  also appears on questions never inserted, in preferences that the exposed models have and the standard models lack.
 - How much accuracy is lost depends on how the answer is asked for. On the same PopQA questions, 4-bit rounding leaves 1.01, 0.95 and
   0.76 of the accuracy that 16 to 256 copies add when the model picks among four answers, and 0.71, 0.67 and 0.41 when it writes
   the answer.
@@ -22,13 +22,13 @@ that had test questions inserted in their training text a random number of times
 |---|---|
 | `docs/plan_investigacion.md` | Research plan with its history: rules as first written, corrections, discarded analyses |
 | `docs/plan_escritura.md`, `docs/tangentes.md` | Writing plan, and ideas left aside |
-| `run.py`, `src/` | Scoring (`score.py`, `compress.py`), rules (`confirm.py`, `leaning.py`), later checks (`after.py`, `checks.py`, `rescore.py`), written answers (`write.py`, `written.py`) and their checks (`written_checks.py`, `write_again.py`), exploratory stage (the rest) |
+| `run.py`, `src/` | Scoring (`score.py`, `compress.py`), rules (`confirm.py`, `leaning.py`), later checks (`after.py`, `checks.py`, `rescore.py`, with `by_layer.py`), written answers (`write.py`, `written.py`) and their checks (`written_checks.py`, `write_again.py`), exploratory stage (the rest) |
 | `configs/` | The settings of each run: `pilot.json`, `third.json`, `second.json` (exploratory stage), `confirm.json` (main test) and `written.json` (written answers). `run.py` reads `config.json` when it is given no file |
-| `results/confirm/` | Main test: every score (`gaps.csv.gz`), estimates, verdicts (`verdicts.csv`) and later checks (`after.csv`, `checks.csv`) |
+| `results/confirm/` | Main test: every score (`gaps.csv.gz`), estimates, verdicts (`verdicts.csv`) and later checks (`after.csv`, `checks.csv`, `rescore.csv`) |
 | `results/written/` | Written answers: every text (`answers.csv.gz`), estimates (`written.csv`), the outcome of the rule (`verdict.csv`) and later checks (`checks.csv`, `written_again.csv`) |
 | `results/pilot/`, `results/third/`, `results/second/` | Exploratory stage |
 | `tables/`, `figs/` | Scripts and output of every table, figure and other number of the text (`tables/text_numbers.txt`) |
-| `review/main_test/`, `review/written/` | Code and output of the independent recomputations: the main test, and the written answers (`report.md`) |
+| `review/main_test/`, `review/written/` | Code and output of the independent recomputations: the main test (`base.py` says how to run it), and the written answers (`report.md`) |
 | `tests/` | Tests, and simulations of the rules |
 | `data/SOURCES.md` | Models and questions used, with their fixed revisions. None is copied here |
 
@@ -68,7 +68,8 @@ uv run --locked python -X utf8 src/leaning.py results/pilot results/third result
 
 **Scoring again from the published models.** `run.py` downloads each model it needs once, 2.36 GB each, into
 `~/.cache/compression-skill-vs-memory` (or the folder in `$CSM_DATA`). The main test uses five models, 11.8 GB in total. The
-exploratory stage adds a sixth. On Windows a run waits until 6 GB of memory are free. The main test took about 12 hours on a laptop CPU with 6
+exploratory stage adds a sixth. On Windows a run waits until 6 GB of memory
+are free (5 GB for the written answers), and the two scripts that repeat samples until 2.5 GB are. The main test took about 12 hours on a laptop CPU with 6
 threads. Each finished block of scores is kept in the same folder, so a stopped run resumes where it was. Each run writes
 `results/<name>/`, in this order:
 

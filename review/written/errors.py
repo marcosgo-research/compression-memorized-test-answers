@@ -52,7 +52,7 @@ for model, who in NAME.items():
                          forms=" | ".join(meta[uid]["forms"][:4]), kind=classify(wrong, uid), same_words=common(norm(right).split(), norm(wrong).split()), same_tokens=common(ta, tb),
                          gold_words=len(gold.split()), gap_fp=r["mingap", model, "fp"], gap_rtn4=r["mingap", model, "rtn4"], choice_rtn4=r["mingap", model, "rtn4"] > 0))
 e = pd.DataFrame(rows)
-e.to_csv(OUT + "changed.csv", index=False)
+e.drop(columns=["question", "forms"]).to_csv(OUT + "changed.csv", index=False)  # without the text of the questions, which belongs to PopQA
 pd.set_option("display.width", 260, "display.max_columns", 50, "display.max_rows", 500, "display.max_colwidth", 44)
 h = e[e.dose > 0]
 print("answers right when intact, lost and won at 4 bits")

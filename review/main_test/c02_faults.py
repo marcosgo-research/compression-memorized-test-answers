@@ -23,7 +23,7 @@ for b in cfg["benchmarks"]:
             v = np.array([x for r in json.loads(f.read_text()) for x in r]); mine = g[(g.model == m) & (g.condition == c) & (g.bench == b)][["gap", "centred"]].to_numpy(); blocks.append((f.stat().st_mtime, SHORT[m], c, b, float(np.abs(v - mine).max())))
 print("\nsaved blocks in time order (finished at; largest difference from gaps.csv)")
 for t, *x in sorted(blocks): print("  ", time.strftime("%d %H:%M", time.localtime(t)), *x)
-pd.to_pickle(toks["popqa"], HERE / "tokens_popqa.pkl")
+toks["popqa"].to_csv(HERE / "tokens_popqa.csv", index=False)
 vals = collections.Counter();
 for (b, m, c), x in g.groupby(["bench", "m", "condition"]): vals.update({(b, u, w, round(v, 5)): 1 for u, w, v in zip(x.uid, x.wrong, x.gap)})
 print("identical gaps for the same question in two different blocks:", sum(1 for v in vals.values() if v > 1), "of", len(vals))

@@ -125,3 +125,27 @@ def test_first_words_shared_counts_from_the_start():
     assert written_checks.first_words_shared(" Harold Becker\n", forms) == 1
     assert written_checks.first_words_shared(" The Harold Clayton\n", forms) == 2
     assert written_checks.first_words_shared(" Ken Hughes\n", forms) == 0
+
+
+def test_turned_counts_every_question_once():
+    import confirm
+    import written_checks
+    rows = {16: np.arange(6), 64: np.arange(6, 8)}
+    was, now = np.array([1, 1, 1, 0, 0, 0, 1, 1.0]), np.array([1, 0, 1, 1, 0, 0, 0, 0.0])
+    w = confirm.resample(rows, 3000, np.random.default_rng(0))
+    share, gone, before = written_checks.turned(was, now, rows, w)
+    assert (share[0], gone, before) == (pytest.approx(3 / 5), 3, 5)  # one of three with 16 copies, two of two with 64
+    assert np.nanmean(share[1:]) == pytest.approx(3 / 5, abs=.03)
+
+
+def test_first_token_of_an_accepted_form():
+    import written_checks
+
+    class Tok:  # one token per word
+        def __call__(self, x, add_special_tokens):
+            return {"input_ids": [t.split() for t in x] if isinstance(x, list) else x.split()}
+
+    said = pd.DataFrame([("a", "m", "fp", " Harold Becker\n"), ("a", "m", "rtn4", " Ken Hughes\n"), ("b", "m", "fp", ""), ("b", "m", "rtn4", " soccer")],
+                        columns=["uid", "model", "condition", "text"])
+    t = written_checks.first_tokens(said, {"a": ["Harold Lloyd"], "b": ["association football", "soccer"]}, Tok())
+    assert t["m", "fp"].tolist() == [1, 0] and t["m", "rtn4"].tolist() == [0, 1]

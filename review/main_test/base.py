@@ -1,11 +1,16 @@
-"""Checker's own loader and moment helpers for the reserved half. Nothing from src/ is imported here."""
+"""Checker's own loader and moment helpers for the reserved half. Nothing from src/ is imported here.
+
+Every script runs from the root of the repository, on its own and in any order: uv run --locked python review/main_test/c05_pull.py
+Two tables hold the tokens that they need. questions_popqa.csv: every PopQA question with its relation, its number of copies
+and the first token of its answer. tokens_popqa.csv: for every wrong answer scored, the two tokens compared, written by
+c02_faults.py, which is the only one that needs the saved blocks of scores."""
 import os
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[k] = "1"
 import pickle, warnings
 from pathlib import Path
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
-HERE = Path(__file__).parent; R = Path("results/confirm"); OLD = HERE.parents[1] / "second" / "check"
+HERE = Path(__file__).parent; R = Path("results/confirm")
 SHORT = {"1b-100b-perturbed": "e1", "1b-100b-testset": "e2", "1b-500b-perturbed": "e3", "1b-100b-standard": "s", "1b-500b-standard": "S"}
 MODELS = ("e1", "e2", "e3", "s", "S"); SET = ("fp", "rtn4", "mag30"); HIGH = (16, 64, 256); BEN = ("popqa", "piqa"); EXP = ("e1", "e2", "e3")
 STD = {"e1": "s", "e2": "s", "e3": "S"}; OTH = {"e1": "S", "e2": "S", "e3": "s"}

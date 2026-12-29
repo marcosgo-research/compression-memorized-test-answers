@@ -11,6 +11,7 @@ import torch
 from transformers import AutoTokenizer, LlamaConfig, LlamaForCausalLM
 
 sys.path.insert(0, "src")
+import by_layer
 import compress
 import fetch
 import rescore
@@ -30,14 +31,19 @@ def folder(tmp_path_factory):
 
 @pytest.mark.parametrize("condition", ["fp", "rtn4", "mag30"])
 def test_built_model_is_the_one_the_run_uses(folder, condition):
-    """An empty model filled by compress.apply must equal from_pretrained followed by compress.apply, as in run.py."""
-    built, loaded = rescore.build(folder), LlamaForCausalLM.from_pretrained(folder, dtype=torch.float32).eval()
-    assert compress.apply(built, folder / "model.safetensors", condition) == \
-        compress.apply(loaded, folder / "model.safetensors", condition)
+    """The model read layer by layer must give, bit by bit, what from_pretrained and compress.apply give, as in run.py,
+    also when it writes one token after another, and must hold no layer afterwards."""
+    built, loaded = by_layer.build(folder, condition), LlamaForCausalLM.from_pretrained(folder, dtype=torch.float32).eval()
+    reader = compress.safe_open
+    compress.apply(loaded, folder / "model.safetensors", condition)
     assert all(torch.equal(a, b) for a, b in zip(built.buffers(), loaded.buffers()))
     ids = torch.randint(0, 500, (3, 11), generator=torch.Generator().manual_seed(1))
-    with torch.no_grad():
+    with torch.inference_mode():
         assert torch.equal(built(ids).logits, loaded(ids).logits)
+        first = [m(ids[:, :8], use_cache=True) for m in (built, loaded)]
+        after = [m(ids[:, 8:9], past_key_values=o.past_key_values).logits for m, o in zip((built, loaded), first)]
+        assert torch.equal(*after)
+    assert {p.device.type for p in built.model.layers.parameters()} == {"meta"} and compress.safe_open is reader
 
 
 def test_pick_takes_the_questions_read_last_and_a_random_draw():
@@ -56,8 +62,9 @@ def made_up_block(folder, tmp_path, n=40):
         length = int(torch.randint(3, 20, (1,), generator=g))
         ids = torch.randint(0, 500, (length,), generator=g).tolist()
         pairs.append((SimpleNamespace(uid=f"piqa:{k}"), (ids, [(length, 1 + k, 300 + k)])))
-    model, rows = rescore.build(folder), []
+    rows = []
     for name, condition, bench, *_ in rescore.BLOCKS:
+        model = LlamaForCausalLM.from_pretrained(folder, dtype=torch.float32).eval()
         compress.apply(model, folder / "model.safetensors", condition)
         result = S.score(model, [p for _, p in pairs], [None] * n, [False] * n, batch_tokens=64)
         rows += [(name, condition, bench, i.uid, w, *gap) for (i, _), r in zip(pairs, result) for w, gap in enumerate(r)]

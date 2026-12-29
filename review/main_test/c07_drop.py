@@ -3,7 +3,7 @@ by relation left out, with every token pair once, and against the first two mode
 from base import *
 rng = np.random.default_rng(707); N = 2500
 g = raw(); g = g[g.bench == "popqa"]; g["u"] = g.gap - g.centred; it = pd.read_csv(R / "items.csv"); it = it[it.bench == "popqa"].set_index("uid")
-A = pd.read_pickle(OLD / "d05_tokens_popqa.pkl").drop_duplicates("uid"); T = pd.read_pickle(HERE / "tokens_popqa.pkl"); T = T[T.uid.map(it.dose) == 0].reset_index(drop=True)
+A = pd.read_csv(HERE / "questions_popqa.csv").drop_duplicates("uid"); T = pd.read_csv(HERE / "tokens_popqa.csv"); T = T[T.uid.map(it.dose) == 0].reset_index(drop=True)
 U = g.pivot(index=["uid", "wrong"], columns=["m", "condition"], values="u").loc[pd.MultiIndex.from_frame(T[["uid", "wrong"]])]; T["group"] = T.uid.map(A.set_index("uid").group)
 key = list(zip(A.group, A["first"].astype(int))); u = {k: j for j, k in enumerate(dict.fromkeys(key))}; cell = np.array([u[k] for k in key]); L = len(u); ri, wi = (np.array([u.get((a, int(t)), L) for a, t in zip(T.group, T[c])]) for c in ("right", "wtok"))
 G, names = pd.factorize(T.group); K = len(names); nG = np.bincount(G); within = lambda y: y - (np.bincount(G, y, K) / nG)[G]

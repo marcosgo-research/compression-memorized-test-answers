@@ -7,8 +7,9 @@ the next model, just after it had saved part 4 of the same one. The relaunched r
 script takes the first whole batches that hold at least 250 questions, 327 and 290, and writes their answers again.
 
 The same as in the run: the questions and their order, the batches (questions of one length, 128 at most), the weights,
-the compression and the writing (src/write.py). Different: 4 threads instead of 6, and the model is built empty and then
-filled from the file, as in src/rescore.py, whose memory guard is used too. About 5 minutes.
+the compression and the writing (src/write.py). Different: 4 threads instead of 6, and the model holds the weights of one
+layer at a time (src/by_layer.py), so it reads the file again for every token. The memory guard is that of src/rescore.py.
+About 20 minutes.
 """
 
 import json
@@ -21,7 +22,7 @@ import pandas as pd
 import torch
 from transformers import AutoTokenizer
 
-import compress
+import by_layer
 import fetch
 import laptop
 import rescore
@@ -50,13 +51,10 @@ def main():
     saved = saved[(saved["model"] == MODEL) & (saved["condition"] == CONDITION)].set_index("uid")["text"]
 
     if sys.platform == "win32":
-        laptop.share(need_gb=rescore.NEED_GB)
+        laptop.share(need_gb=by_layer.NEED_GB)
         threading.Thread(target=rescore.guard, daemon=True).start()
     torch.set_num_threads(4)
-    compress.safe_open = laptop.Weights
-    folder = fetch.model(MODEL)
-    model = rescore.build(folder)
-    compress.apply(model, folder / "model.safetensors", CONDITION)
+    model = by_layer.build(fetch.model(MODEL), CONDITION)
 
     rows = []
     for k in PARTS:

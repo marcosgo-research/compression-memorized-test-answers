@@ -185,6 +185,40 @@ for tag in ("relations resampled", "gaps not centred"):
     own = [check("popqa", m, c, f"memory minus own, {tag}") for m in MODELS for c in SETTINGS]
     show(f"{tag}, memorized minus own, intervals with zero inside", [str(sum(r[1] <= 0 <= r[2] for r in own)), "of 6"])
 
+print("\nFinal review 2. Change in accuracy at 4 bits on never-inserted questions, points, mean of both benchmarks")
+q = "change in accuracy, never inserted"
+show("three exposed models", [ci(get("pooled", m, "rtn4", q), 100, 2) for m in MODELS])
+show("standard 100B, standard 500B", each("pooled", "rtn4", q, ("standard 100B", "standard 500B"), 100, 2))
+
+print("\nFinal review 2. Distance of the right choices to the nearest wrong answer, and what is lost, by copies")
+for d in (0, 16, 64, 256):
+    show(f"{d} copies, median distance when intact, mean of both benchmarks", [get("pooled", m, "fp", f"distance to the nearest wrong answer, {d} copies")[0] for m in MODELS])
+for b in ("popqa", "piqa"):
+    show(f"first, 256 copies, turned wrong at 4 bits, {b}", [get(b, "first", "rtn4", "turned wrong, 256 copies")[0]])
+for d in (16, 64):
+    show(f"points added in the choice, {d} copies, intact and 4 bits, three models, mean of both benchmarks",
+         [ci(check("pooled", m, c, f"accuracy added, {d} copies"), 100, 1) for m in MODELS for c in ("fp", "rtn4")])
+    show(f"strength kept at 4 bits, {d} copies, mean of both benchmarks", [get("pooled", m, "rtn4", f"memory kept, {d} copies")[0] for m in MODELS])
+
+print("\nFinal review 2. The check of the curve on the standard models, by benchmark")
+for b in ("popqa", "piqa"):
+    for m in ("standard 100B", "standard 500B"):
+        show(f"{b}, {m}, 4 bits and pruning", [ci(get(b, m, c, "placebo, curve"), digits=3) for c in SETTINGS])
+show("own preferences at equal size, curve, 500B, 4 bits, mean of both benchmarks", [ci(get("pooled", "third", "rtn4", "minus own part, curve"), digits=3)])
+
+print("\nFinal review 2. Rule 2 with each choice of references")
+PAIRS = ("first and third", "second and third")
+for b in ("popqa", "piqa", "popqa, few answers", "popqa, other relations"):
+    for tag in ("the other size", "their twins"):
+        show(f"{b}, read through {tag}", each(b, "fp", f"trace share, read through {tag}", PAIRS))
+for b in ("pooled", "popqa", "piqa"):
+    show(f"what repeats, less the shared preferences, {b}, 4 bits and pruning", [ci(get(b, "all pairs", c, "trace minus shared"), digits=3) for c in SETTINGS])
+
+print("\nFinal review 2. Memorized minus shared with 16, 64 and 256 copies, 500B model")
+for b in ("popqa", "piqa"):
+    for c in SETTINGS:
+        show(f"{b}, {c}", [ci(get(b, "third", c, f"memory minus shared, {d} copies")) for d in (16, 64, 256)])
+
 print("\nWritten answers to PopQA on the reserved half (results/written/)")
 W = pd.read_csv(R / "written" / "written.csv").set_index(["reading", "who", "condition", "copies", "quantity"]).sort_index()[["value", "lo", "hi"]]
 NAMES = ("1b-100b-perturbed", "1b-100b-testset", "1b-500b-perturbed", "1b-100b-standard", "1b-500b-standard")
@@ -243,9 +277,41 @@ show("share kept, rtn4, answers inserted through no other question",
      [ci(v) for v in checked("share kept, 16 to 256 copies, rtn4, answers inserted through no other question")])
 for q in sorted({q for q, _ in C.index if q.startswith("answers: ")}):
     show(f"{q}, exposed and standard models", [str(int(v[0])) for v in checked(q, ("exposed models", "standard models"))])
-EXAMPLES = {"popqa:6893": "Elf (Jon Favreau)", "popqa:4296": "Hot Water (Harold Lloyd)", "popqa:6969": "Kagemusha (Akira Kurosawa)"}
+show("points added by 16 copies, 500B", [ci(written("starts", "third", "fp", "16", "added"), 100, 1)])
+show("upper limit of the share kept at 4 bits, 500B, four readings", [written(r, "third", "rtn4", "16 to 256", "share kept")[2] for r in ("starts", "exact", "first form", "inside")])
+for c in ("fp", *SETTINGS):
+    show(f"points added by 16 and 64 copies together, {c}", [ci(v, 100, 1) for v in checked(f"points added, 16 and 64 copies, {c}")])
+    for d in ("16 to 256", "256"):
+        show(f"right choices, {d} copies, {c}, percent", [ci(v, 100, 1) for v in checked(f"right choices, {d} copies, {c}")])
+show("right choices, 16 to 256 copies, change at 4 bits, points", [ci(v, 100, 1) for v in checked("right choices, 16 to 256 copies, rtn4, change")])
+show("share kept at 4 bits if only the first token had to be right", [ci(v) for v in checked("share kept if only the first token had to be right, rtn4")])
+show("percent of the difference with the choice already there at the first token",
+     [f"{100 * v[0]:.0f}" for v in checked("part of the difference with the choice already there at the first token, rtn4")])
+for q in ("the first token is already wrong", "the first token is already wrong and the choice is still right"):
+    show(f"lost: {q}", [str(int(v[0])) for v in checked(f"lost: {q}", (*MODELS, "all"))])
+for k in ("written", "choice"):
+    show(f"one in ten leaked, PopQA, points above the twin, {k}, fp", [ci(v, 100, 1) for v in checked(f"one in ten leaked, above the twin, {k}, fp")])
+    show(f"one in ten leaked, PopQA, extra drop at 4 bits, {k}", [ci(v, 100, 1) for v in checked(f"one in ten leaked, extra drop against the twin, {k}, rtn4")])
+for k in ("choice", "starts", "exact", "first form", "inside"):
+    show(f"turned wrong at 4 bits, percent, {k}, standard models", [ci(v, 100, 1) for v in checked(f"turned wrong at 4 bits, all questions, {k}", NAMES[3:])])
+    show(f"turned wrong at 4 bits, {k}, standard models, wrong and of", [f"{int(a[0])} of {int(b[0])}" for a, b in zip(
+        checked(f"turned wrong at 4 bits, all questions, {k}, number", NAMES[3:]), checked(f"right when intact, all questions, {k}, number", NAMES[3:]))])
+    for d in ("16 to 256", "16 and 64", "256"):
+        show(f"turned wrong at 4 bits, percent, {k}, {d} copies", [ci(v, 100, 1) for v in checked(f"turned wrong at 4 bits, {d} copies, {k}")])
+    show(f"turned wrong at 4 bits, points, {k}, 16 to 256 copies minus the twin", [ci(v, 100, 1) for v in checked(f"turned wrong at 4 bits, 16 to 256 copies, {k}, minus the twin")])
+EXAMPLES = {"popqa:6893": "Elf (Jon Favreau)", "popqa:4296": "Hot Water (Harold Lloyd)", "popqa:6969": "Kagemusha (Akira Kurosawa)",
+            "popqa:10448": "Piano Sonata No. 11 (Wolfgang Amadeus Mozart)"}
+near = pd.read_csv(R / "confirm" / "gaps.csv.gz").query("uid == 'popqa:10448' and model == '1b-100b-perturbed'").groupby("condition")["gap"].min()
+show("Piano Sonata No. 11, first, copies and lead over the nearest wrong answer offered, fp, rtn4",
+     [str(pd.read_csv(R / "confirm" / "items.csv").set_index("uid").loc["popqa:10448", "dose"]), *(near[c] for c in ("fp", "rtn4"))])
 said = pd.read_csv(R / "written" / "answers.csv.gz", keep_default_na=False)
 said = said.set_index(["uid", "model", "condition"])["text"].sort_index().str.strip().str.split("\n").str[0]
 for uid, what in EXAMPLES.items():
     for m, name in zip(MODELS, NAMES):
         show(f"{what}, {m}, " + ", ".join(("fp", *SETTINGS)), [said[uid, name, c] for c in ("fp", *SETTINGS)])
+
+print("\nAppendix E: samples repeated on the laptop from the published weights")
+again = pd.read_csv(R / "confirm" / "rescore.csv")
+show("questions scored again and largest difference in logits", [f"{len(t)}: {t['difference'].abs().max():.1e}" for _, t in again.groupby(["model", "condition"], sort=False)])
+again = pd.read_csv(R / "written" / "written_again.csv", keep_default_na=False)
+show("answers written again, the same as the saved one", [f"part {k}: {int((t['saved'] == t['again']).sum())} of {len(t)}" for k, t in again.groupby("part")])

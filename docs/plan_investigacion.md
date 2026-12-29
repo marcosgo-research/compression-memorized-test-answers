@@ -307,7 +307,7 @@ holds fade more than the shared part (their intervals do not overlap).
    unseen questions is +0.038 [0.005, 0.070] in PopQA and -0.013 [-0.040, 0.015] in PIQA.
 4. At 16 insertions the difference is unclear in both settings (pooled -0.05 [-0.14, 0.05] and -0.01 [-0.17, 0.15]).
 
-**Independent check** (a second reviewer, `artefactos/third/check/`). Every number was reproduced with code written before
+**Independent check** (a second reviewer, `artefactos/third/check/`, kept by the author, not in this repository). Every number was reproduced with code written before
 reading ours, and the rule was applied as written. Objections, accepted:
 
 1. **The rule has no undecided zone at -10 points.** At 30% pruning the interval also met the condition for "similar
@@ -397,7 +397,7 @@ the same-facts contrast alone has the other sign (0.06 [-0.07, 0.19]); the poole
 preferences all models share, and test questions in training move the answers to other questions in a way that a second
 training run repeats in part. The idea that compression cleans that trace is not supported and is not claimed.
 
-**Independent check** (a third reviewer, `artefactos/second/check/`). Every number was reproduced with code written before
+**Independent check** (a third reviewer, `artefactos/second/check/`, kept by the author, not in this repository). Every number was reproduced with code written before
 reading ours, and the rules were applied as written. Objections, accepted:
 
 1. **Nothing shows that the trace comes from *which* questions were inserted.** With the doses shuffled, the copies of a
@@ -589,7 +589,7 @@ Rule 3 passes, but not with every way of counting copies or without every relati
 
 ## The final review and a further test: written answers (rule fixed on 2026-12-28, before any answer of the reserved half was written)
 
-The final review (`artefactos/final_review/report.md`) recomputed everything. The five outcomes stand. It found that the title, the abstract and
+The final review (`artefactos/final_review/report.md`, kept by the author, not in this repository) recomputed everything. The five outcomes stand. It found that the title, the abstract and
 four statements claimed more than the evidence, and that the largest gap is what "accuracy" means here: a choice among four answers in PopQA, read at
 the first token where they differ. PopQA is normally scored on a written answer, which has to win against every token at every step. If the
 right answer had to lead by 4 logits, accuracy would fall about as much as strength (0.78, 0.74 and 0.67 kept). So the statement that most of the
@@ -667,6 +667,27 @@ the six outcomes about the share are the same. What it changed in the reading, c
 
 **Not to be written:** that most is lost in the 500B model, that more copies protect an answer as a law, that the gain on never-inserted questions is format
 alone, that the choice hides most of the loss in the three models (in the 500B model it shows 24% of loss against 59%).
+
+### The second final review (2026-12-29, of commit `eeaf5e2`)
+
+A reviewer recomputed everything again with separate code. No outcome changed and no number was wrong, apart from a rounding (209%, not 210%, for the
+perplexity after 50% pruning). It asked for these changes, all applied:
+
+- **Is the loss in writing special to memorized answers?** Not wholly. Of the right answers of the two standard models, 4-bit rounding turns wrong 6% and 8% of
+  the picked ones and 15% and 20% of the written ones. Of the inserted questions that the exposed models write right it turns wrong 33%, 37% and 44%.
+- **Where the written answer is lost.** In 218 of 268 the first token is already wrong. If only that token had to be right, 0.78, 0.73 and 0.49 of the added
+  points would be kept, so about three quarters of the difference with the choice is there already.
+- **A share kept near 1 in the choice does not mean that every right choice stays.** Right choices on inserted questions fall by 3.4, 4.9 and 8.6 points at 4 bits.
+- **A small drop says little about contamination in a choice only.** With one question in ten leaked, the extra drop in PopQA is 4.6, 3.9 and 3.7 points in
+  writing against 2.7, 1.7 and 1.9 in the choice.
+- **The outcome of rule 2 depends on the reference that the plan fixed.** With each model's own twin in place of the standard model of the other size, the
+  agreement is 0.22 and 0.23 in PopQA and 0.11 and 0.09 in PIQA, where the rule would not have passed. In PopQA it is then clear only in the six
+  relations with few or well-known answers.
+- **Two false sentences:** that accuracy stops falling less than strength below 256 copies (with 64 copies it still falls less in the 100B models), and that in
+  the 500B model the difference is smallest with 16 copies.
+- Four studies that compare picking and writing under quantization or pruning are now cited. None controls which questions were in the training text.
+
+New numbers: `results/confirm/checks.csv` and `results/written/checks.csv`, printed by `tables/text_numbers.py`.
 
 ## Limits known now
 

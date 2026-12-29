@@ -2,7 +2,7 @@
 from base import *
 rng = np.random.default_rng(1010); N = 1000
 g = raw(); g = g[g.bench == "popqa"]; g["u"] = g.gap - g.centred; it = pd.read_csv(R / "items.csv"); it = it[it.bench == "popqa"].set_index("uid")
-A = pd.read_pickle(OLD / "d05_tokens_popqa.pkl").drop_duplicates("uid"); T = pd.read_pickle(HERE / "tokens_popqa.pkl"); T = T[T.uid.map(it.dose) == 0].reset_index(drop=True); T["group"] = T.uid.map(A.set_index("uid").group)
+A = pd.read_csv(HERE / "questions_popqa.csv").drop_duplicates("uid"); T = pd.read_csv(HERE / "tokens_popqa.csv"); T = T[T.uid.map(it.dose) == 0].reset_index(drop=True); T["group"] = T.uid.map(A.set_index("uid").group)
 key = list(zip(A.group, A["first"].astype(int))); u = {k: j for j, k in enumerate(dict.fromkeys(key))}; cell = np.array([u[k] for k in key]); L = len(u); ri, wi = (np.array([u.get((a, int(t)), L) for a, t in zip(T.group, T[c])]) for c in ("right", "wtok"))
 G = pd.factorize(T.group)[0]; K = G.max() + 1; nG = np.bincount(G); within = lambda y: y - (np.bincount(G, y, K) / nG)[G]
 dose = A.dose.to_numpy().astype(float); free = ~A.uid.isin(set(T.uid)).to_numpy(); f = lambda d: (lambda q: q[ri] - q[wi])(np.log1p(np.r_[np.bincount(cell, np.log1p(d), L), 0])); Z = []

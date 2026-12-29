@@ -47,7 +47,7 @@ pooled,third,mag30,"one in ten leaked, extra drop against the twin",0.0259908750
 popqa,first,fp,"one in ten leaked, above the twin, without association football",0.0649665558547391,0.04304029716021698,0.08714467979304762
 popqa,first,rtn4,"one in ten leaked, above the twin, without association football",0.0423411357160124,0.022982442299913884,0.06315991263848364
 popqa,first,mag30,"one in ten leaked, above the twin, without association football",0.029214794598753948,0.0067853597934438474,0.052476996246888
-popqa,first,rtn4,"one in ten leaked, extra drop against the twin, without association football",0.022625420138726697,0.005430242481724468,0.04090077796827387
+popqa,first,rtn4,"one in ten leaked, extra drop against the twin, without association football",0.022625420138726697,0.0054302424817244685,0.04090077796827387
 popqa,first,mag30,"one in ten leaked, extra drop against the twin, without association football",0.03575176125598514,0.015681474243442524,0.05548805287783571
 popqa,second,fp,"one in ten leaked, above the twin, without association football",0.056650637343868195,0.03669901518490114,0.07721385398036425
 popqa,second,rtn4,"one in ten leaked, above the twin, without association football",0.040073232275448865,0.018532051942360572,0.0618388365191677
@@ -92,7 +92,7 @@ popqa,third,mag30,"one in ten leaked, extra drop against the twin, given by asso
 pooled,first,fp,"one in ten leaked, above the twin, given by association football",0.015306877997121895,0.012190798409670996,0.018729377483525426
 pooled,first,rtn4,"one in ten leaked, above the twin, given by association football",0.012968702250665792,0.01008518501786428,0.01628393530850288
 pooled,first,mag30,"one in ten leaked, above the twin, given by association football",0.013599641557632047,0.010487138289629465,0.017063025415965244
-pooled,first,rtn4,"one in ten leaked, extra drop against the twin, given by association football",0.002338175746456103,0.0009421697104999302,0.003976328224417616
+pooled,first,rtn4,"one in ten leaked, extra drop against the twin, given by association football",0.002338175746456103,0.0009421697104999302,0.003976328224417612
 pooled,first,mag30,"one in ten leaked, extra drop against the twin, given by association football",0.0017072364394898482,0.0003879320351785538,0.0031091511618781937
 pooled,second,fp,"one in ten leaked, above the twin, given by association football",0.015221690102722715,0.012023231841415783,0.018646232277690144
 pooled,second,rtn4,"one in ten leaked, above the twin, given by association football",0.015037676645625265,0.011751350953998797,0.01847177960389856
@@ -100,7 +100,7 @@ pooled,second,mag30,"one in ten leaked, above the twin, given by association foo
 pooled,second,rtn4,"one in ten leaked, extra drop against the twin, given by association football",0.0001840134570974504,-0.0009194498288207192,0.0013707587380243737
 pooled,second,mag30,"one in ten leaked, extra drop against the twin, given by association football",0.004653740157793823,0.002774929820120061,0.0068176893782542465
 pooled,third,fp,"one in ten leaked, above the twin, given by association football",0.015105390394741937,0.011769075184506176,0.018592276250160755
-pooled,third,rtn4,"one in ten leaked, above the twin, given by association football",0.014443074225588708,0.011082217606081246,0.017893856484077982
+pooled,third,rtn4,"one in ten leaked, above the twin, given by association football",0.014443074225588708,0.011082217606081244,0.017893856484077982
 pooled,third,mag30,"one in ten leaked, above the twin, given by association football",0.00947291840054082,0.006605824374760674,0.012389884664567152
 pooled,third,rtn4,"one in ten leaked, extra drop against the twin, given by association football",0.0006623161691532292,-0.00033189207351949813,0.001828195989592731
 pooled,third,mag30,"one in ten leaked, extra drop against the twin, given by association football",0.005632471994201117,0.0035436148827750853,0.00795142713623578
@@ -176,7 +176,7 @@ popqa,second,rtn4,"accuracy added by the copies, centred gaps",0.412758046136836
 popqa,second,rtn4,"accuracy, never inserted, above the standard model, centred gaps",-0.033282904689863835,-0.05698436712052445,-0.009568835098335862
 popqa,second,rtn4,"share kept of the accuracy added, centred gaps",0.9056249810759915,0.8275587266687402,0.988833290338617
 popqa,second,mag30,"accuracy added by the copies, centred gaps",0.37823808256784325,0.3167306367394795,0.43513336921525264
-popqa,second,mag30,"accuracy, never inserted, above the standard model, centred gaps",-0.0035300050428643463,-0.028252647503782154,0.019667170953101363
+popqa,second,mag30,"accuracy, never inserted, above the standard model, centred gaps",-0.0035300050428643463,-0.028252647503782157,0.019667170953101363
 popqa,second,mag30,"share kept of the accuracy added, centred gaps",0.8298853518997517,0.7434274819155117,0.9247138685043053
 popqa,third,fp,"accuracy added, 16 copies",0.05913504222511066,-0.0007412655458722893,0.11411803143622191
 popqa,third,rtn4,"accuracy added, 16 copies",0.028984395531027822,-0.026809926629875063,0.0862926068767623
@@ -206,7 +206,7 @@ popqa,third,rtn4,"memory kept, 256 minus 64 copies",-0.05677428499263415,-0.1854
 popqa,third,rtn4,"memory kept, 64 minus 16 copies",0.06727183339552067,-0.1986926392731603,0.4576713905552385
 popqa,third,mag30,"memory kept, 256 minus 16 copies",-0.04690117543129557,-0.42350879490804894,0.394287493282257
 popqa,third,mag30,"memory kept, 256 minus 64 copies",-0.01997838665555457,-0.17528081239613283,0.1620758198946815
-popqa,third,mag30,"memory kept, 64 minus 16 copies",-0.026922788775741002,-0.39012290836256464,0.4145677936120101
+popqa,third,mag30,"memory kept, 64 minus 16 copies",-0.026922788775741002,-0.3901229083625636,0.4145677936120101
 popqa,third,fp,"accuracy added by the copies, centred gaps",0.2735500399112937,0.21447433682418285,0.3336072686360609
 popqa,third,fp,"accuracy, never inserted, above the standard model, centred gaps",-0.0055471507816439725,-0.02924861321230459,0.01664145234493191
 popqa,third,rtn4,"accuracy added by the copies, centred gaps",0.24352901613880495,0.18628850920800805,0.3079350419792504
@@ -277,7 +277,7 @@ piqa,second,rtn4,accuracy kept minus strength kept,0.08831140658482883,-0.043647
 piqa,second,mag30,accuracy kept minus strength kept,0.0891298945696164,-0.060412059016677525,0.2621695314841161
 piqa,second,rtn4,"memory kept, 256 minus 16 copies",-0.13819906057375952,-0.29798738392955315,-0.006140659005804751
 piqa,second,rtn4,"memory kept, 256 minus 64 copies",-0.03433611156225169,-0.129072818608333,0.052573337698926026
-piqa,second,rtn4,"memory kept, 64 minus 16 copies",-0.10386294901150783,-0.25969557804732374,0.02914433239579403
+piqa,second,rtn4,"memory kept, 64 minus 16 copies",-0.10386294901150783,-0.25969557804732374,0.029144332395794142
 piqa,second,mag30,"memory kept, 256 minus 16 copies",-0.17599190247753738,-0.38798809247157345,0.039822946594934634
 piqa,second,mag30,"memory kept, 256 minus 64 copies",0.08389844462706719,-0.015148222070953572,0.19952630365760046
 piqa,second,mag30,"memory kept, 64 minus 16 copies",-0.25989034710460457,-0.4842602377077768,-0.04102013688660667
@@ -287,7 +287,7 @@ piqa,second,rtn4,"accuracy added by the copies, centred gaps",0.1754901113607458
 piqa,second,rtn4,"accuracy, never inserted, above the standard model, centred gaps",-0.0055055055055055055,-0.02352352352352352,0.012512512512512512
 piqa,second,rtn4,"share kept of the accuracy added, centred gaps",0.8564836050136116,0.7116853288751256,0.9901981051542311
 piqa,second,mag30,"accuracy added by the copies, centred gaps",0.15578170398632768,0.11256877573589329,0.20017929882661806
-piqa,second,mag30,"accuracy, never inserted, above the standard model, centred gaps",-0.009009009009009009,-0.027527527527527528,0.011011011011011013
+piqa,second,mag30,"accuracy, never inserted, above the standard model, centred gaps",-0.009009009009009009,-0.02752752752752753,0.011011011011011013
 piqa,second,mag30,"share kept of the accuracy added, centred gaps",0.7602962605174916,0.6087094742654683,0.937822159105278
 piqa,third,fp,"accuracy added, 16 copies",-0.028252551617037595,-0.06553317336027616,0.006191588785046714
 piqa,third,rtn4,"accuracy added, 16 copies",-0.009673224626495648,-0.04867145182565743,0.030664075290243502
@@ -306,7 +306,7 @@ piqa,third,mag30,"share kept of the accuracy added, 64 copies",0.318099819603126
 piqa,third,fp,"accuracy added, 256 copies",0.24186686686686687,0.14610860860860858,0.34610548048048045
 piqa,third,rtn4,"accuracy added, 256 copies",0.20320320320320323,0.10848035535535537,0.3084428178178178
 piqa,third,mag30,"accuracy added, 256 copies",0.17204704704704704,0.07531281281281282,0.2802927927927928
-piqa,third,rtn4,"accuracy kept minus strength kept, 256 copies",0.13921497465279475,-0.1470244706573138,0.5014569897181131
+piqa,third,rtn4,"accuracy kept minus strength kept, 256 copies",0.13921497465279475,-0.1470244706573138,0.5014569897181128
 piqa,third,rtn4,"share kept of the accuracy added, 256 copies",0.8401448525607864,0.5566355004641089,1.186664555319545
 piqa,third,mag30,"accuracy kept minus strength kept, 256 copies",0.2263732581463046,-0.09630859383254403,0.6437721244937414
 piqa,third,mag30,"share kept of the accuracy added, 256 copies",0.7113295395757889,0.368027673824754,1.1584458645392384
@@ -368,7 +368,7 @@ pooled,second,rtn4,"accuracy added, 16 copies",0.12291879355859947,0.08829340609
 pooled,second,mag30,"accuracy added, 16 copies",0.1010997446432885,0.06393647327740844,0.14016272492999263
 pooled,second,rtn4,"accuracy kept minus strength kept, 16 copies",-0.1058229829281957,-0.25884560097746023,0.04480055732458414
 pooled,second,rtn4,"share kept of the accuracy added, 16 copies",0.7029193076771542,0.5460501941925405,0.8579724275882428
-pooled,second,mag30,"accuracy kept minus strength kept, 16 copies",-0.17546386618226661,-0.360669706722031,0.022819712465438586
+pooled,second,mag30,"accuracy kept minus strength kept, 16 copies",-0.17546386618226661,-0.3606697067220311,0.022819712465438586
 pooled,second,mag30,"share kept of the accuracy added, 16 copies",0.5781456232493724,0.40542723422020094,0.7686049549596657
 pooled,second,fp,"accuracy added, 64 copies",0.3945611239474206,0.3338659209462269,0.4530837187215083
 pooled,second,rtn4,"accuracy added, 64 copies",0.378413633396116,0.31792269902974873,0.4349658309974119
@@ -562,7 +562,7 @@ piqa,first,rtn4,"accuracy added, lead of 2 logits",0.3060495936172277,0.25543843
 piqa,first,rtn4,"share kept of the accuracy added, lead of 2 logits",0.9566998539538754,0.8570322738321406,1.0646641460768285
 piqa,first,mag30,"accuracy added, lead of 2 logits",0.25025991313497464,0.1978979917571285,0.30265119244921257
 piqa,first,mag30,"share kept of the accuracy added, lead of 2 logits",0.7823033499798853,0.644589250154906,0.9182920956577668
-piqa,second,fp,"accuracy added, lead of 2 logits",0.34304200905283055,0.29576085092716914,0.40097588827144903
+piqa,second,fp,"accuracy added, lead of 2 logits",0.34304200905283055,0.29576085092716914,0.400975888271449
 piqa,second,rtn4,"accuracy added, lead of 2 logits",0.29039725903965946,0.23718770264361755,0.3471382366749435
 piqa,second,rtn4,"share kept of the accuracy added, lead of 2 logits",0.84653555942455,0.736427913254484,0.9603908230631174
 piqa,second,mag30,"accuracy added, lead of 2 logits",0.28502826486102434,0.236288691236736,0.3383087726806984
@@ -687,41 +687,41 @@ popqa,"standard 500B, twin third",fp,own size,0.07877680493394049,0.056349458196
 popqa,"standard 500B, twin third",rtn4,own kept,0.7227089797780353,0.6318694193965414,0.8021914644958129
 popqa,"standard 500B, twin third",mag30,own kept,0.6116321314326686,0.4954857284668053,0.695836927232623
 piqa,"standard 100B, twin first",fp,own size,0.04188470000863613,0.0321535371401686,0.05133115071067066
-piqa,"standard 100B, twin first",rtn4,own kept,0.9969199257346978,0.9352788516421404,1.06095948419608
-piqa,"standard 100B, twin first",mag30,own kept,0.9750540970447155,0.8777961287100431,1.072388535816978
-piqa,"standard 100B, twin second",fp,own size,0.04654801150699842,0.037263125615810834,0.05654484141622498
-piqa,"standard 100B, twin second",rtn4,own kept,0.993784870012945,0.9383716763671603,1.050670925165407
-piqa,"standard 100B, twin second",mag30,own kept,0.9252672456789481,0.8321677918898759,1.0082668258709226
-piqa,"standard 500B, twin third",fp,own size,0.031214569355474384,0.024551975574251827,0.03870222518056295
-piqa,"standard 500B, twin third",rtn4,own kept,0.7934964236972109,0.7122513224194342,0.8607079888722992
-piqa,"standard 500B, twin third",mag30,own kept,0.7282003428429921,0.6190108326519062,0.832128948579863
-pooled,"standard 100B, twin first",fp,own size,0.05251462232158004,0.04100064849670187,0.06378431257937646
-pooled,"standard 100B, twin first",rtn4,own kept,0.9954493607453684,0.950191015143604,1.0416095434200172
-pooled,"standard 100B, twin first",mag30,own kept,0.9887507220105002,0.9178791486018131,1.0552557873774353
-pooled,"standard 100B, twin second",fp,own size,0.05865274967791534,0.047758618754291125,0.0698017431458825
-pooled,"standard 100B, twin second",rtn4,own kept,0.9962657003317207,0.9536593098277285,1.0385773140871761
-pooled,"standard 100B, twin second",mag30,own kept,0.9616733947340746,0.8990525505346721,1.0201264002121695
-pooled,"standard 500B, twin third",fp,own size,0.054995687144707435,0.043603302254503304,0.06605405317384061
-pooled,"standard 500B, twin third",rtn4,own kept,0.7581027017376231,0.6946812150357984,0.8106923323072954
-pooled,"standard 500B, twin third",mag30,own kept,0.6699162371378303,0.5933299575729039,0.733813716477699
-popqa,first,rtn4,part of the difference left against own preferences,0.10032007139872814,-0.17011243482729957,0.3373888179229654
+piqa,"standard 100B, twin first",rtn4,own kept,0.9969199257347033,0.9352788516421404,1.0609594841960799
+piqa,"standard 100B, twin first",mag30,own kept,0.9750540970447127,0.8777961287100432,1.0723885358169833
+piqa,"standard 100B, twin second",fp,own size,0.04654801150699831,0.037263125615810834,0.05654484141622498
+piqa,"standard 100B, twin second",rtn4,own kept,0.99378487001295,0.9383716763671603,1.050670925165407
+piqa,"standard 100B, twin second",mag30,own kept,0.9252672456789455,0.8321677918898782,1.008266825870925
+piqa,"standard 500B, twin third",fp,own size,0.03121456935547483,0.02455197557425204,0.03870222518056296
+piqa,"standard 500B, twin third",rtn4,own kept,0.7934964236972066,0.7122513224194342,0.8607079888722992
+piqa,"standard 500B, twin third",mag30,own kept,0.7282003428429852,0.6190108326519062,0.8321289485798631
+pooled,"standard 100B, twin first",fp,own size,0.05251462232158004,0.04100064849670187,0.06378431257937636
+pooled,"standard 100B, twin first",rtn4,own kept,0.9954493607453712,0.9501910151436055,1.0416095434200174
+pooled,"standard 100B, twin first",mag30,own kept,0.9887507220104987,0.9178791486018132,1.0552557873774304
+pooled,"standard 100B, twin second",fp,own size,0.058652749677915283,0.047758618754291125,0.0698017431458825
+pooled,"standard 100B, twin second",rtn4,own kept,0.9962657003317232,0.9536593098277286,1.0385773140871761
+pooled,"standard 100B, twin second",mag30,own kept,0.9616733947340733,0.8990525505346725,1.0201264002121668
+pooled,"standard 500B, twin third",fp,own size,0.05499568714470766,0.043603302254503304,0.06605405317384061
+pooled,"standard 500B, twin third",rtn4,own kept,0.758102701737621,0.6946812150358079,0.8106923323072914
+pooled,"standard 500B, twin third",mag30,own kept,0.6699162371378269,0.5933299575729039,0.7338137164777011
+popqa,first,rtn4,part of the difference left against own preferences,0.10032007139872814,-0.17011243482730232,0.3373888179229644
 popqa,first,mag30,part of the difference left against own preferences,0.2745552091612483,0.14071253594961936,0.3979060785796917
 popqa,second,rtn4,part of the difference left against own preferences,0.20722880178742734,0.003526550897303691,0.3721095192843834
-popqa,second,mag30,part of the difference left against own preferences,0.20705309363833094,0.01783886181690766,0.3661621693470763
+popqa,second,mag30,part of the difference left against own preferences,0.2070530936383306,0.01783886181690767,0.3661621693470763
 popqa,third,rtn4,part of the difference left against own preferences,0.4228534975761303,0.20690297597627463,0.5602599740996795
-popqa,third,mag30,part of the difference left against own preferences,0.38438151067792425,0.24304067768478912,0.5135381099612173
-piqa,first,rtn4,part of the difference left against own preferences,0.7002804505633525,0.5472692975761906,0.8305001832131188
-piqa,first,mag30,part of the difference left against own preferences,0.7793444868191803,0.5476620922518859,0.9815501929831324
-piqa,second,rtn4,part of the difference left against own preferences,0.7069877735048543,0.5122652122938343,0.8861543122932176
-piqa,second,mag30,part of the difference left against own preferences,0.7259676314460924,0.5091266800348954,0.9001363983601748
-piqa,third,rtn4,part of the difference left against own preferences,0.682580901133028,0.48885119654795045,0.8332575601673717
-piqa,third,mag30,part of the difference left against own preferences,0.37197911966111746,0.174163986977058,0.4980617972975314
-pooled,first,rtn4,part of the difference left against own preferences,0.4531023947578215,0.3067929469540633,0.5842301095514618
-pooled,first,mag30,part of the difference left against own preferences,0.49246622731908324,0.36017908372406005,0.6120791807176452
-pooled,second,rtn4,part of the difference left against own preferences,0.45926663074674023,0.316980205902371,0.5894365773037892
-pooled,second,mag30,part of the difference left against own preferences,0.45307652925878467,0.305237585403797,0.5790066926360726
-pooled,third,rtn4,part of the difference left against own preferences,0.5475089751243993,0.40116135277272,0.64859662057398
-pooled,third,mag30,part of the difference left against own preferences,0.3780279649679847,0.26572547741695185,0.4790100874318464
+popqa,third,mag30,part of the difference left against own preferences,0.3843815106779244,0.24304067768478912,0.5135381099612173
+piqa,first,rtn4,part of the difference left against own preferences,0.7002804505633519,0.5472692975761906,0.8305001832131187
+piqa,first,mag30,part of the difference left against own preferences,0.7793444868191828,0.547662092251887,0.9815501929831333
+piqa,second,rtn4,part of the difference left against own preferences,0.706987773504857,0.5122652122938278,0.8861543122932176
+piqa,second,mag30,part of the difference left against own preferences,0.7259676314460985,0.5091266800348863,0.9001363983601748
+piqa,third,rtn4,part of the difference left against own preferences,0.6825809011330276,0.48885119654795084,0.8332575601673697
+piqa,third,mag30,part of the difference left against own preferences,0.37197911966111713,0.1741639869770581,0.49806179729752836
+pooled,first,rtn4,part of the difference left against own preferences,0.4531023947578211,0.3067929469540633,0.5842301095514619
+pooled,first,mag30,part of the difference left against own preferences,0.49246622731908424,0.36017908372406027,0.6120791807176449
+pooled,second,rtn4,part of the difference left against own preferences,0.45926663074674146,0.3169802059023708,0.5894365773037891
+pooled,second,mag30,part of the difference left against own preferences,0.45307652925878744,0.3052375854037974,0.5790066926360713
+pooled,third,rtn4,part of the difference left against own preferences,0.5475089751243991,0.40116135277272,0.6485966205739822
+pooled,third,mag30,part of the difference left against own preferences,0.3780279649679846,0.26572547741695307,0.4790100874318452
 popqa,first,fp,"accuracy, never inserted, above the standard model, without association football",0.02038682697334011,-0.004218501231173898,0.044101207403875825
 popqa,first,fp,"accuracy, never inserted, above the standard model, given by association football",0.033282904689863835,0.026222894604135148,0.04135148764498235
 popqa,first,rtn4,"accuracy, never inserted, above the standard model, without association football",-0.002090956612650272,-0.02320089755278536,0.020281339103642052
@@ -761,40 +761,40 @@ popqa,standard 100B,mag30,"association football ahead, never inserted",0.0142857
 popqa,standard 500B,fp,"association football ahead, never inserted",0.0,0.0,0.0
 popqa,standard 500B,rtn4,"association football ahead, never inserted",0.0,0.0,0.0
 popqa,standard 500B,mag30,"association football ahead, never inserted",0.0,0.0,0.0
-popqa,first,rtn4,"memory minus shared, relations resampled",-0.17473642696975555,-0.2130001585318135,-0.13098359842814425
+popqa,first,rtn4,"memory minus shared, relations resampled",-0.17473642696975555,-0.2130001585318135,-0.13098359842814414
 popqa,first,rtn4,"memory minus unseen, relations resampled",-0.09788479209424417,-0.1477906305882755,-0.03224944183594192
-popqa,first,rtn4,"memory minus own, relations resampled",-0.017529570829564523,-0.06277157116719231,0.03951377295286539
-popqa,first,mag30,"memory minus shared, relations resampled",-0.35855513177894505,-0.43956553708833784,-0.2701390561630943
+popqa,first,rtn4,"memory minus own, relations resampled",-0.017529570829564523,-0.06277157116719254,0.03951377295286539
+popqa,first,mag30,"memory minus shared, relations resampled",-0.35855513177894505,-0.43956553708833773,-0.2701390561630943
 popqa,first,mag30,"memory minus unseen, relations resampled",-0.31470237188664785,-0.4029957849117518,-0.2178267087757993
-popqa,first,mag30,"memory minus own, relations resampled",-0.09844317920140722,-0.14961420840190293,-0.03908049948144248
+popqa,first,mag30,"memory minus own, relations resampled",-0.09844317920140722,-0.14961420840190323,-0.03908049948144238
 popqa,second,rtn4,"memory minus shared, relations resampled",-0.21714641993207173,-0.251740208552066,-0.17697569963062026
 popqa,second,rtn4,"memory minus unseen, relations resampled",-0.18175564168208502,-0.221541036574031,-0.12521055959703686
 popqa,second,rtn4,"memory minus own, relations resampled",-0.044998992414952754,-0.10771220695742777,0.026540204985752214
-popqa,second,mag30,"memory minus shared, relations resampled",-0.26075885634845597,-0.332871986435814,-0.19043799716198373
-popqa,second,mag30,"memory minus unseen, relations resampled",-0.24954419015404172,-0.32636852913439296,-0.15878004060195522
-popqa,second,mag30,"memory minus own, relations resampled",-0.05399092790054094,-0.10566016996851328,0.017814533279565184
-popqa,third,rtn4,"memory minus shared, relations resampled",-0.284506652489818,-0.3576139245097722,-0.19294998742156763
-popqa,third,rtn4,"memory minus unseen, relations resampled",-0.24517924679432734,-0.3219620337461779,-0.15476011771084255
-popqa,third,rtn4,"memory minus own, relations resampled",-0.1203046330889962,-0.18567043286607965,-0.03750739869761936
-popqa,third,mag30,"memory minus shared, relations resampled",-0.46587150691082124,-0.5777107695122827,-0.3517392958826431
-popqa,third,mag30,"memory minus unseen, relations resampled",-0.4257968001713349,-0.5169230450531325,-0.325847577812214
-popqa,third,mag30,"memory minus own, relations resampled",-0.1790723936081825,-0.2655046065614676,-0.045096635625699905
+popqa,second,mag30,"memory minus shared, relations resampled",-0.26075885634845586,-0.332871986435814,-0.19043799716198373
+popqa,second,mag30,"memory minus unseen, relations resampled",-0.2495441901540416,-0.32636852913439296,-0.1587800406019554
+popqa,second,mag30,"memory minus own, relations resampled",-0.05399092790054083,-0.10566016996851328,0.017814533279565184
+popqa,third,rtn4,"memory minus shared, relations resampled",-0.284506652489818,-0.3576139245097722,-0.19294998742156774
+popqa,third,rtn4,"memory minus unseen, relations resampled",-0.24517924679432734,-0.3219620337461779,-0.15476011771084244
+popqa,third,rtn4,"memory minus own, relations resampled",-0.1203046330889962,-0.18567043286607976,-0.03750739869761936
+popqa,third,mag30,"memory minus shared, relations resampled",-0.46587150691082135,-0.5777107695122827,-0.3517392958826431
+popqa,third,mag30,"memory minus unseen, relations resampled",-0.42579680017133503,-0.5169230450531325,-0.32584757781221413
+popqa,third,mag30,"memory minus own, relations resampled",-0.1790723936081826,-0.2655046065614678,-0.045096635625699905
 popqa,first,rtn4,"memory minus shared, gaps not centred",-0.2060769414005419,-0.2521143178339223,-0.16684665464954493
-popqa,first,rtn4,"memory minus unseen, gaps not centred",-0.06231314220311279,-0.11530474947491945,-0.006947345877398158
+popqa,first,rtn4,"memory minus unseen, gaps not centred",-0.06231314220311279,-0.11530474947491934,-0.006947345877398158
 popqa,first,rtn4,"memory minus own, gaps not centred",-0.015919801739271877,-0.05148927005128391,0.019409345637695016
 popqa,first,mag30,"memory minus shared, gaps not centred",-0.3769195270303557,-0.433931673212402,-0.3214006468790663
 popqa,first,mag30,"memory minus unseen, gaps not centred",-0.2740585663253461,-0.34112619157111457,-0.20710442266212145
 popqa,first,mag30,"memory minus own, gaps not centred",-0.18863808062246645,-0.2344555632771379,-0.13886345859341226
-popqa,second,rtn4,"memory minus shared, gaps not centred",-0.22300375564444952,-0.26904028989628725,-0.17629936102397323
+popqa,second,rtn4,"memory minus shared, gaps not centred",-0.22300375564444952,-0.26904028989628725,-0.17629936102397312
 popqa,second,rtn4,"memory minus unseen, gaps not centred",-0.16016436690929914,-0.21513448773630464,-0.10535375968459829
 popqa,second,rtn4,"memory minus own, gaps not centred",-0.10536484766527754,-0.1426008203035195,-0.06742248552807059
 popqa,second,mag30,"memory minus shared, gaps not centred",-0.2692681056940408,-0.3286044148003658,-0.21343375660006247
 popqa,second,mag30,"memory minus unseen, gaps not centred",-0.18465914558290675,-0.24794183326822736,-0.11591753763366223
-popqa,second,mag30,"memory minus own, gaps not centred",-0.04576054895887738,-0.09585645316361104,0.0009149785735294994
-popqa,third,rtn4,"memory minus shared, gaps not centred",-0.34689822432309836,-0.4125989647622812,-0.2794619260991054
+popqa,second,mag30,"memory minus own, gaps not centred",-0.04576054895887738,-0.09585645316361104,0.0009149785735293911
+popqa,third,rtn4,"memory minus shared, gaps not centred",-0.34689822432309836,-0.4125989647622813,-0.2794619260991054
 popqa,third,rtn4,"memory minus unseen, gaps not centred",-0.19642340201208797,-0.267219664175109,-0.12379810581214679
 popqa,third,rtn4,"memory minus own, gaps not centred",-0.11030302563887695,-0.17568138199236605,-0.04667109663795615
-popqa,third,mag30,"memory minus shared, gaps not centred",-0.5646505151981892,-0.6630473801079821,-0.4746748159674477
+popqa,third,mag30,"memory minus shared, gaps not centred",-0.5646505151981892,-0.663047380107982,-0.4746748159674476
 popqa,third,mag30,"memory minus unseen, gaps not centred",-0.3508794010834443,-0.44729899627301956,-0.2569631565042161
 popqa,third,mag30,"memory minus own, gaps not centred",-0.1168034636363181,-0.20149392528303095,-0.03726610768426243
 popqa,first,rtn4,"right to wrong, 0 copies",0.0862329803328291,0.07362581946545638,0.0983358547655068
@@ -941,6 +941,34 @@ pooled,third,mag30,"wrong to right, 0 copies",0.05987000616350088,0.052825092490
 pooled,third,mag30,"wrong to right, 16 copies",0.04248606906234917,0.02920955640384362,0.05828111974024835
 pooled,third,mag30,"wrong to right, 64 copies",0.004166666666666667,0.0,0.0125
 pooled,third,mag30,"wrong to right, 256 copies",0.0,0.0,0.0
+popqa,standard 100B,rtn4,"change in accuracy, never inserted",0.0005042864346949068,-0.009077155824508323,0.010085728693898136
+popqa,standard 100B,mag30,"change in accuracy, never inserted",-0.0015128593040847197,-0.013615733736762482,0.008585476550680775
+popqa,standard 500B,rtn4,"change in accuracy, never inserted",-0.0060514372163388815,-0.01714573877962683,0.0035300050428643467
+popqa,standard 500B,mag30,"change in accuracy, never inserted",-0.006555723651033787,-0.01865859808371155,0.006555723651033787
+piqa,standard 100B,rtn4,"change in accuracy, never inserted",-0.0055055055055055055,-0.015015015015015015,0.0045045045045045045
+piqa,standard 100B,mag30,"change in accuracy, never inserted",-0.006006006006006006,-0.01751751751751751,0.006506506506506505
+piqa,standard 500B,rtn4,"change in accuracy, never inserted",-0.0025025025025025025,-0.011524024024024025,0.0055055055055055055
+piqa,standard 500B,mag30,"change in accuracy, never inserted",-0.0055055055055055055,-0.017017017017017015,0.005005005005005005
+pooled,standard 100B,rtn4,"change in accuracy, never inserted",-0.0025006095354052995,-0.009302996264040136,0.00429400656329552
+pooled,standard 100B,mag30,"change in accuracy, never inserted",-0.0037594326550453626,-0.01253910870022822,0.004027486260844801
+pooled,standard 500B,rtn4,"change in accuracy, never inserted",-0.004276969859420692,-0.011562668947313424,0.0020285603303757567
+pooled,standard 500B,mag30,"change in accuracy, never inserted",-0.006030614578269646,-0.014343768882346794,0.0017936431136128493
+popqa,first and third,fp,"trace share, read through the other size",0.35058746430390947,0.2988117616303086,0.40493805253052134
+popqa,first and third,fp,"trace share, read through their twins",0.2248462307755874,0.1507524751183453,0.2900151723782186
+popqa,second and third,fp,"trace share, read through the other size",0.3487294664986939,0.2911077449794371,0.40196605451119555
+popqa,second and third,fp,"trace share, read through their twins",0.23173202069355853,0.15741678511165724,0.29801735857505457
+piqa,first and third,fp,"trace share, read through the other size",0.24601729411791695,0.19213655827051423,0.29614537486828824
+piqa,first and third,fp,"trace share, read through their twins",0.10830347408929869,0.0488606432247712,0.16576134462973224
+piqa,second and third,fp,"trace share, read through the other size",0.2122358342750554,0.15533071615049104,0.2644264921338174
+piqa,second and third,fp,"trace share, read through their twins",0.09244446171941842,0.027202526032191414,0.15098648681913027
+"popqa, few answers",first and third,fp,"trace share, read through the other size",0.5637711690455498,0.465686935138871,0.647321134757899
+"popqa, few answers",first and third,fp,"trace share, read through their twins",0.5014998099580075,0.396967794351465,0.5926554820588444
+"popqa, few answers",second and third,fp,"trace share, read through the other size",0.5373046503002766,0.4363265494491846,0.6171670066289952
+"popqa, few answers",second and third,fp,"trace share, read through their twins",0.4865804823989666,0.37923060645425405,0.5715110709530725
+"popqa, other relations",first and third,fp,"trace share, read through the other size",0.19748538956477404,0.1394128438792142,0.2531568806652501
+"popqa, other relations",first and third,fp,"trace share, read through their twins",0.038761461857543394,-0.04603206093307301,0.11288886845651407
+"popqa, other relations",second and third,fp,"trace share, read through the other size",0.1901559953590605,0.12841154969720342,0.2533906090203309
+"popqa, other relations",second and third,fp,"trace share, read through their twins",0.040894496326330486,-0.04465621998415992,0.12584793785474724
 popqa,first,fp,"accuracy added clearly above zero, 16 copies",1.0,,
 popqa,first,fp,"accuracy added clearly above zero, 64 copies",1.0,,
 popqa,first,fp,"accuracy added clearly above zero, 256 copies",1.0,,

@@ -11,6 +11,11 @@
                  through another question
     reading      answers that reached the limit of 16 tokens, and answers that count as right only because PopQA accepts "in"
                  for India
+    picked       right choices on the inserted questions, before and after compression
+    first token  the share kept if only the first token of the line had to start an accepted form
+    leaked       one question in ten leaked, as in checks.py, in PopQA alone: written and picked
+    turned       of the answers that the intact model gets right, how many turn wrong at 4 bits: those to inserted questions,
+                 and all those of the standard models, which never saw the test
 """
 
 import collections
@@ -27,6 +32,7 @@ import items as I
 import write
 import written
 from after import interval
+from checks import LEAK
 from confirm import EXPOSED, HIGH, SETTINGS
 
 
@@ -53,6 +59,22 @@ def first_words_shared(text, forms):
             n += 1
         best = max(best, n)
     return best
+
+
+def turned(was, now, rows, weights):
+    """(draws, wrong now, right before): the share of the answers right when intact that turn wrong, over the questions of
+    some numbers of copies taken together. `rows` and `weights`: {copies: ...}; each question counts once."""
+    lost, before = (sum(len(i) * (weights[d] @ v[i]) for d, i in rows.items()) for v in (was * (1 - now), was))
+    at = np.concatenate(list(rows.values()))
+    return lost / before, int((was * (1 - now))[at].sum()), int(was[at].sum())
+
+
+def first_tokens(answers, forms, tok):
+    """1 when the first token written is the first token of an accepted form. One column per model and setting."""
+    ids = tok(answers["text"].tolist(), add_special_tokens=False)["input_ids"]
+    heads = {u: {tok(" " + f, add_special_tokens=False)["input_ids"][0] for f in forms[u] if f.strip()} for u in set(answers["uid"])}
+    ok = [float(bool(x) and x[0] in heads[u]) for x, u in zip(ids, answers["uid"])]
+    return answers[["uid", "model", "condition"]].assign(ok=ok).pivot(index="uid", columns=["model", "condition"], values="ok")
 
 
 def main(folder, scores=Path("results/confirm"), draws=2000):
@@ -84,6 +106,50 @@ def main(folder, scores=Path("results/confirm"), draws=2000):
                     put(f"share kept, {label}, {other}", name, **interval(share[other]))
                     put(f"share kept, {label}, minus {other}", name, **interval(share["written"] - share[other]))
 
+    tok = AutoTokenizer.from_pretrained(fetch.tokenizer("1b-100b-perturbed"))
+    token = first_tokens(answers, forms, tok).reindex(kept.index)
+    size["first token"] = written.added(token, rows, weights)
+    picked = measures["choice"]
+    for name, (model, standard, _) in EXPOSED.items():
+        for c in SETTINGS:
+            put(f"points added, 16 and 64 copies, {c}", name, **interval(np.mean([size["written"][name, c, d] for d in (16, 64)], 0)))
+        for label, group in (("16 to 256", HIGH), *((str(d), (d,)) for d in HIGH)):
+            v = {c: np.mean([weights[d] @ picked[model, c].to_numpy()[rows[d]] for d in group], 0) for c in SETTINGS}
+            for c in SETTINGS:
+                put(f"right choices, {label} copies, {c}", name, **interval(v[c]))
+                if c != "fp":
+                    put(f"right choices, {label} copies, {c}, change", name, **interval(v[c] - v["fp"]))
+        for c in SETTINGS[1:]:
+            share = {k: shares(size[k], name, c, HIGH) for k in ("written", "choice", "first token")}
+            put(f"share kept if only the first token had to be right, {c}", name, **interval(share["first token"]))
+            put(f"part of the difference with the choice already there at the first token, {c}", name,
+                value=((share["choice"] - share["first token"]) / (share["choice"] - share["written"]))[0])
+        for k in ("written", "choice"):
+            score = {c: LEAK * size[k][name, c, "16 to 256"] + size[k][name, c, 0] for c in SETTINGS}
+            for c in SETTINGS:
+                put(f"one in ten leaked, above the twin, {k}, {c}", name, **interval(score[c]))
+                if c != "fp":
+                    put(f"one in ten leaked, extra drop against the twin, {k}, {c}", name, **interval(score["fp"] - score[c]))
+
+    inserted = {d: rows[d] for d in HIGH}
+    for k, x in (*((r, right[r]) for r in written.READINGS), ("choice", picked)):
+        def lost_share(model, group):
+            return turned(x[model, "fp"].to_numpy(), x[model, "rtn4"].to_numpy(), group, weights)
+
+        for standard in dict.fromkeys(e[1] for e in EXPOSED.values()):
+            v, gone, before = lost_share(standard, rows)
+            put(f"turned wrong at 4 bits, all questions, {k}", standard, **interval(v))
+            put(f"turned wrong at 4 bits, all questions, {k}, number", standard, value=gone)
+            put(f"right when intact, all questions, {k}, number", standard, value=before)
+        for name, (model, standard, _) in EXPOSED.items():
+            v, gone, before = lost_share(model, inserted)
+            put(f"turned wrong at 4 bits, 16 to 256 copies, {k}", name, **interval(v))
+            put(f"turned wrong at 4 bits, 16 to 256 copies, {k}, number", name, value=gone)
+            put(f"right when intact, 16 to 256 copies, {k}, number", name, value=before)
+            put(f"turned wrong at 4 bits, 16 to 256 copies, {k}, minus the twin", name, **interval(v - lost_share(standard, rows)[0]))
+            for label, group in (("16 and 64", (16, 64)), ("256", (256,))):
+                put(f"turned wrong at 4 bits, {label} copies, {k}", name, **interval(lost_share(model, {d: rows[d] for d in group})[0]))
+
     seeds = 60
     less = collections.Counter()
     # the same as `written.added`, only for the two measures and settings compared: one product for the twelve columns
@@ -112,12 +178,15 @@ def main(folder, scores=Path("results/confirm"), draws=2000):
             said, line = text.loc[uid, (model, "rtn4")], write.normal(text.loc[uid, (model, "rtn4")].strip().split("\n")[0])
             lost.append({"who": name, "lost": not now[uid], "lead": nearest.loc[uid, (model, "fp")],
                          "choice": nearest.loc[uid, (model, "rtn4")] > 0, "first word": first_words_shared(said, forms[uid]) == 0,
+                         "first token": token.loc[uid, (model, "rtn4")] == 0,
                          "other answer": line in relation[kept.loc[uid, "group"]], "words": len(line)})
     lost = pd.DataFrame(lost)
     for name, t in [*lost.groupby("who"), ("all", lost)]:
         gone = t[t["lost"]]
         put("lost at 4 bits, 16 to 256 copies", name, value=len(gone))
         put("lost: parts from the right answer at the first word", name, value=int(gone["first word"].sum()))
+        put("lost: the first token is already wrong", name, value=int(gone["first token"].sum()))
+        put("lost: the first token is already wrong and the choice is still right", name, value=int((gone["first token"] & gone["choice"]).sum()))
         put("lost: the line is an accepted answer of another question of the relation", name, value=int((gone["other answer"]).sum()))
         put("lost: the line has seven words or fewer", name, value=int((gone["words"] <= 7).sum()))
         put("lost: the choice among four is still right", name, value=int(gone["choice"].sum()))
@@ -148,7 +217,6 @@ def main(folder, scores=Path("results/confirm"), draws=2000):
     put("inserted questions whose answer was also inserted through another", "all", value=int((~alone & (dose > 0)).sum()))
     put("inserted questions", "all", value=int((dose > 0).sum()))
 
-    tok = AutoTokenizer.from_pretrained(fetch.tokenizer("1b-100b-perturbed"))
     tokens = np.array([len(x) for x in tok(answers["text"].tolist(), add_special_tokens=False)["input_ids"]])
     cut = (tokens >= write.LONGEST) & ~answers["text"].str.lstrip().str.contains("\n")
     said = [write.normal(t.strip().split("\n")[0]) for t in answers["text"]]

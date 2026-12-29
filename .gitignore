@@ -9,3 +9,4 @@ results/rehearsal/
 out/
 .orx/
 review/written/scored.csv.gz
+review/main_test/*.pkl

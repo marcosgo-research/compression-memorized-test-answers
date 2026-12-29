@@ -17,7 +17,7 @@ Language: English (user's decision, 2026-12-28). Venue: open, for the user to de
    1. Introduction: the engineer's question, why earlier evidence cannot answer it (different texts and scales on each side), the claim.
    2. What was known: compression and memorization, compression and facts, randomized exposure.
    3. Design: Hubble models, the gap, memorized and shared parts on one scale, settings, the reserved half and the rules fixed before opening it.
-   4. Results: (a) memorized answers weaken more; (b) also at equal size; (c) about half of it is not special to memorization; (d) a choice among
+   4. Results: (a) memorized answers weaken more; (b) also at equal size; (c) about half of it also appears on questions never inserted; (d) a choice among
       few answers hides much of it; (e) writing the answer shows it; (f) training on tests also moves questions never inserted, and what of that failed.
    5. What it means for a benchmark reader. Limits. Data and code.
    Appendix: the rules as written with their verdicts, exploratory stage, all tables, checks and incidents.

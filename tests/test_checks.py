@@ -145,6 +145,34 @@ def test_own_part_is_the_formula_of_confirm(parts):
         assert np.allclose(kept, e["own kept", name]) and np.allclose(size, e["own size", name][:, 0])
 
 
+def test_agreement_with_either_reference():
+    """Exposed models that share a change of their own, and twins that share a quirk of their corpus size. Read through the
+    standard model of the other size, a quirk that an exposed model shares with its twin alone is not taken for shared."""
+    rng = np.random.default_rng(0)
+    n = 40000
+    everyone, change = rng.normal(0, 1, (2, n))
+    x = {(m, "fp"): everyone + rng.normal(0, .5, n) + (m not in STANDARD) * change for m in MODELS}
+    x |= {(m, c): x[m, "fp"] for m in MODELS for c in SETTINGS[1:]}
+    rows = {0: np.arange(n - 60), 16: np.arange(n - 60, n - 40), 64: np.arange(n - 40, n - 20), 256: np.arange(n - 20, n)}
+    data = np.column_stack([x[k] for k in checks.COLUMNS]), {k: j for j, k in enumerate(checks.COLUMNS)}, rows
+    w = confirm.resample(rows, 5, rng)
+    t, e = checks.agreement({"popqa": data}, {"popqa": w}), confirm.estimate(*data, w)
+    for who in ("first and third", "second and third"):
+        other, twins = (t["popqa", who, "fp", f"trace share, read through {r}"] for r in ("the other size", "their twins"))
+        assert np.allclose(other, e["trace share", who][:, 0])  # the measure of rule 2
+        assert other[0] == pytest.approx(1 / 1.25, abs=.03) and twins[0] == pytest.approx(1 / 1.25, abs=.03)
+
+
+def test_change_of_the_standard_models(leak):
+    data, w, _ = leak
+    lost = (np.arange(160) >= 50) & (np.arange(160) < 55)  # never-inserted questions that the intact standard models get right
+    data = {b: (raw | {(confirm.LARGE, "rtn4"): np.where(lost[:, None], -1.0, raw[confirm.LARGE, "rtn4"])}, *rest)
+            for b, (raw, *rest) in data.items()}
+    t = first(checks.standard_change(data, w))
+    assert t["pooled", "standard 500B", "rtn4", "change in accuracy, never inserted"] == pytest.approx(-.05)
+    assert t["popqa", "standard 100B", "rtn4", "change in accuracy, never inserted"] == 0
+
+
 def test_whole_relations_resampled():
     rng = np.random.default_rng(0)
     group = np.repeat(list("abcdefghij"), 50)

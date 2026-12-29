@@ -8,7 +8,19 @@ authors:
     affiliation: "Independent researcher"
     orcid: "https://orcid.org/0009-0004-7032-290X"
 version: v1.0
+date-released: 2026-12-29
 license: MIT
+repository-code: "https://github.com/marcosgo-research/compression-memorized-test-answers"
+preferred-citation:
+  type: article
+  title: "Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out"
+  authors:
+    - family-names: "Gómez Osorio"
+      given-names: "Marcos Elías"
+      affiliation: "Independent researcher"
+      orcid: "https://orcid.org/0009-0004-7032-290X"
+  year: 2026
+  license: CC-BY-4.0
 keywords:
   - "language models"
   - "memorization"

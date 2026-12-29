@@ -145,9 +145,9 @@ READINGS = {"starts": "Starts with an accepted form", "exact": "Is an accepted f
 
 
 def added(reading, m, copies):
-    """Points that the copies add in each setting, and whether the intact ones are above zero beyond doubt."""
+    """Points that the copies add in each setting, and whether the intact ones pass 5 beyond doubt, as the rule asked."""
     points = [number(100 * WRITTEN.loc[(reading, m, c, copies, "added"), "value"], 1) for c in ("fp", *SETTINGS)]
-    return points, WRITTEN.loc[(reading, m, "fp", copies, "added"), "lo"] > 0
+    return points, WRITTEN.loc[(reading, m, "fp", copies, "added"), "lo"] > .05
 
 
 def written(m, copies):

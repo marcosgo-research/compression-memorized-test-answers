@@ -19,16 +19,15 @@ differences of 0.000006 and 0.00002 logits. This version does both in one run an
 The same as in the main run: the questions, in the order of results/confirm/items.csv, and their token ids; the
 published weights; compression by src/compress.py; scoring by src/score.py; 1024 tokens per batch (configs/confirm.json).
 Different: only the sampled questions are read, so each batch holds other questions with other padding. With
---batch-tokens 1 each question is read alone, without padding. The model is built empty and compress.apply fills every
-weight from the file, as it does in the run after from_pretrained. 4 threads instead of 6. Only the plain gap is
+--batch-tokens 1 each question is read alone, without padding. The model holds the weights of one layer at a time
+(src/by_layer.py), read from the file and compressed as in the run. 4 threads instead of 6. Only the plain gap is
 compared: a centred gap needs every reference question of its relation, and in PIQA the two are the same.
 
-Memory: one copy of the weights in 32 bits, about 4.7 GB. On Windows it waits for 6 GB free, and it stops by itself if
-free memory falls below 0.7 GB or free disk below 5 GB (Windows grows its page file on that disk). About 6 minutes.
+Memory: about 1.5 GB. On Windows it waits for 2.5 GB free, and it stops by itself if free memory falls below 0.7 GB or
+free disk below 5 GB (Windows grows its page file on that disk). A few minutes.
 
 Writes one row per question and wrong answer (block, model, condition, bench, uid, wrong, saved, again, difference) and
-prints, per block, the questions, the largest difference, the mean size of the saved gaps, the relative change of the
-compressed weights and the seconds taken.
+prints, per block, the questions, the largest difference, the mean size of the saved gaps and the seconds taken.
 """
 
 import argparse
@@ -44,9 +43,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoTokenizer
 
-import compress
+import by_layer
 import fetch
 import items as I
 import laptop
@@ -58,7 +57,7 @@ BLOCKS = (  # (model, setting, benchmark, questions read last, questions drawn a
     ("1b-100b-perturbed", "rtn4", "piqa", 40, 40, "saved before the stop"),
 )
 SEED = 1
-NEED_GB, STOP_GB, STOP_DISK_GB = 6, 0.7, 5
+STOP_GB, STOP_DISK_GB = 0.7, 5
 
 
 def questions(tok, items_csv, bench):
@@ -76,15 +75,6 @@ def pick(lengths, last, drawn, seed=SEED):
     return sorted(set(order[len(order) - last:]) | set(random.Random(seed).sample(range(len(lengths)), drawn)))
 
 
-def build(folder):
-    """A model of the folder's shape with no weights drawn: compress.apply then fills every parameter from the file."""
-    with torch.device("meta"):
-        model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(folder), dtype=torch.float32)
-    model = model.to_empty(device="cpu").eval()
-    model.model.rotary_emb = type(model.model.rotary_emb)(config=model.config)  # computed, not stored in the file
-    return model
-
-
 def again(model, pairs, chosen, saved, batch_tokens):
     """Rows (uid, wrong, saved gap, gap scored now) for the chosen questions. `saved`: gap by (uid, wrong)."""
     probes = [pairs[k][1] for k in chosen]
@@ -97,23 +87,20 @@ def run(blocks, results, out, batch_tokens, folder_of=fetch.model, tok=None):
     cfg = json.loads((ROOT / "configs" / "confirm.json").read_text())
     tok = tok or AutoTokenizer.from_pretrained(fetch.tokenizer(cfg["models"][0]))  # run.py's tokenizer
     gaps = pd.read_csv(results / "gaps.csv.gz")
-    model, rows, pairs = None, [], {}
+    rows, pairs = [], {}
     for name, condition, bench, last, drawn, what in blocks:
         start = time.time()
         if bench not in pairs:
             pairs[bench] = questions(tok, results / "items.csv", bench)
         block = pairs[bench]
         chosen = pick([len(p[0]) for _, p in block], last, drawn)
-        folder = folder_of(name)
-        if model is None:  # the same model object for every block: compress.apply always starts from the file
-            model = build(folder)
-        change = compress.apply(model, folder / "model.safetensors", condition)
+        model = by_layer.build(folder_of(name), condition)
         g = gaps[(gaps["model"] == name) & (gaps["condition"] == condition) & (gaps["bench"] == bench)]
         found = again(model, block, chosen, g.set_index(["uid", "wrong"])["gap"], batch_tokens)
         t = pd.DataFrame(found, columns=["uid", "wrong", "saved", "again"])
         print(f"{name} {condition} {bench} ({what}): {len(chosen)} questions, largest difference "
               f"{(t['again'] - t['saved']).abs().max():.2g}, mean saved gap {t['saved'].abs().mean():.2f}, "
-              f"weights changed {change:.3f}, {time.time() - start:.0f} s", flush=True)
+              f"{time.time() - start:.0f} s", flush=True)
         rows.append(t.assign(block=what, model=name, condition=condition, bench=bench))
     t = pd.concat(rows, ignore_index=True)
     t["difference"] = t["again"] - t["saved"]
@@ -147,10 +134,9 @@ def main():
     blocks = [(m, c, b, int(n), int(k), "chosen") for m, c, b, n, k in args.block] if args.block else BLOCKS
     batch = args.batch_tokens or json.loads((ROOT / "configs" / "confirm.json").read_text())["batch_tokens"]
     if sys.platform == "win32":
-        laptop.share(need_gb=NEED_GB)
+        laptop.share(need_gb=by_layer.NEED_GB)
         threading.Thread(target=guard, daemon=True).start()
     torch.set_num_threads(args.threads)
-    compress.safe_open = laptop.Weights  # the same tables, read one at a time: opening the whole file takes 2.2 GB more
     run(blocks, args.results, args.out or args.results / "rescore.csv", batch)
 
 

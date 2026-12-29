@@ -4,7 +4,7 @@ Exposure = log(1 + sum of log(1 + times inserted)) of the right answer minus the
 from base import *
 rng = np.random.default_rng(505); N = 3000
 g = raw(); g = g[g.bench == "popqa"]; it = pd.read_csv(R / "items.csv"); it = it[it.bench == "popqa"].set_index("uid"); g["u"] = g.gap - g.centred
-T = pd.read_pickle(HERE / "tokens_popqa.pkl"); A = pd.read_pickle(OLD / "d05_tokens_popqa.pkl"); A = A.drop_duplicates("uid")
+T = pd.read_csv(HERE / "tokens_popqa.csv"); A = pd.read_csv(HERE / "questions_popqa.csv"); A = A.drop_duplicates("uid")
 T = T[T.uid.map(it.dose) == 0].reset_index(drop=True); U = g.pivot(index=["uid", "wrong"], columns=["m", "condition"], values="u").loc[pd.MultiIndex.from_frame(T[["uid", "wrong"]])]; grp = A.set_index("uid").group; T["group"] = T.uid.map(grp)
 print("reads", len(T), "| questions", T.uid.nunique(), "| relations", T.group.nunique(), "| doses agree", bool((A.set_index("uid").dose.reindex(it.index) == it.dose).all()), "| distinct (relation, right, wrong):", len(T.drop_duplicates(["group", "right", "wtok"])))
 key = pd.Series(list(zip(A.group, A["first"].astype(int)))); u = {k: j for j, k in enumerate(dict.fromkeys(key))}; cell = key.map(u).to_numpy(); L = len(u)
