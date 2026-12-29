@@ -691,8 +691,8 @@ New numbers: `results/confirm/checks.csv` and `results/written/checks.csv`, prin
 
 ### The check of the corrected article (2026-12-29, of commit `02a785b`)
 
-Two reviewers read the corrected version, one the text and the other the numbers, the code and the package. No outcome changed and no number was wrong. Both found
-the same gap in what had just been added, and it is corrected here:
+Two reviewers read the corrected version, one the text and the other the numbers, the code and the package. No outcome changed and no number was wrong, apart
+from a count (two pooled intervals, not one, are only just below zero at equal size). Both found the same gap in what had just been added, and it is corrected here:
 
 - **Written answers that were not memorized.** The text counted the right answers that turn wrong and left out the others that turn right. In the standard
   models the right written answers go from 130 to 152 and from 164 to 151, so 15% and 20% are not the size of a loss.
