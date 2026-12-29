@@ -89,13 +89,17 @@ quantity,who,value,lo,hi
 "one in ten leaked, above the twin, written, fp",first,0.13761580603785117,0.12451053417300939,0.15096419841768066
 "one in ten leaked, above the twin, written, rtn4",first,0.0914774873168046,0.07781395774565934,0.10477909712467492
 "one in ten leaked, extra drop against the twin, written, rtn4",first,0.04613831872104657,0.03425789460276927,0.058732249388400194
+"one in ten leaked, extra drop, of what the copies added, written, rtn4",first,0.017898278378131773,0.013352075888096846,0.02279423411793674
 "one in ten leaked, above the twin, written, mag30",first,0.07174376475957521,0.05895541541756064,0.08476299961509226
 "one in ten leaked, extra drop against the twin, written, mag30",first,0.06587204127827596,0.052660665084420195,0.07875645855198951
+"one in ten leaked, extra drop, of what the copies added, written, mag30",first,0.04267486528231024,0.03713618703408368,0.04804744505117259
 "one in ten leaked, above the twin, choice, fp",first,0.09558031184898287,0.07250107762997031,0.11840906289593728
 "one in ten leaked, above the twin, choice, rtn4",first,0.06827854021734399,0.046935225816606196,0.08931602110399567
 "one in ten leaked, extra drop against the twin, choice, rtn4",first,0.027301771631638883,0.010285539342901483,0.044439736120604055
+"one in ten leaked, extra drop, of what the copies added, choice, rtn4",first,-0.00043398227658097976,-0.003620720838667123,0.0028399588767069636
 "one in ten leaked, above the twin, choice, mag30",first,0.056414077714018046,0.03323779872460516,0.079707015910064
 "one in ten leaked, extra drop against the twin, choice, mag30",first,0.039166234134964825,0.02016446044766211,0.05848266596195868
+"one in ten leaked, extra drop, of what the copies added, choice, mag30",first,0.009917620922660242,0.005089318263109316,0.014740296003297801
 "points added, 16 and 64 copies, fp",second,0.47647858913440294,0.4380246021641701,0.5132526475037821
 "points added, 16 and 64 copies, rtn4",second,0.2352541497091475,0.18846807458467393,0.28488080240139774
 "points added, 16 and 64 copies, mag30",second,0.11956808932262257,0.071782696938058,0.16609981497659673
@@ -126,13 +130,17 @@ quantity,who,value,lo,hi
 "one in ten leaked, above the twin, written, fp",second,0.13275648538033744,0.11927992155286347,0.14685617268040535
 "one in ten leaked, above the twin, written, rtn4",second,0.09353534976880952,0.0805962249179419,0.10703004349265614
 "one in ten leaked, extra drop against the twin, written, rtn4",second,0.039221135611527916,0.028415672606374103,0.05055975420907982
+"one in ten leaked, extra drop, of what the copies added, written, rtn4",second,0.020058251093121433,0.015700384834837555,0.02441488016276669
 "one in ten leaked, above the twin, written, mag30",second,0.07230625903422136,0.05936157632172128,0.08557643995039453
 "one in ten leaked, extra drop against the twin, written, mag30",second,0.060450226346116076,0.048150744981220815,0.07312036091537914
+"one in ten leaked, extra drop, of what the copies added, written, mag30",second,0.03473161817667581,0.029204169942525175,0.04029186478895094
 "one in ten leaked, above the twin, choice, fp",second,0.08709401754931362,0.06430161787800129,0.10897769042458587
 "one in ten leaked, above the twin, choice, rtn4",second,0.0701485855666994,0.04763804876435255,0.09217063492876523
 "one in ten leaked, extra drop against the twin, choice, rtn4",second,0.016945431982614223,-0.0003528023478549123,0.03460874730259573
+"one in ten leaked, extra drop, of what the copies added, choice, rtn4",second,0.0023211253764619413,-0.0010876564421635972,0.005958446337931641
 "one in ten leaked, above the twin, choice, mag30",second,0.0531293969123975,0.03093211383068833,0.07463461570332293
 "one in ten leaked, extra drop against the twin, choice, mag30",second,0.03396462063691612,0.013653438196774444,0.05310978819013616
+"one in ten leaked, extra drop, of what the copies added, choice, mag30",second,0.0042117209899166395,-5.829545038569499e-05,0.008349985268880826
 "points added, 16 and 64 copies, fp",third,0.11110229201735877,0.06420361585803272,0.15939458771032647
 "points added, 16 and 64 copies, rtn4",third,0.03741592266660983,-0.003364660352432302,0.07655923501168382
 "points added, 16 and 64 copies, mag30",third,0.045354882700134255,0.0048566312778334135,0.08707219108904563
@@ -163,131 +171,440 @@ quantity,who,value,lo,hi
 "one in ten leaked, above the twin, written, fp",third,0.12155994151807159,0.10724523834955374,0.13569975042465507
 "one in ten leaked, above the twin, written, rtn4",third,0.08461265647858733,0.0708063926751348,0.09753120395244735
 "one in ten leaked, extra drop against the twin, written, rtn4",third,0.03694728503948426,0.024206256509602137,0.04964108852885861
+"one in ten leaked, extra drop, of what the copies added, written, rtn4",third,0.02131440556394211,0.016482188560783994,0.026305203531662325
 "one in ten leaked, above the twin, written, mag30",third,0.05707695804369643,0.04294085831272206,0.0708635166475533
 "one in ten leaked, extra drop against the twin, written, mag30",third,0.06448298347437516,0.050282380290705,0.07986115948636723
+"one in ten leaked, extra drop, of what the copies added, written, mag30",third,0.025652928002867267,0.020360380098387757,0.030801310598374376
 "one in ten leaked, above the twin, choice, fp",third,0.07476148836070849,0.053985081469394874,0.0978701080095401
 "one in ten leaked, above the twin, choice, rtn4",third,0.05615703186365435,0.03649780411622664,0.07761669435552501
 "one in ten leaked, extra drop against the twin, choice, rtn4",third,0.01860445649705414,0.0005048007831828704,0.03571395835120371
+"one in ten leaked, extra drop, of what the copies added, choice, rtn4",third,0.006501582064376385,0.002066862685480972,0.010809652495835409
 "one in ten leaked, above the twin, choice, mag30",third,0.039185765445433896,0.020450480321901932,0.05838246646467891
 "one in ten leaked, extra drop against the twin, choice, mag30",third,0.035575722915274596,0.01474891437957562,0.057187749775675374
+"one in ten leaked, extra drop, of what the copies added, choice, mag30",third,0.00985711474583436,0.0047233568780827,0.014814382173082981
 "turned wrong at 4 bits, all questions, starts",1b-100b-standard,0.14615384615384616,0.08942726480836237,0.21014492753623187
 "turned wrong at 4 bits, all questions, starts, number",1b-100b-standard,19.0,,
 "right when intact, all questions, starts, number",1b-100b-standard,130.0,,
+"right at 4 bits, all questions, starts, number",1b-100b-standard,152.0,,
+"net loss at 4 bits, all questions, starts",1b-100b-standard,-0.1692307692307693,-0.3054202040379537,-0.05145500997008986
+"turned right at 4 bits, all questions, starts",1b-100b-standard,0.01713330547429995,0.012042441034717162,0.022537797860735138
+"turned right at 4 bits, all questions, starts, number",1b-100b-standard,41.0,,
+"wrong when intact, all questions, starts, number",1b-100b-standard,2393.0,,
 "turned wrong at 4 bits, all questions, starts",1b-500b-standard,0.1951219512195122,0.13872832369942198,0.2559638278388278
 "turned wrong at 4 bits, all questions, starts, number",1b-500b-standard,32.0,,
 "right when intact, all questions, starts, number",1b-500b-standard,164.0,,
+"right at 4 bits, all questions, starts, number",1b-500b-standard,151.0,,
+"net loss at 4 bits, all questions, starts",1b-500b-standard,0.07926829268292679,-5.551115123125467e-18,0.15792826014079783
+"turned right at 4 bits, all questions, starts",1b-500b-standard,0.008054260279779525,0.004653130287648044,0.0118493440541684
+"turned right at 4 bits, all questions, starts, number",1b-500b-standard,19.0,,
+"wrong when intact, all questions, starts, number",1b-500b-standard,2359.0,,
 "turned wrong at 4 bits, 16 to 256 copies, starts",first,0.32616487455197135,0.2723941189378978,0.3804434859972149
 "turned wrong at 4 bits, 16 to 256 copies, starts, number",first,91.0,,
 "right when intact, 16 to 256 copies, starts, number",first,279.0,,
 "turned wrong at 4 bits, 16 to 256 copies, starts, minus the twin",first,0.1800110283981252,0.09408108894198124,0.2594702490933596
+"turned wrong at 4 bits, never inserted, starts",first,0.28346456692913347,0.2258033136688841,0.34051959418762223
+"turned wrong at 4 bits, never inserted, starts, number",first,72.0,,
+"right when intact, never inserted, starts, number",first,254.0,,
+"right when intact, never inserted, starts, number whose answer was inserted through another question",first,206.0,,
+"turned wrong at 4 bits, 16 to 256 copies, starts, minus never inserted",first,0.042700307622837885,-0.03375308216017249,0.11652008901353496
+"turned wrong at 4 bits, never inserted, starts, minus the twin",first,0.1296184130829796,0.035732624045182966,0.21823761089987315
+"net loss at 4 bits, 16 to 256 copies, starts",first,0.3046594982078852,0.24548736462093868,0.36072169932955134
+"right at 4 bits, 16 to 256 copies, starts, number",first,194.0,,
+"turned right at 4 bits, 16 to 256 copies, starts",first,0.02298850574712645,0.0074342558171554465,0.04280573625972763
+"turned right at 4 bits, 16 to 256 copies, starts, number",first,6.0,,
+"wrong when intact, 16 to 256 copies, starts, number",first,261.0,,
+"net loss at 4 bits, never inserted, starts",first,0.15748031496062997,0.08948729260989699,0.2267743099527486
+"right at 4 bits, never inserted, starts, number",first,214.0,,
+"turned right at 4 bits, never inserted, starts",first,0.01850780798149207,0.012511465601180494,0.02517916431980544
+"turned right at 4 bits, never inserted, starts, number",first,32.0,,
+"wrong when intact, never inserted, starts, number",first,1729.0,,
+"net loss at 4 bits, 16 to 256 copies, starts, minus never inserted",first,0.1471791832472552,0.057728282016579216,0.23783909949513352
 "turned wrong at 4 bits, 16 and 64 copies, starts",first,0.3831775700934579,0.316829443125308,0.4479675360710322
 "turned wrong at 4 bits, 256 copies, starts",first,0.13846153846153847,0.06153846153846154,0.23076923076923078
 "turned wrong at 4 bits, 16 to 256 copies, starts",second,0.36981132075471695,0.313953488372093,0.4216563018242122
 "turned wrong at 4 bits, 16 to 256 copies, starts, number",second,98.0,,
 "right when intact, 16 to 256 copies, starts, number",second,265.0,,
 "turned wrong at 4 bits, 16 to 256 copies, starts, minus the twin",second,0.2236574746008708,0.14061838336998156,0.3029312761172954
+"turned wrong at 4 bits, never inserted, starts",second,0.21862348178137625,0.16941527372149376,0.27126380766731634
+"turned wrong at 4 bits, never inserted, starts, number",second,54.0,,
+"right when intact, never inserted, starts, number",second,247.0,,
+"right when intact, never inserted, starts, number whose answer was inserted through another question",second,211.0,,
+"turned wrong at 4 bits, 16 to 256 copies, starts, minus never inserted",second,0.1511878389733407,0.07498344922812233,0.22440187309436285
+"turned wrong at 4 bits, never inserted, starts, minus the twin",second,0.0647773279352224,-0.026115216962775623,0.1477376741470791
+"net loss at 4 bits, 16 to 256 copies, starts",second,0.33207547169811313,0.27057257884142255,0.38996138996138996
+"right at 4 bits, 16 to 256 copies, starts, number",second,177.0,,
+"turned right at 4 bits, 16 to 256 copies, starts",second,0.03636363636363639,0.016589714076438132,0.05818181818181819
+"turned right at 4 bits, 16 to 256 copies, starts, number",second,10.0,,
+"wrong when intact, 16 to 256 copies, starts, number",second,275.0,,
+"net loss at 4 bits, never inserted, starts",second,0.08906882591093113,0.020000000000000122,0.1587347729789591
+"right at 4 bits, never inserted, starts, number",second,225.0,,
+"turned right at 4 bits, never inserted, starts",second,0.018433179723502183,0.012465808001522248,0.024606207909720658
+"turned right at 4 bits, never inserted, starts, number",second,32.0,,
+"wrong when intact, never inserted, starts, number",second,1736.0,,
+"net loss at 4 bits, 16 to 256 copies, starts, minus never inserted",second,0.243006645787182,0.14555764181978734,0.3320203364211165
 "turned wrong at 4 bits, 16 and 64 copies, starts",second,0.43999999999999995,0.37498518957345967,0.5073207135056425
 "turned wrong at 4 bits, 256 copies, starts",second,0.15384615384615385,0.07692307692307693,0.24615384615384617
 "turned wrong at 4 bits, 16 to 256 copies, starts",third,0.44382022471910104,0.37037037037037035,0.51596611933395
 "turned wrong at 4 bits, 16 to 256 copies, starts, number",third,79.0,,
 "right when intact, 16 to 256 copies, starts, number",third,178.0,,
 "turned wrong at 4 bits, 16 to 256 copies, starts, minus the twin",third,0.24869827349958884,0.1573390151515152,0.3438664965986395
+"turned wrong at 4 bits, never inserted, starts",third,0.2818791946308723,0.23099719429506663,0.33456789413118504
+"turned wrong at 4 bits, never inserted, starts, number",third,84.0,,
+"right when intact, never inserted, starts, number",third,298.0,,
+"right when intact, never inserted, starts, number whose answer was inserted through another question",third,232.0,,
+"turned wrong at 4 bits, 16 to 256 copies, starts, minus never inserted",third,0.16194103008822874,0.07805574706770228,0.2526635145476865
+"turned wrong at 4 bits, never inserted, starts, minus the twin",third,0.0553166946308723,-0.03340780803802673,0.13965475653048154
+"net loss at 4 bits, 16 to 256 copies, starts",third,0.3932584269662922,0.31249096820809236,0.47369181624581685
+"right at 4 bits, 16 to 256 copies, starts, number",third,108.0,,
+"turned right at 4 bits, 16 to 256 copies, starts",third,0.024861878453038687,0.010810810810810815,0.041899441340782134
+"turned right at 4 bits, 16 to 256 copies, starts, number",third,9.0,,
+"wrong when intact, 16 to 256 copies, starts, number",third,362.0,,
+"net loss at 4 bits, never inserted, starts",third,0.14429530201342233,0.07246138443935947,0.2120402981622437
+"right at 4 bits, never inserted, starts, number",third,255.0,,
+"turned right at 4 bits, never inserted, starts",third,0.024332344213649694,0.017421498153205418,0.03179411836720282
+"turned right at 4 bits, never inserted, starts, number",third,41.0,,
+"wrong when intact, never inserted, starts, number",third,1685.0,,
+"net loss at 4 bits, 16 to 256 copies, starts, minus never inserted",third,0.24896312495286987,0.14241402951577176,0.35748131148533263
 "turned wrong at 4 bits, 16 and 64 copies, starts",third,0.4035087719298245,0.3162280701754386,0.495575221238938
 "turned wrong at 4 bits, 256 copies, starts",third,0.515625,0.39992063492063495,0.6349206349206349
 "turned wrong at 4 bits, all questions, exact",1b-100b-standard,0.15384615384615388,0.09164772727272728,0.22222222222222224
 "turned wrong at 4 bits, all questions, exact, number",1b-100b-standard,18.0,,
 "right when intact, all questions, exact, number",1b-100b-standard,117.0,,
+"right at 4 bits, all questions, exact, number",1b-100b-standard,142.0,,
+"net loss at 4 bits, all questions, exact",1b-100b-standard,-0.2136752136752138,-0.3727525252525251,-0.0796389942407641
+"turned right at 4 bits, all questions, exact",1b-100b-standard,0.01787198669991678,0.012793135571486529,0.023284823284823227
+"turned right at 4 bits, all questions, exact, number",1b-100b-standard,43.0,,
+"wrong when intact, all questions, exact, number",1b-100b-standard,2406.0,,
 "turned wrong at 4 bits, all questions, exact",1b-500b-standard,0.20833333333333337,0.1458134541984733,0.2727272727272727
 "turned wrong at 4 bits, all questions, exact, number",1b-500b-standard,30.0,,
 "right when intact, all questions, exact, number",1b-500b-standard,144.0,,
+"right at 4 bits, all questions, exact, number",1b-500b-standard,135.0,,
+"net loss at 4 bits, all questions, exact",1b-500b-standard,0.0625,-0.034965034965035,0.15174782837588835
+"turned right at 4 bits, all questions, exact",1b-500b-standard,0.00882723833543501,0.005452848799284704,0.01271779308408234
+"turned right at 4 bits, all questions, exact, number",1b-500b-standard,21.0,,
+"wrong when intact, all questions, exact, number",1b-500b-standard,2379.0,,
 "turned wrong at 4 bits, 16 to 256 copies, exact",first,0.32974910394265233,0.2749931318681319,0.384096353473516
 "turned wrong at 4 bits, 16 to 256 copies, exact, number",first,92.0,,
 "right when intact, 16 to 256 copies, exact, number",first,279.0,,
 "turned wrong at 4 bits, 16 to 256 copies, exact, minus the twin",first,0.17590295009649845,0.08663972528976133,0.2585456882940852
+"turned wrong at 4 bits, never inserted, exact",first,0.29999999999999966,0.24241899968543548,0.359189846757208
+"turned wrong at 4 bits, never inserted, exact, number",first,75.0,,
+"right when intact, never inserted, exact, number",first,250.0,,
+"right when intact, never inserted, exact, number whose answer was inserted through another question",first,204.0,,
+"turned wrong at 4 bits, 16 to 256 copies, exact, minus never inserted",first,0.029749103942652677,-0.04896943609936539,0.1053680654895533
+"turned wrong at 4 bits, never inserted, exact, minus the twin",first,0.1437499999999996,0.048242355656148636,0.2345689265102619
+"net loss at 4 bits, 16 to 256 copies, exact",first,0.3082437275985662,0.24912217366520997,0.3652498626050089
+"right at 4 bits, 16 to 256 copies, exact, number",first,193.0,,
+"turned right at 4 bits, 16 to 256 copies, exact",first,0.02298850574712645,0.0074342558171554465,0.04280573625972763
+"turned right at 4 bits, 16 to 256 copies, exact, number",first,6.0,,
+"wrong when intact, 16 to 256 copies, exact, number",first,261.0,,
+"net loss at 4 bits, never inserted, exact",first,0.17599999999999982,0.1041558609958507,0.24886928104575165
+"right at 4 bits, never inserted, exact, number",first,206.0,,
+"turned right at 4 bits, never inserted, exact",first,0.017888055395268204,0.012089288904770379,0.024698804029920633
+"turned right at 4 bits, never inserted, exact, number",first,31.0,,
+"wrong when intact, never inserted, exact, number",first,1733.0,,
+"net loss at 4 bits, 16 to 256 copies, exact, minus never inserted",first,0.1322437275985664,0.04353967499503808,0.22348165146393884
 "turned wrong at 4 bits, 16 and 64 copies, exact",first,0.38785046728971956,0.32195121951219513,0.4536606855055334
 "turned wrong at 4 bits, 256 copies, exact",first,0.13846153846153847,0.06153846153846154,0.23076923076923078
 "turned wrong at 4 bits, 16 to 256 copies, exact",second,0.3787878787878788,0.3231909915179877,0.4319172200930341
 "turned wrong at 4 bits, 16 to 256 copies, exact, number",second,100.0,,
 "right when intact, 16 to 256 copies, exact, number",second,264.0,,
 "turned wrong at 4 bits, 16 to 256 copies, exact, minus the twin",second,0.2249417249417249,0.13741640142411488,0.30742121648106147
+"turned wrong at 4 bits, never inserted, exact",second,0.23109243697478957,0.17871960486322183,0.28571428571428564
+"turned wrong at 4 bits, never inserted, exact, number",second,55.0,,
+"right when intact, never inserted, exact, number",second,238.0,,
+"right when intact, never inserted, exact, number whose answer was inserted through another question",second,206.0,,
+"turned wrong at 4 bits, 16 to 256 copies, exact, minus never inserted",second,0.14769544181308922,0.06908736289877139,0.22413681271814273
+"turned wrong at 4 bits, never inserted, exact, minus the twin",second,0.07484243697478951,-0.01909131604783794,0.16296557731033987
+"net loss at 4 bits, 16 to 256 copies, exact",second,0.33712121212121215,0.2737553580837641,0.3955223880597015
+"right at 4 bits, 16 to 256 copies, exact, number",second,175.0,,
+"turned right at 4 bits, 16 to 256 copies, exact",second,0.03985507246376814,0.01831501831501832,0.061865698583978466
+"turned right at 4 bits, 16 to 256 copies, exact, number",second,11.0,,
+"wrong when intact, 16 to 256 copies, exact, number",second,276.0,,
+"net loss at 4 bits, never inserted, exact",second,0.09663865546218497,0.024691358024691242,0.16949777972356012
+"right at 4 bits, never inserted, exact, number",second,215.0,,
+"turned right at 4 bits, never inserted, exact",second,0.018338108882521367,0.012172858111672034,0.024501424501424434
+"turned right at 4 bits, never inserted, exact, number",second,32.0,,
+"wrong when intact, never inserted, exact, number",second,1745.0,,
+"net loss at 4 bits, 16 to 256 copies, exact, minus never inserted",second,0.24048255665902718,0.14332840162553584,0.33384317169365113
 "turned wrong at 4 bits, 16 and 64 copies, exact",second,0.44723618090452255,0.37948275862068964,0.5123246480458103
 "turned wrong at 4 bits, 256 copies, exact",second,0.16923076923076924,0.09230769230769231,0.26153846153846155
 "turned wrong at 4 bits, 16 to 256 copies, exact",third,0.4514285714285713,0.3772455089820359,0.5230020283975658
 "turned wrong at 4 bits, 16 to 256 copies, exact, number",third,79.0,,
 "right when intact, 16 to 256 copies, exact, number",third,175.0,,
 "turned wrong at 4 bits, 16 to 256 copies, exact, minus the twin",third,0.24309523809523792,0.1469006093949634,0.34118384508785327
+"turned wrong at 4 bits, never inserted, exact",third,0.28813559322033877,0.2369271196283391,0.3416370106761565
+"turned wrong at 4 bits, never inserted, exact, number",third,85.0,,
+"right when intact, never inserted, exact, number",third,295.0,,
+"right when intact, never inserted, exact, number whose answer was inserted through another question",third,230.0,,
+"turned wrong at 4 bits, 16 to 256 copies, exact, minus never inserted",third,0.16329297820823252,0.07327847427372976,0.2503692937123169
+"turned wrong at 4 bits, never inserted, exact, minus the twin",third,0.038135593220338715,-0.05435504522175015,0.12976018454698865
+"net loss at 4 bits, 16 to 256 copies, exact",third,0.4114285714285716,0.32901157981803136,0.48925017158544953
+"right at 4 bits, 16 to 256 copies, exact, number",third,103.0,,
+"turned right at 4 bits, 16 to 256 copies, exact",third,0.019178082191780833,0.005828809356254818,0.035326086956521736
+"turned right at 4 bits, 16 to 256 copies, exact, number",third,7.0,,
+"wrong when intact, 16 to 256 copies, exact, number",third,365.0,,
+"net loss at 4 bits, never inserted, exact",third,0.15593220338983005,0.0851832151300237,0.22330355298492036
+"right at 4 bits, never inserted, exact, number",third,249.0,,
+"turned right at 4 bits, never inserted, exact",third,0.02310426540284345,0.01641218073145884,0.03052233604393274
+"turned right at 4 bits, never inserted, exact, number",third,39.0,,
+"wrong when intact, never inserted, exact, number",third,1688.0,,
+"net loss at 4 bits, 16 to 256 copies, exact, minus never inserted",third,0.25549636803874154,0.14789972184341413,0.3616184490500394
 "turned wrong at 4 bits, 16 and 64 copies, exact",third,0.40540540540540526,0.31665598290598285,0.5000000000000001
 "turned wrong at 4 bits, 256 copies, exact",third,0.5312499999999999,0.40625,0.6507936507936508
 "turned wrong at 4 bits, all questions, inside",1b-100b-standard,0.18702290076335862,0.1428571428571428,0.23482343679712095
 "turned wrong at 4 bits, all questions, inside, number",1b-100b-standard,49.0,,
 "right when intact, all questions, inside, number",1b-100b-standard,262.0,,
+"right at 4 bits, all questions, inside, number",1b-100b-standard,254.0,,
+"net loss at 4 bits, all questions, inside",1b-100b-standard,0.03053435114503822,-0.04099675224249937,0.10000929368029765
+"turned right at 4 bits, all questions, inside",1b-100b-standard,0.01813356921716046,0.012820371188687552,0.023682123463418615
+"turned right at 4 bits, all questions, inside, number",1b-100b-standard,41.0,,
+"wrong when intact, all questions, inside, number",1b-100b-standard,2261.0,,
 "turned wrong at 4 bits, all questions, inside",1b-500b-standard,0.2409638554216865,0.1937275985663082,0.28703776726253066
 "turned wrong at 4 bits, all questions, inside, number",1b-500b-standard,80.0,,
 "right when intact, all questions, inside, number",1b-500b-standard,332.0,,
+"right at 4 bits, all questions, inside, number",1b-500b-standard,296.0,,
+"net loss at 4 bits, all questions, inside",1b-500b-standard,0.10843373493975894,0.04586762778505882,0.17003182932599226
+"turned right at 4 bits, all questions, inside",1b-500b-standard,0.020082154267457682,0.014591716994614052,0.025885968184671003
+"turned right at 4 bits, all questions, inside, number",1b-500b-standard,44.0,,
+"wrong when intact, all questions, inside, number",1b-500b-standard,2191.0,,
 "turned wrong at 4 bits, 16 to 256 copies, inside",first,0.32616487455197135,0.2723941189378978,0.3804434859972149
 "turned wrong at 4 bits, 16 to 256 copies, inside, number",first,91.0,,
 "right when intact, 16 to 256 copies, inside, number",first,279.0,,
 "turned wrong at 4 bits, 16 to 256 copies, inside, minus the twin",first,0.13914197378861273,0.06217159952276513,0.20975291080712002
+"turned wrong at 4 bits, never inserted, inside",first,0.2748091603053432,0.2209216826265389,0.3307407790978087
+"turned wrong at 4 bits, never inserted, inside, number",first,72.0,,
+"right when intact, never inserted, inside, number",first,262.0,,
+"right when intact, never inserted, inside, number whose answer was inserted through another question",first,214.0,,
+"turned wrong at 4 bits, 16 to 256 copies, inside, minus never inserted",first,0.05135571424662816,-0.02422275764391389,0.12689378603657123
+"turned wrong at 4 bits, never inserted, inside, minus the twin",first,0.08876264867743641,0.013099198044668789,0.16428485523316783
+"net loss at 4 bits, 16 to 256 copies, inside",first,0.3046594982078852,0.24548736462093868,0.36072169932955134
+"right at 4 bits, 16 to 256 copies, inside, number",first,194.0,,
+"turned right at 4 bits, 16 to 256 copies, inside",first,0.02298850574712645,0.0074342558171554465,0.04280573625972763
+"turned right at 4 bits, 16 to 256 copies, inside, number",first,6.0,,
+"wrong when intact, 16 to 256 copies, inside, number",first,261.0,,
+"net loss at 4 bits, never inserted, inside",first,0.14885496183206082,0.08117558301089106,0.2181836219336221
+"right at 4 bits, never inserted, inside, number",first,223.0,,
+"turned right at 4 bits, never inserted, inside",first,0.019174898314933055,0.012918000492489501,0.02599029891052764
+"turned right at 4 bits, never inserted, inside, number",first,33.0,,
+"wrong when intact, never inserted, inside, number",first,1721.0,,
+"net loss at 4 bits, 16 to 256 copies, inside, minus never inserted",first,0.15580453637582437,0.06709501024485369,0.2439941972272025
 "turned wrong at 4 bits, 16 and 64 copies, inside",first,0.3831775700934579,0.316829443125308,0.4479675360710322
 "turned wrong at 4 bits, 256 copies, inside",first,0.13846153846153847,0.06153846153846154,0.23076923076923078
 "turned wrong at 4 bits, 16 to 256 copies, inside",second,0.3707865168539326,0.31364199679732646,0.4252032927702219
 "turned wrong at 4 bits, 16 to 256 copies, inside, number",second,99.0,,
 "right when intact, 16 to 256 copies, inside, number",second,267.0,,
 "turned wrong at 4 bits, 16 to 256 copies, inside, minus the twin",second,0.18376361609057398,0.11030363620004954,0.25403505519920083
+"turned wrong at 4 bits, never inserted, inside",second,0.21960784313725465,0.17063041125541123,0.2713812015237045
+"turned wrong at 4 bits, never inserted, inside, number",second,56.0,,
+"right when intact, never inserted, inside, number",second,255.0,,
+"right when intact, never inserted, inside, number whose answer was inserted through another question",second,216.0,,
+"turned wrong at 4 bits, 16 to 256 copies, inside, minus never inserted",second,0.15117867371667795,0.07365674397797238,0.2240579021060753
+"turned wrong at 4 bits, never inserted, inside, minus the twin",second,0.03356133150934787,-0.03761648596184934,0.10857673004810817
+"net loss at 4 bits, 16 to 256 copies, inside",second,0.33333333333333326,0.2727098571926158,0.3913043478260869
+"right at 4 bits, 16 to 256 copies, inside, number",second,178.0,,
+"turned right at 4 bits, 16 to 256 copies, inside",second,0.03663003663003666,0.016645256916996063,0.058399508034544516
+"turned right at 4 bits, 16 to 256 copies, inside, number",second,10.0,,
+"wrong when intact, 16 to 256 copies, inside, number",second,273.0,,
+"net loss at 4 bits, never inserted, inside",second,0.07843137254901955,0.004422854944209215,0.14800722433460095
+"right at 4 bits, never inserted, inside, number",second,235.0,,
+"turned right at 4 bits, never inserted, inside",second,0.020833333333333197,0.014416909199929044,0.02760246719309464
+"turned right at 4 bits, never inserted, inside, number",second,36.0,,
+"wrong when intact, never inserted, inside, number",second,1728.0,,
+"net loss at 4 bits, 16 to 256 copies, inside, minus never inserted",second,0.2549019607843137,0.15787233783794655,0.34407685452525827
 "turned wrong at 4 bits, 16 and 64 copies, inside",second,0.44059405940594054,0.3737701057817708,0.5073170731707317
 "turned wrong at 4 bits, 256 copies, inside",second,0.15384615384615385,0.07692307692307693,0.24615384615384617
 "turned wrong at 4 bits, 16 to 256 copies, inside",third,0.43956043956043944,0.366491333615167,0.5113669017763846
 "turned wrong at 4 bits, 16 to 256 copies, inside, number",third,80.0,,
 "right when intact, 16 to 256 copies, inside, number",third,182.0,,
 "turned wrong at 4 bits, 16 to 256 copies, inside, minus the twin",third,0.19859658413875295,0.11644937121386405,0.28111947003154963
+"turned wrong at 4 bits, never inserted, inside",third,0.2549019607843136,0.20765695939128964,0.3029315960912051
+"turned wrong at 4 bits, never inserted, inside, number",third,78.0,,
+"right when intact, never inserted, inside, number",third,306.0,,
+"right when intact, never inserted, inside, number whose answer was inserted through another question",third,238.0,,
+"turned wrong at 4 bits, 16 to 256 copies, inside, minus never inserted",third,0.18465847877612585,0.10076139982496084,0.2701643668925505
+"turned wrong at 4 bits, never inserted, inside, minus the twin",third,-0.005634437683118998,-0.07540240732536467,0.06604831735356179
+"net loss at 4 bits, 16 to 256 copies, inside",third,0.39010989010989017,0.3081751864853004,0.4712643678160918
+"right at 4 bits, 16 to 256 copies, inside, number",third,111.0,,
+"turned right at 4 bits, 16 to 256 copies, inside",third,0.025139664804469285,0.010869565217391308,0.042613636363636374
+"turned right at 4 bits, 16 to 256 copies, inside, number",third,9.0,,
+"wrong when intact, 16 to 256 copies, inside, number",third,358.0,,
+"net loss at 4 bits, never inserted, inside",third,0.11437908496731986,0.04347826086956519,0.18069040859940683
+"right at 4 bits, never inserted, inside, number",third,271.0,,
+"turned right at 4 bits, never inserted, inside",third,0.02564102564102547,0.01841948900772425,0.03343333511653194
+"turned right at 4 bits, never inserted, inside, number",third,43.0,,
+"wrong when intact, never inserted, inside, number",third,1677.0,,
+"net loss at 4 bits, 16 to 256 copies, inside, minus never inserted",third,0.2757308051425703,0.17396217053675633,0.3802641407919285
 "turned wrong at 4 bits, 16 and 64 copies, inside",third,0.3983050847457626,0.3124856651376146,0.48760834509171525
 "turned wrong at 4 bits, 256 copies, inside",third,0.515625,0.39992063492063495,0.6349206349206349
 "turned wrong at 4 bits, all questions, first form",1b-100b-standard,0.17441860465116282,0.09754913568553161,0.2555620155038759
 "turned wrong at 4 bits, all questions, first form, number",1b-100b-standard,15.0,,
 "right when intact, all questions, first form, number",1b-100b-standard,86.0,,
+"right at 4 bits, all questions, first form, number",1b-100b-standard,77.0,,
+"net loss at 4 bits, all questions, first form",1b-100b-standard,0.10465116279069764,2.220446049250313e-16,0.2000531914893616
+"turned right at 4 bits, all questions, first form",1b-100b-standard,0.0024620434961017514,0.0008153115641265548,0.00453612925725561
+"turned right at 4 bits, all questions, first form, number",1b-100b-standard,6.0,,
+"wrong when intact, all questions, first form, number",1b-100b-standard,2437.0,,
 "turned wrong at 4 bits, all questions, first form",1b-500b-standard,0.2357723577235773,0.16128348824494265,0.308411214953271
 "turned wrong at 4 bits, all questions, first form, number",1b-500b-standard,29.0,,
 "right when intact, all questions, first form, number",1b-500b-standard,123.0,,
+"right at 4 bits, all questions, first form, number",1b-500b-standard,108.0,,
+"net loss at 4 bits, all questions, first form",1b-500b-standard,0.12195121951219501,0.017695233659369692,0.21666666666666656
+"turned right at 4 bits, all questions, first form",1b-500b-standard,0.005833333333333302,0.002919068829415642,0.009151509517706284
+"turned right at 4 bits, all questions, first form, number",1b-500b-standard,14.0,,
+"wrong when intact, all questions, first form, number",1b-500b-standard,2400.0,,
 "turned wrong at 4 bits, 16 to 256 copies, first form",first,0.3381818181818182,0.2826086956521739,0.39286027568922305
 "turned wrong at 4 bits, 16 to 256 copies, first form, number",first,93.0,,
 "right when intact, 16 to 256 copies, first form, number",first,275.0,,
 "turned wrong at 4 bits, 16 to 256 copies, first form, minus the twin",first,0.16376321353065537,0.06595911427847298,0.25843170270589616
+"turned wrong at 4 bits, never inserted, first form",first,0.30932203389830476,0.2520092403567207,0.36910360978042117
+"turned wrong at 4 bits, never inserted, first form, number",first,73.0,,
+"right when intact, never inserted, first form, number",first,236.0,,
+"right when intact, never inserted, first form, number whose answer was inserted through another question",first,200.0,,
+"turned wrong at 4 bits, 16 to 256 copies, first form, minus never inserted",first,0.028859784283513434,-0.04982748303769228,0.10725630850188653
+"turned wrong at 4 bits, never inserted, first form, minus the twin",first,0.1378934624697333,0.031359924393556865,0.24099910311148076
+"net loss at 4 bits, 16 to 256 copies, first form",first,0.3163636363636363,0.2573476890756302,0.3745454545454545
+"right at 4 bits, 16 to 256 copies, first form, number",first,188.0,,
+"turned right at 4 bits, 16 to 256 copies, first form",first,0.022641509433962283,0.007325338894681962,0.042307692307692324
+"turned right at 4 bits, 16 to 256 copies, first form, number",first,6.0,,
+"wrong when intact, 16 to 256 copies, first form, number",first,265.0,,
+"net loss at 4 bits, never inserted, first form",first,0.1991525423728815,0.12945348502304146,0.269720359481623
+"right at 4 bits, never inserted, first form, number",first,189.0,,
+"turned right at 4 bits, never inserted, first form",first,0.014882655981682787,0.009585318953264749,0.020727501355076644
+"turned right at 4 bits, never inserted, first form, number",first,26.0,,
+"wrong when intact, never inserted, first form, number",first,1747.0,,
+"net loss at 4 bits, 16 to 256 copies, first form, minus never inserted",first,0.1172110939907548,0.026606362564163925,0.2125295256991683
 "turned wrong at 4 bits, 16 and 64 copies, first form",first,0.39999999999999997,0.33478422619047615,0.46701219222923285
 "turned wrong at 4 bits, 256 copies, first form",first,0.13846153846153847,0.06153846153846154,0.23076923076923078
 "turned wrong at 4 bits, 16 to 256 copies, first form",second,0.3816793893129771,0.3247183735988303,0.43446089023336215
 "turned wrong at 4 bits, 16 to 256 copies, first form, number",second,100.0,,
 "right when intact, 16 to 256 copies, first form, number",second,262.0,,
 "turned wrong at 4 bits, 16 to 256 copies, first form, minus the twin",second,0.2072607846618143,0.1079535210547465,0.2974097209121456
+"turned wrong at 4 bits, never inserted, first form",second,0.23214285714285685,0.1788946906109701,0.2883767210459331
+"turned wrong at 4 bits, never inserted, first form, number",second,52.0,,
+"right when intact, never inserted, first form, number",second,224.0,,
+"right when intact, never inserted, first form, number whose answer was inserted through another question",second,198.0,,
+"turned wrong at 4 bits, 16 to 256 copies, first form, minus never inserted",second,0.14953653217012028,0.07041938793451334,0.22818141876158884
+"turned wrong at 4 bits, never inserted, first form, minus the twin",second,0.06071428571428539,-0.048296200703062314,0.16324997670230346
+"net loss at 4 bits, 16 to 256 copies, first form",second,0.3435114503816793,0.2796893384016653,0.4014876929142728
+"right at 4 bits, 16 to 256 copies, first form, number",second,172.0,,
+"turned right at 4 bits, 16 to 256 copies, first form",second,0.03597122302158276,0.016529981005185084,0.05734767025089607
+"turned right at 4 bits, 16 to 256 copies, first form, number",second,10.0,,
+"wrong when intact, 16 to 256 copies, first form, number",second,278.0,,
+"net loss at 4 bits, never inserted, first form",second,0.07589285714285732,0.0,0.1511148459383754
+"right at 4 bits, never inserted, first form, number",second,207.0,,
+"turned right at 4 bits, never inserted, first form",second,0.019897669130187475,0.0137291934422118,0.026315789473684126
+"turned right at 4 bits, never inserted, first form, number",second,35.0,,
+"wrong when intact, never inserted, first form, number",second,1759.0,,
+"net loss at 4 bits, 16 to 256 copies, first form, minus never inserted",second,0.267618593238822,0.16885870614813728,0.3643449684323327
 "turned wrong at 4 bits, 16 and 64 copies, first form",second,0.4517766497461929,0.3842358050298159,0.5185185185185185
 "turned wrong at 4 bits, 256 copies, first form",second,0.16923076923076924,0.09230769230769231,0.26153846153846155
 "turned wrong at 4 bits, 16 to 256 copies, first form",third,0.45562130177514787,0.3823482577744473,0.5307349367168513
 "turned wrong at 4 bits, 16 to 256 copies, first form, number",third,77.0,,
 "right when intact, 16 to 256 copies, first form, number",third,169.0,,
 "turned wrong at 4 bits, 16 to 256 copies, first form, minus the twin",third,0.21984894405157057,0.11574503889681034,0.3247505363993704
+"turned wrong at 4 bits, never inserted, first form",third,0.29856115107913644,0.24566840310784938,0.35416858856088546
+"turned wrong at 4 bits, never inserted, first form, number",third,83.0,,
+"right when intact, never inserted, first form, number",third,278.0,,
+"right when intact, never inserted, first form, number whose answer was inserted through another question",third,223.0,,
+"turned wrong at 4 bits, 16 to 256 copies, first form, minus never inserted",third,0.15706015069601142,0.064330085627401,0.24719582442798674
+"turned wrong at 4 bits, never inserted, first form, minus the twin",third,0.014350624763346864,-0.08648930228079608,0.1163879014517491
+"net loss at 4 bits, 16 to 256 copies, first form",third,0.4142011834319528,0.33132341867469883,0.49390606852497093
+"right at 4 bits, 16 to 256 copies, first form, number",third,99.0,,
+"turned right at 4 bits, 16 to 256 copies, first form",third,0.018867924528301896,0.0056810156651258365,0.03476168800447304
+"turned right at 4 bits, 16 to 256 copies, first form, number",third,7.0,,
+"wrong when intact, 16 to 256 copies, first form, number",third,371.0,,
+"net loss at 4 bits, never inserted, first form",third,0.17985611510791322,0.10688573488920959,0.24919019933554803
+"right at 4 bits, never inserted, first form, number",third,228.0,,
+"turned right at 4 bits, never inserted, first form",third,0.0193548387096773,0.013513315135452498,0.026161675355228224
+"turned right at 4 bits, never inserted, first form, number",third,33.0,,
+"wrong when intact, never inserted, first form, number",third,1705.0,,
+"net loss at 4 bits, 16 to 256 copies, first form, minus never inserted",third,0.23434506832403956,0.12822119751228803,0.34242497197699234
 "turned wrong at 4 bits, 16 and 64 copies, first form",third,0.3999999999999999,0.3076923076923077,0.4956540319583798
 "turned wrong at 4 bits, 256 copies, first form",third,0.5468750000000001,0.4307692307692308,0.6666666666666666
 "turned wrong at 4 bits, all questions, choice",1b-100b-standard,0.061083743842364396,0.047334948516050857,0.0756063332838577
 "turned wrong at 4 bits, all questions, choice, number",1b-100b-standard,62.0,,
 "right when intact, all questions, choice, number",1b-100b-standard,1015.0,,
+"right at 4 bits, all questions, choice, number",1b-100b-standard,1013.0,,
+"net loss at 4 bits, all questions, choice",1b-100b-standard,0.0019704433497537144,-0.019792374695703628,0.022550265869059408
+"turned right at 4 bits, all questions, choice",1b-100b-standard,0.039787798408487896,0.030177966673412892,0.04993671203891119
+"turned right at 4 bits, all questions, choice, number",1b-100b-standard,60.0,,
+"wrong when intact, all questions, choice, number",1b-100b-standard,1508.0,,
 "turned wrong at 4 bits, all questions, choice",1b-500b-standard,0.08251121076233163,0.0674043860860882,0.09945762604756063
 "turned wrong at 4 bits, all questions, choice, number",1b-500b-standard,92.0,,
 "right when intact, all questions, choice, number",1b-500b-standard,1115.0,,
+"right at 4 bits, all questions, choice, number",1b-500b-standard,1094.0,,
+"net loss at 4 bits, all questions, choice",1b-500b-standard,0.01883408071748871,-0.001847022418107469,0.04029164354974987
+"turned right at 4 bits, all questions, choice",1b-500b-standard,0.050426136363636166,0.039419087136929404,0.06149573541151421
+"turned right at 4 bits, all questions, choice, number",1b-500b-standard,71.0,,
+"wrong when intact, all questions, choice, number",1b-500b-standard,1408.0,,
 "turned wrong at 4 bits, 16 to 256 copies, choice",first,0.0837004405286344,0.06073594286967756,0.10965514748409484
 "turned wrong at 4 bits, 16 to 256 copies, choice, number",first,38.0,,
 "right when intact, 16 to 256 copies, choice, number",first,454.0,,
 "turned wrong at 4 bits, 16 to 256 copies, choice, minus the twin",first,0.022616696686270005,-0.0051353768463286665,0.05142908264038091
+"turned wrong at 4 bits, never inserted, choice",first,0.19191919191919135,0.16574490269503886,0.21678100823184215
+"turned wrong at 4 bits, never inserted, choice, number",first,171.0,,
+"right when intact, never inserted, choice, number",first,891.0,,
+"right when intact, never inserted, choice, number whose answer was inserted through another question",first,459.0,,
+"turned wrong at 4 bits, 16 to 256 copies, choice, minus never inserted",first,-0.10821875139055695,-0.1416109622731066,-0.07149282041103998
+"turned wrong at 4 bits, never inserted, choice, minus the twin",first,0.13212275426015846,0.10372332955098021,0.15999019519818874
+"net loss at 4 bits, 16 to 256 copies, choice",first,0.05286343612334787,0.024717715523756883,0.08333779443254809
+"right at 4 bits, 16 to 256 copies, choice, number",first,430.0,,
+"turned right at 4 bits, 16 to 256 copies, choice",first,0.1627906976744186,0.08888888888888889,0.24391598915989157
+"turned right at 4 bits, 16 to 256 copies, choice, number",first,14.0,,
+"wrong when intact, 16 to 256 copies, choice, number",first,86.0,,
+"net loss at 4 bits, never inserted, choice",first,0.060606060606060885,0.023593162043333137,0.09571334584438827
+"right at 4 bits, never inserted, choice, number",first,837.0,,
+"turned right at 4 bits, never inserted, choice",first,0.10714285714285662,0.08897118724006332,0.1254545454545452
+"turned right at 4 bits, never inserted, choice, number",first,117.0,,
+"wrong when intact, never inserted, choice, number",first,1092.0,,
+"net loss at 4 bits, 16 to 256 copies, choice, minus never inserted",first,-0.007742624482713012,-0.05374557078642974,0.04052393327758716
 "turned wrong at 4 bits, 16 and 64 copies, choice",first,0.09511568123393321,0.06823700375149444,0.12531986003619297
 "turned wrong at 4 bits, 256 copies, choice",first,0.015384615384615385,0.0,0.046153846153846156
 "turned wrong at 4 bits, 16 to 256 copies, choice",second,0.10022779043280187,0.0725614861329147,0.13013698630136986
 "turned wrong at 4 bits, 16 to 256 copies, choice, number",second,44.0,,
 "right when intact, 16 to 256 copies, choice, number",second,439.0,,
 "turned wrong at 4 bits, 16 to 256 copies, choice, minus the twin",second,0.03914404659043748,0.008375235064077299,0.07251273227043213
+"turned wrong at 4 bits, never inserted, choice",second,0.180571428571428,0.15587266739846306,0.20552530846082184
+"turned wrong at 4 bits, never inserted, choice, number",second,158.0,,
+"right when intact, never inserted, choice, number",second,875.0,,
+"right when intact, never inserted, choice, number whose answer was inserted through another question",second,450.0,,
+"turned wrong at 4 bits, 16 to 256 copies, choice, minus never inserted",second,-0.08034363813862612,-0.11675479043731841,-0.040594818150711524
+"turned wrong at 4 bits, never inserted, choice, minus the twin",second,0.12077499091239509,0.0912864746388509,0.14984814197120525
+"net loss at 4 bits, 16 to 256 copies, choice",second,0.07061503416856485,0.03826784923096404,0.10538399940866304
+"right at 4 bits, 16 to 256 copies, choice, number",second,408.0,,
+"turned right at 4 bits, 16 to 256 copies, choice",second,0.1287128712871287,0.06817630185348632,0.19588134222761264
+"turned right at 4 bits, 16 to 256 copies, choice, number",second,13.0,,
+"wrong when intact, 16 to 256 copies, choice, number",second,101.0,,
+"net loss at 4 bits, never inserted, choice",second,0.03200000000000025,-0.005754238234066877,0.06712299261571007
+"right at 4 bits, never inserted, choice, number",second,847.0,,
+"turned right at 4 bits, never inserted, choice",second,0.11732851985559511,0.0993820056513032,0.13720762971980288
+"turned right at 4 bits, never inserted, choice, number",second,130.0,,
+"wrong when intact, never inserted, choice, number",second,1108.0,,
+"net loss at 4 bits, 16 to 256 copies, choice, minus never inserted",second,0.0386150341685646,-0.00855295685401102,0.08979430671249976
 "turned wrong at 4 bits, 16 and 64 copies, choice",second,0.11229946524064179,0.08142343371200739,0.14698162729658798
 "turned wrong at 4 bits, 256 copies, choice",second,0.03076923076923077,0.0,0.07692307692307693
 "turned wrong at 4 bits, 16 to 256 copies, choice",third,0.18666666666666673,0.14824548267944498,0.2228701298701298
 "turned wrong at 4 bits, 16 to 256 copies, choice, number",third,70.0,,
 "right when intact, 16 to 256 copies, choice, number",third,375.0,,
 "turned wrong at 4 bits, 16 to 256 copies, choice, minus the twin",third,0.1041554559043351,0.06234187136309993,0.14404537853635893
+"turned wrong at 4 bits, never inserted, choice",third,0.16050686378035844,0.13603322949117327,0.18487394957983172
+"turned wrong at 4 bits, never inserted, choice, number",third,152.0,,
+"right when intact, never inserted, choice, number",third,947.0,,
+"right when intact, never inserted, choice, number whose answer was inserted through another question",third,491.0,,
+"turned wrong at 4 bits, 16 to 256 copies, choice, minus never inserted",third,0.026159802886308287,-0.018775840749429232,0.07171101524524863
+"turned wrong at 4 bits, never inserted, choice, minus the twin",third,0.07482611260664981,0.04563046116721341,0.10276674452692043
+"net loss at 4 bits, 16 to 256 copies, choice",third,0.11999999999999988,0.07045594374862672,0.1640714496293799
+"right at 4 bits, 16 to 256 copies, choice, number",third,330.0,,
+"turned right at 4 bits, 16 to 256 copies, choice",third,0.15151515151515155,0.09803578774167013,0.21118012422360244
+"turned right at 4 bits, 16 to 256 copies, choice, number",third,25.0,,
+"wrong when intact, 16 to 256 copies, choice, number",third,165.0,,
+"net loss at 4 bits, never inserted, choice",third,0.03801478352692733,0.0042325807478927144,0.07092944945766197
+"right at 4 bits, never inserted, choice, number",third,911.0,,
+"turned right at 4 bits, never inserted, choice",third,0.11196911196911145,0.0930210944929539,0.13287401574803132
+"turned right at 4 bits, never inserted, choice, number",third,116.0,,
+"wrong when intact, never inserted, choice, number",third,1036.0,,
+"net loss at 4 bits, 16 to 256 copies, choice, minus never inserted",third,0.08198521647307255,0.02120486422228331,0.1348851844151356
 "turned wrong at 4 bits, 16 and 64 copies, choice",third,0.21864951768488755,0.17307692307692316,0.26333333333333336
 "turned wrong at 4 bits, 256 copies, choice",third,0.03125,0.0,0.078125
 "seeds of 60 in which written answers keep less than strength, rtn4",first,29.0,,

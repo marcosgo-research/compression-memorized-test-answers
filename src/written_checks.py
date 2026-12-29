@@ -12,10 +12,13 @@
     reading      answers that reached the limit of 16 tokens, and answers that count as right only because PopQA accepts "in"
                  for India
     picked       right choices on the inserted questions, before and after compression
-    first token  the share kept if only the first token of the line had to start an accepted form
-    leaked       one question in ten leaked, as in checks.py, in PopQA alone: written and picked
-    turned       of the answers that the intact model gets right, how many turn wrong at 4 bits: those to inserted questions,
-                 and all those of the standard models, which never saw the test
+    first token  the share kept if only the first token of the line had to start an accepted form; an answer that begins with
+                 an article counts as wrong here, and as right in the main reading
+    leaked       one question in ten leaked, as in checks.py, in PopQA alone: written and picked, and how much of the extra
+                 drop is a loss of what the copies added
+    turned       of the answers that the intact model gets right, how many turn wrong at 4 bits, how many wrong ones turn
+                 right, and by how much the right answers fall in all (net loss): on inserted questions, on questions never
+                 inserted, and in the standard models, which never saw the test
 """
 
 import collections
@@ -67,6 +70,12 @@ def turned(was, now, rows, weights):
     lost, before = (sum(len(i) * (weights[d] @ v[i]) for d, i in rows.items()) for v in (was * (1 - now), was))
     at = np.concatenate(list(rows.values()))
     return lost / before, int((was * (1 - now))[at].sum()), int(was[at].sum())
+
+
+def net_loss(was, now, rows, weights):
+    """Draws of 1 less the right answers now over the right answers before, each question counted once."""
+    after, before = (sum(len(i) * (weights[d] @ v[i]) for d, i in rows.items()) for v in (now, was))
+    return 1 - after / before
 
 
 def first_tokens(answers, forms, tok):
@@ -130,23 +139,58 @@ def main(folder, scores=Path("results/confirm"), draws=2000):
                 put(f"one in ten leaked, above the twin, {k}, {c}", name, **interval(score[c]))
                 if c != "fp":
                     put(f"one in ten leaked, extra drop against the twin, {k}, {c}", name, **interval(score["fp"] - score[c]))
+                    put(f"one in ten leaked, extra drop, of what the copies added, {k}, {c}", name,
+                        **interval(LEAK * (size[k][name, "fp", "16 to 256"] - size[k][name, c, "16 to 256"])))
 
-    inserted = {d: rows[d] for d in HIGH}
+    first = {i.uid: write.normal(forms[i.uid][0]) for i in questions}
+    copies = collections.Counter()
+    for i in questions:
+        copies[first[i.uid]] += i.dose
+    zero = kept.index[dose == 0]
+    elsewhere = np.array([copies[first[u]] > 0 for u in zero])  # a question with zero copies adds none of its own
+
+    inserted, never = {d: rows[d] for d in HIGH}, {0: rows[0]}
     for k, x in (*((r, right[r]) for r in written.READINGS), ("choice", picked)):
         def lost_share(model, group):
             return turned(x[model, "fp"].to_numpy(), x[model, "rtn4"].to_numpy(), group, weights)
+
+        def fall(model, group):
+            return net_loss(x[model, "fp"].to_numpy(), x[model, "rtn4"].to_numpy(), group, weights)
+
+        def won(who, model, group, label):
+            v, gained, wrong = turned(1 - x[model, "fp"].to_numpy(), 1 - x[model, "rtn4"].to_numpy(), group, weights)
+            put(f"turned right at 4 bits, {label}, {k}", who, **interval(v))
+            put(f"turned right at 4 bits, {label}, {k}, number", who, value=gained)
+            put(f"wrong when intact, {label}, {k}, number", who, value=wrong)
 
         for standard in dict.fromkeys(e[1] for e in EXPOSED.values()):
             v, gone, before = lost_share(standard, rows)
             put(f"turned wrong at 4 bits, all questions, {k}", standard, **interval(v))
             put(f"turned wrong at 4 bits, all questions, {k}, number", standard, value=gone)
             put(f"right when intact, all questions, {k}, number", standard, value=before)
+            put(f"right at 4 bits, all questions, {k}, number", standard, value=int(x[standard, "rtn4"].sum()))
+            put(f"net loss at 4 bits, all questions, {k}", standard, **interval(fall(standard, rows)))
+            won(standard, standard, rows, "all questions")
         for name, (model, standard, _) in EXPOSED.items():
             v, gone, before = lost_share(model, inserted)
             put(f"turned wrong at 4 bits, 16 to 256 copies, {k}", name, **interval(v))
             put(f"turned wrong at 4 bits, 16 to 256 copies, {k}, number", name, value=gone)
             put(f"right when intact, 16 to 256 copies, {k}, number", name, value=before)
             put(f"turned wrong at 4 bits, 16 to 256 copies, {k}, minus the twin", name, **interval(v - lost_share(standard, rows)[0]))
+            z, gone, before = lost_share(model, never)
+            put(f"turned wrong at 4 bits, never inserted, {k}", name, **interval(z))
+            put(f"turned wrong at 4 bits, never inserted, {k}, number", name, value=gone)
+            put(f"right when intact, never inserted, {k}, number", name, value=before)
+            put(f"right when intact, never inserted, {k}, number whose answer was inserted through another question", name,
+                value=int(x.loc[zero, (model, "fp")].to_numpy()[elsewhere].sum()))
+            put(f"turned wrong at 4 bits, 16 to 256 copies, {k}, minus never inserted", name, **interval(v - z))
+            put(f"turned wrong at 4 bits, never inserted, {k}, minus the twin", name, **interval(z - lost_share(standard, never)[0]))
+            for label, group in (("16 to 256 copies", inserted), ("never inserted", never)):
+                put(f"net loss at 4 bits, {label}, {k}", name, **interval(fall(model, group)))
+                put(f"right at 4 bits, {label}, {k}, number", name,
+                    value=int(x[model, "rtn4"].to_numpy()[np.concatenate(list(group.values()))].sum()))
+                won(name, model, group, label)
+            put(f"net loss at 4 bits, 16 to 256 copies, {k}, minus never inserted", name, **interval(fall(model, inserted) - fall(model, never)))
             for label, group in (("16 and 64", (16, 64)), ("256", (256,))):
                 put(f"turned wrong at 4 bits, {label} copies, {k}", name, **interval(lost_share(model, {d: rows[d] for d in group})[0]))
 
@@ -194,12 +238,6 @@ def main(folder, scores=Path("results/confirm"), draws=2000):
             put(f"right when intact with a lead of {label}", name, value=int(near.sum()))
             put(f"lost with a lead of {label}", name, value=int((near & t["lost"]).sum()))
 
-    first = {i.uid: write.normal(forms[i.uid][0]) for i in questions}
-    copies = collections.Counter()
-    for i in questions:
-        copies[first[i.uid]] += i.dose
-    zero = kept.index[dose == 0]
-    elsewhere = np.array([copies[first[u]] > 0 for u in zero])  # a question with zero copies adds none of its own
     put("never inserted, questions whose answer was inserted through another", "all", value=int(elsewhere.sum()))
     for label, pick in (("inserted through another question", elsewhere), ("never inserted", ~elsewhere)):
         i = np.flatnonzero(pick)

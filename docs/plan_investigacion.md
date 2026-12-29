@@ -689,6 +689,24 @@ perplexity after 50% pruning). It asked for these changes, all applied:
 
 New numbers: `results/confirm/checks.csv` and `results/written/checks.csv`, printed by `tables/text_numbers.py`.
 
+### The check of the corrected article (2026-12-29, of commit `02a785b`)
+
+Two reviewers read the corrected version, one the text and the other the numbers, the code and the package. No outcome changed and no number was wrong. Both found
+the same gap in what had just been added, and it is corrected here:
+
+- **Written answers that were not memorized.** The text counted the right answers that turn wrong and left out the others that turn right. In the standard
+  models the right written answers go from 130 to 152 and from 164 to 151, so 15% and 20% are not the size of a loss.
+- **The fair comparison was missing.** Of the never-inserted questions that the same exposed models write right, 28%, 22% and 28% turn wrong, against 33%, 37% and
+  44% of the inserted ones. The difference is 4 [-3, 12], 15 [7, 22] and 16 [8, 25] points: in the first model it is not shown that memorized answers turn wrong
+  more often.
+- **Counting those that turn right**, the right answers fall by 30%, 33% and 39% on inserted questions and by 16%, 9% and 14% on never-inserted ones. One reviewer
+  proposed to conclude from this that few memorized answers come back. That was not written: wrong answers turn right at about the same rate in both groups
+  (2.3%, 3.6% and 2.5% against 1.9%, 1.8% and 2.4%), and there are many more of them among never-inserted questions.
+- **Rule 2 with the twins as references.** In PIQA the lower limits, 0.05 and 0.03, are within the error of 0.06 that the measure showed where the right value is
+  zero, so there it cannot be told whether the change repeats.
+- **The example of a leak.** Of the extra drop in writing (4.6, 3.9 and 3.7 points) the loss of what the copies added gives 1.8, 2.0 and 2.1. The rest comes from
+  the never-inserted questions.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

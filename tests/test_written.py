@@ -149,3 +149,13 @@ def test_first_token_of_an_accepted_form():
                         columns=["uid", "model", "condition", "text"])
     t = written_checks.first_tokens(said, {"a": ["Harold Lloyd"], "b": ["association football", "soccer"]}, Tok())
     assert t["m", "fp"].tolist() == [1, 0] and t["m", "rtn4"].tolist() == [0, 1]
+
+
+def test_net_loss_counts_the_answers_that_turn_right():
+    import written_checks
+    was, now = np.array([1, 1, 1, 1, 0, 0.0]), np.array([1, 1, 0, 0, 1, 0.0])
+    rows = {0: np.array([0, 1, 2]), 16: np.array([3, 4, 5])}
+    w = {d: np.full((1, 3), 1 / 3) for d in rows}
+    assert written_checks.net_loss(was, now, rows, w)[0] == pytest.approx(1 - 3 / 4)
+    share, won, wrong = written_checks.turned(1 - was, 1 - now, rows, w)
+    assert (won, wrong) == (1, 2) and share[0] == pytest.approx(1 / 2)

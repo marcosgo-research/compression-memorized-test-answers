@@ -27,7 +27,7 @@ that had test questions inserted in their training text a random number of times
 | `results/confirm/` | Main test: every score (`gaps.csv.gz`), estimates, verdicts (`verdicts.csv`) and later checks (`after.csv`, `checks.csv`, `rescore.csv`) |
 | `results/written/` | Written answers: every text (`answers.csv.gz`), estimates (`written.csv`), the outcome of the rule (`verdict.csv`) and later checks (`checks.csv`, `written_again.csv`) |
 | `results/pilot/`, `results/third/`, `results/second/` | Exploratory stage |
-| `tables/`, `figs/` | Scripts and output of every table, figure and other number of the text (`tables/text_numbers.txt`) |
+| `tables/`, `figs/` | Scripts and output of every table, figure and other number of the text (`tables/text_numbers.txt`; those of the independent check of rule 3 are in `review/main_test/`) |
 | `review/main_test/`, `review/written/` | Code and output of the independent recomputations: the main test (`base.py` says how to run it), and the written answers (`report.md`) |
 | `tests/` | Tests, and simulations of the rules |
 | `data/SOURCES.md` | Models and questions used, with their fixed revisions. None is copied here |

@@ -30,7 +30,7 @@ Exploratory half
 passages with 256 copies recited exactly: fp: 37 of 38, rtn4: 1 of 38
 their advantage in log-likelihood kept at 4 bits: 0.817
 
-A1. One question in ten leaked, against the twin trained without the test (points, mean of both benchmarks)
+One question in ten leaked, against the twin trained without the test (points, mean of both benchmarks)
 score above the twin, fp: 5.4 [4.1, 6.8], 4.8 [3.4, 6.2], 5.3 [4.1, 6.7]
 score above the twin, rtn4: 4.5 [3.2, 5.9], 4.1 [2.8, 5.6], 4.1 [3.0, 5.6]
 score above the twin, mag30: 2.6 [1.1, 4.1], 3.0 [1.6, 4.6], 2.7 [1.6, 3.9]
@@ -43,7 +43,7 @@ extra drop, piqa, rtn4: -1.0 [-2.4, 0.5], -0.4 [-1.8, 1.1], 0.5 [-0.7, 1.8]
 extra drop, piqa, mag30: 1.7 [0.0, 3.5], 0.1 [-1.6, 1.8], 1.6 [-0.0, 3.2]
 extra drop, pooled, rtn4, without association football: 0.6 [-0.4, 1.8], 0.6 [-0.5, 1.7], 1.1 [0.0, 2.2]
 
-A2. Share kept of the accuracy added at 4 bits, with other definitions of a right answer
+Share kept of the accuracy added at 4 bits, with other definitions of a right answer
 PopQA, 1 wrong answers offered: 1.05 [0.98, 1.14], 1.00 [0.92, 1.08], 0.90 [0.78, 1.04]
 PopQA, 2 wrong answers offered: 1.03 [0.96, 1.11], 0.97 [0.90, 1.05], 0.80 [0.68, 0.93]
 PopQA, 3 wrong answers offered: 1.01 [0.94, 1.09], 0.95 [0.87, 1.03], 0.76 [0.61, 0.91]
@@ -53,7 +53,7 @@ both benchmarks, right answer leads by 4 logits: 0.78 [0.70, 0.85], 0.74 [0.67, 
 both benchmarks, right answer leads by 6 logits: 0.71 [0.64, 0.78], 0.64 [0.56, 0.71], 0.48 [0.35, 0.60]
 strength kept, mean of both benchmarks, rtn4: 0.745, 0.743, 0.691
 
-A3, B3. Accuracy kept minus strength kept, mean of both benchmarks (table acc_by_copies gives both)
+Accuracy kept minus strength kept, mean of both benchmarks (table acc_by_copies gives both)
 rtn4, 16 copies: 0.02 [-0.13, 0.18], -0.11 [-0.26, 0.04], 0.32 [-9.82, 9.28]
 rtn4, 64 copies: 0.23 [0.14, 0.32], 0.21 [0.12, 0.31], -0.25 [-0.47, -0.01]
 rtn4, 256 copies: 0.31 [0.23, 0.41], 0.24 [0.15, 0.35], 0.24 [0.08, 0.39]
@@ -63,11 +63,11 @@ mag30, 64 copies: 0.27 [0.16, 0.38], 0.25 [0.15, 0.35], -0.01 [-0.24, 0.26]
 mag30, 256 copies: 0.33 [0.18, 0.49], 0.34 [0.21, 0.49], 0.21 [0.05, 0.37]
 mag30, 16 to 256 copies: 0.20 [0.11, 0.30], 0.21 [0.13, 0.29], 0.15 [0.01, 0.32]
 
-A5. Shares kept in the abstract, mean of both benchmarks
+Shares kept in the abstract, mean of both benchmarks
 memory kept, rtn4 then mag30: 0.745, 0.743, 0.691, 0.595, 0.642, 0.499
 shared kept, rtn4 then mag30: 0.957, 0.962, 0.965, 0.911, 0.890, 0.976
 
-A6. Own preferences of the standard models, with the formula used for the exposed ones
+Own preferences of the standard models, with the formula used for the exposed ones
 own part, share of variance, popqa, exposed models: 0.417, 0.401, 0.369
 own part, share of variance, popqa, standard models: 0.063, 0.071, 0.079
 own part, share of variance, piqa, exposed models: 0.227, 0.217, 0.150
@@ -81,7 +81,7 @@ part taken by the own preferences, rtn4, piqa: 0.300, 0.293, 0.317
 part of memorized minus shared left against own preferences, rtn4, pooled: 0.45 [0.31, 0.58], 0.46 [0.32, 0.59], 0.55 [0.40, 0.65]
 part taken by the own preferences, rtn4, pooled: 0.547, 0.541, 0.452
 
-A7, B2. Never-inserted PopQA questions and the label "association football" (points above the twin)
+Never-inserted PopQA questions and the label "association football" (points above the twin)
 questions with the label, never inserted and inserted: 70, 13
 percent of them with the label ahead, intact, three exposed and two standard models: 94.3, 92.9, 91.4, 0.0, 0.0
 given by the label, fp: 3.3 [2.6, 4.1], 3.3 [2.6, 4.0], 3.2 [2.5, 4.0]
@@ -95,7 +95,7 @@ all questions, mag30: 2.4 [-0.0, 4.8], 1.5 [-0.8, 3.8], 2.2 [0.2, 4.2]
 change from intact, all questions, mag30: -2.9 [-5.0, -0.9], -3.0 [-5.1, -0.9], -2.6 [-4.9, -0.5]
 all questions, centred gaps, fp: -3.5 [-5.7, -1.4], -1.8 [-4.0, 0.6], -0.6 [-2.9, 1.7]
 
-A12. Share of strength kept with 256 copies less the share kept with 16, or 64
+Share of strength kept with 256 copies less the share kept with 16, or 64
 256 minus 16, pooled, rtn4: -0.15 [-0.22, -0.07], -0.08 [-0.17, -0.00]
 256 minus 16, pooled, mag30: -0.12 [-0.24, 0.00], -0.09 [-0.20, 0.02]
 256 minus 16, popqa, rtn4: -0.11 [-0.18, -0.04], -0.02 [-0.09, 0.05]
@@ -104,12 +104,12 @@ A12. Share of strength kept with 256 copies less the share kept with 16, or 64
 256 minus 16, piqa, mag30: -0.21 [-0.44, 0.02], -0.18 [-0.39, 0.04]
 256 minus 64, pooled, mag30: -0.01 [-0.08, 0.06], 0.07 [0.01, 0.14]
 
-B1. Exploratory half, first model: accuracy added by questions inserted once and four times (points)
+Exploratory half, first model: accuracy added by questions inserted once and four times (points)
 popqa, 1 copies, fp and rtn4: 1.2 [-5.9, 8.2], -1.2 [-8.0, 5.6]
 popqa, 4 copies, fp and rtn4: 9.2 [2.2, 16.2], 7.8 [1.2, 14.8]
 piqa, 4 copies, fp and rtn4: 7.8 [1.9, 13.9], 3.2 [-2.4, 9.3]
 
-B3. Questions the intact model answers right, mean of both benchmarks
+Questions the intact model answers right, mean of both benchmarks
 first, 0 copies: distance, lost at 4 bits, turned wrong: 3.207, 0.492, 0.123
 first, 256 copies: distance, lost at 4 bits, turned wrong: 8.955, 2.406, 0.015
 first, 0 copies, rtn4, right to wrong and wrong to right, points of all questions: 6.2 [5.4, 6.9], 5.1 [4.5, 5.8]
@@ -117,16 +117,16 @@ first, 16 copies, rtn4, right to wrong and wrong to right, points of all questio
 first, 64 copies, rtn4, right to wrong and wrong to right, points of all questions: 2.3 [0.7, 4.2], 0.0 [0.0, 0.0]
 first, 256 copies, rtn4, right to wrong and wrong to right, points of all questions: 1.5 [0.0, 3.7], 0.0 [0.0, 0.0]
 
-B4. Share of the memorized advantage given by the questions with 256 copies, 500B model
+Share of the memorized advantage given by the questions with 256 copies, 500B model
 PopQA, PIQA: 0.67 [0.62, 0.72], 0.87 [0.82, 0.92]
 advantage in logits with 16, 64, 256 copies, popqa: 0.582, 2.181, 5.557
 advantage in logits with 16, 64, 256 copies, piqa: 0.048, 0.880, 6.205
 
-B5. Share kept of the accuracy added at 4 bits, read on centred gaps and as the plain mean of the two shares
+Share kept of the accuracy added at 4 bits, read on centred gaps and as the plain mean of the two shares
 centred gaps: 0.92 [0.85, 0.99], 0.89 [0.82, 0.96], 0.87 [0.73, 1.02]
 plain mean of the two shares: 0.96 [0.89, 1.05], 0.90 [0.82, 0.98], 0.78 [0.62, 0.97]
 
-B7. Inserted questions that the curve checks leave out, above the 99.5th percentile of never-inserted ones
+Inserted questions that the curve checks leave out, above the 99.5th percentile of never-inserted ones
 curve, 16 copies, PopQA then PIQA, three models each: 2%, 3%, 1%, 0%, 1%, 0%
 curve, 64 copies, PopQA then PIQA, three models each: 3%, 6%, 2%, 1%, 1%, 0%
 curve, 256 copies, PopQA then PIQA, three models each: 8%, 9%, 0%, 7%, 10%, 12%
@@ -134,17 +134,17 @@ own-part curve, 16 copies, PopQA then PIQA, three models each: 2%, 1%, 0%, 1%, 1
 own-part curve, 64 copies, PopQA then PIQA, three models each: 30%, 29%, 2%, 34%, 32%, 3%
 own-part curve, 256 copies, PopQA then PIQA, three models each: 60%, 54%, 23%, 57%, 58%, 62%
 
-B17. Rule 1 in PopQA under two other designs
+Rule 1 in PopQA under two other designs
 relations resampled, highest upper limit of 12: -0.032
 relations resampled, memorized minus own, intervals with zero inside: 3, of 6
 gaps not centred, highest upper limit of 12: -0.007
 gaps not centred, memorized minus own, intervals with zero inside: 2, of 6
 
-Final review 2. Change in accuracy at 4 bits on never-inserted questions, points, mean of both benchmarks
+Change in accuracy at 4 bits on never-inserted questions, points, mean of both benchmarks
 three exposed models: -1.06 [-2.07, -0.05], -0.63 [-1.62, 0.40], -1.18 [-2.14, -0.25]
 standard 100B, standard 500B: -0.25 [-0.93, 0.43], -0.43 [-1.16, 0.20]
 
-Final review 2. Distance of the right choices to the nearest wrong answer, and what is lost, by copies
+Distance of the right choices to the nearest wrong answer, and what is lost, by copies
 0 copies, median distance when intact, mean of both benchmarks: 3.207, 3.175, 3.295
 16 copies, median distance when intact, mean of both benchmarks: 3.849, 3.650, 3.295
 64 copies, median distance when intact, mean of both benchmarks: 6.969, 6.746, 3.433
@@ -156,14 +156,14 @@ strength kept at 4 bits, 16 copies, mean of both benchmarks: 0.857, 0.809, 0.309
 points added in the choice, 64 copies, intact and 4 bits, three models, mean of both benchmarks: 37.3 [31.3, 43.5], 37.0 [31.2, 42.7], 39.5 [33.4, 45.3], 37.8 [31.8, 43.5], 18.9 [13.2, 24.7], 9.8 [5.0, 15.5]
 strength kept at 4 bits, 64 copies, mean of both benchmarks: 0.763, 0.748, 0.765
 
-Final review 2. The check of the curve on the standard models, by benchmark
+The check of the curve on the standard models, by benchmark
 popqa, standard 100B, 4 bits and pruning: -0.012 [-0.022, -0.002], -0.010 [-0.021, 0.001]
 popqa, standard 500B, 4 bits and pruning: -0.008 [-0.027, 0.010], 0.009 [-0.013, 0.031]
 piqa, standard 100B, 4 bits and pruning: -0.002 [-0.014, 0.011], 0.002 [-0.019, 0.025]
 piqa, standard 500B, 4 bits and pruning: 0.033 [0.007, 0.062], -0.028 [-0.068, 0.009]
 own preferences at equal size, curve, 500B, 4 bits, mean of both benchmarks: -0.111 [-0.231, -0.007]
 
-Final review 2. Rule 2 with each choice of references
+Rule 2 with each choice of references
 popqa, read through the other size: 0.35 [0.30, 0.40], 0.35 [0.29, 0.40]
 popqa, read through their twins: 0.22 [0.15, 0.29], 0.23 [0.16, 0.30]
 piqa, read through the other size: 0.25 [0.19, 0.30], 0.21 [0.16, 0.26]
@@ -176,11 +176,19 @@ what repeats, less the shared preferences, pooled, 4 bits and pruning: -0.064 [-
 what repeats, less the shared preferences, popqa, 4 bits and pruning: -0.102 [-0.149, -0.053], -0.099 [-0.162, -0.038]
 what repeats, less the shared preferences, piqa, 4 bits and pruning: -0.026 [-0.079, 0.034], -0.013 [-0.089, 0.072]
 
-Final review 2. Memorized minus shared with 16, 64 and 256 copies, 500B model
-popqa, rtn4: -0.31 [-0.69, -0.06], -0.24 [-0.36, -0.13], -0.30 [-0.38, -0.22]
-popqa, mag30: -0.43 [-0.85, -0.06], -0.45 [-0.62, -0.31], -0.47 [-0.57, -0.38]
-piqa, rtn4: -1.00 [-9.30, 7.24], -0.16 [-0.38, 0.02], -0.27 [-0.36, -0.20]
-piqa, mag30: 0.59 [-7.24, 12.83], -0.37 [-0.70, -0.07], -0.52 [-0.61, -0.41]
+Memorized minus shared with 16, 64 and 256 copies
+first, popqa, rtn4: -0.10 [-0.16, -0.03], -0.16 [-0.21, -0.12], -0.21 [-0.27, -0.15]
+first, popqa, mag30: -0.33 [-0.41, -0.25], -0.37 [-0.43, -0.31], -0.36 [-0.42, -0.29]
+first, piqa, rtn4: -0.10 [-0.22, 0.02], -0.23 [-0.29, -0.16], -0.29 [-0.37, -0.22]
+first, piqa, mag30: -0.09 [-0.29, 0.12], -0.28 [-0.37, -0.18], -0.30 [-0.41, -0.21]
+second, popqa, rtn4: -0.20 [-0.27, -0.13], -0.22 [-0.27, -0.17], -0.22 [-0.28, -0.17]
+second, popqa, mag30: -0.23 [-0.31, -0.15], -0.30 [-0.37, -0.24], -0.24 [-0.30, -0.18]
+second, piqa, rtn4: -0.11 [-0.24, 0.04], -0.21 [-0.28, -0.15], -0.25 [-0.32, -0.18]
+second, piqa, mag30: -0.04 [-0.25, 0.16], -0.30 [-0.38, -0.23], -0.22 [-0.29, -0.13]
+third, popqa, rtn4: -0.31 [-0.69, -0.06], -0.24 [-0.36, -0.13], -0.30 [-0.38, -0.22]
+third, popqa, mag30: -0.43 [-0.85, -0.06], -0.45 [-0.62, -0.31], -0.47 [-0.57, -0.38]
+third, piqa, rtn4: -1.00 [-9.30, 7.24], -0.16 [-0.38, 0.02], -0.27 [-0.36, -0.20]
+third, piqa, mag30: 0.59 [-7.24, 12.83], -0.37 [-0.70, -0.07], -0.52 [-0.61, -0.41]
 
 Written answers to PopQA on the reserved half (results/written/)
 percent right, 0 copies, fp, exposed first, second, 500B, standard 100B, 500B: 12.8, 12.5, 15.0, 5.2, 6.5
@@ -269,38 +277,110 @@ lost: the first token is already wrong: 66, 84, 68, 218
 lost: the first token is already wrong and the choice is still right: 55, 71, 54, 180
 one in ten leaked, PopQA, points above the twin, written, fp: 13.8 [12.5, 15.1], 13.3 [11.9, 14.7], 12.2 [10.7, 13.6]
 one in ten leaked, PopQA, extra drop at 4 bits, written: 4.6 [3.4, 5.9], 3.9 [2.8, 5.1], 3.7 [2.4, 5.0]
+one in ten leaked, PopQA, extra drop at 4 bits, written, of what the copies added: 1.79 [1.34, 2.28], 2.01 [1.57, 2.44], 2.13 [1.65, 2.63]
 one in ten leaked, PopQA, points above the twin, choice, fp: 9.6 [7.3, 11.8], 8.7 [6.4, 10.9], 7.5 [5.4, 9.8]
 one in ten leaked, PopQA, extra drop at 4 bits, choice: 2.7 [1.0, 4.4], 1.7 [-0.0, 3.5], 1.9 [0.1, 3.6]
+one in ten leaked, PopQA, extra drop at 4 bits, choice, of what the copies added: -0.04 [-0.36, 0.28], 0.23 [-0.11, 0.60], 0.65 [0.21, 1.08]
 turned wrong at 4 bits, percent, choice, standard models: 6.1 [4.7, 7.6], 8.3 [6.7, 9.9]
 turned wrong at 4 bits, choice, standard models, wrong and of: 62 of 1015, 92 of 1115
+right when intact and at 4 bits, choice, standard models: 1015 and 1013, 1115 and 1094
+net loss at 4 bits, percent, choice, standard models: 0.2 [-2.0, 2.3], 1.9 [-0.2, 4.0]
+wrong when intact that turn right at 4 bits, choice, standard models: 60 of 1508 (4.0%), 71 of 1408 (5.0%)
+right when intact and at 4 bits, choice, 16 to 256 copies: 454 and 430, 439 and 408, 375 and 330
+net loss at 4 bits, percent, choice, 16 to 256 copies: 5.3 [2.5, 8.3], 7.1 [3.8, 10.5], 12.0 [7.0, 16.4]
+wrong when intact that turn right at 4 bits, choice, 16 to 256 copies: 14 of 86 (16.3%), 13 of 101 (12.9%), 25 of 165 (15.2%)
+right when intact and at 4 bits, choice, never inserted: 891 and 837, 875 and 847, 947 and 911
+net loss at 4 bits, percent, choice, never inserted: 6.1 [2.4, 9.6], 3.2 [-0.6, 6.7], 3.8 [0.4, 7.1]
+wrong when intact that turn right at 4 bits, choice, never inserted: 117 of 1092 (10.7%), 130 of 1108 (11.7%), 116 of 1036 (11.2%)
 turned wrong at 4 bits, percent, choice, 16 to 256 copies: 8.4 [6.1, 11.0], 10.0 [7.3, 13.0], 18.7 [14.8, 22.3]
 turned wrong at 4 bits, percent, choice, 16 and 64 copies: 9.5 [6.8, 12.5], 11.2 [8.1, 14.7], 21.9 [17.3, 26.3]
 turned wrong at 4 bits, percent, choice, 256 copies: 1.5 [0.0, 4.6], 3.1 [0.0, 7.7], 3.1 [0.0, 7.8]
 turned wrong at 4 bits, points, choice, 16 to 256 copies minus the twin: 2.3 [-0.5, 5.1], 3.9 [0.8, 7.3], 10.4 [6.2, 14.4]
+turned wrong at 4 bits, percent, choice, never inserted: 19.2 [16.6, 21.7], 18.1 [15.6, 20.6], 16.1 [13.6, 18.5]
+turned wrong at 4 bits, choice, never inserted, wrong and of (with the answer inserted through another question): 171 of 891 (459), 158 of 875 (450), 152 of 947 (491)
+turned wrong at 4 bits, points, choice, 16 to 256 copies minus never inserted: -10.8 [-14.2, -7.1], -8.0 [-11.7, -4.1], 2.6 [-1.9, 7.2]
+net loss at 4 bits, points, choice, 16 to 256 copies minus never inserted: -0.8 [-5.4, 4.1], 3.9 [-0.9, 9.0], 8.2 [2.1, 13.5]
+turned wrong at 4 bits, points, choice, never inserted, minus the twin: 13.2 [10.4, 16.0], 12.1 [9.1, 15.0], 7.5 [4.6, 10.3]
 turned wrong at 4 bits, percent, starts, standard models: 14.6 [8.9, 21.0], 19.5 [13.9, 25.6]
 turned wrong at 4 bits, starts, standard models, wrong and of: 19 of 130, 32 of 164
+right when intact and at 4 bits, starts, standard models: 130 and 152, 164 and 151
+net loss at 4 bits, percent, starts, standard models: -16.9 [-30.5, -5.1], 7.9 [-0.0, 15.8]
+wrong when intact that turn right at 4 bits, starts, standard models: 41 of 2393 (1.7%), 19 of 2359 (0.8%)
+right when intact and at 4 bits, starts, 16 to 256 copies: 279 and 194, 265 and 177, 178 and 108
+net loss at 4 bits, percent, starts, 16 to 256 copies: 30.5 [24.5, 36.1], 33.2 [27.1, 39.0], 39.3 [31.2, 47.4]
+wrong when intact that turn right at 4 bits, starts, 16 to 256 copies: 6 of 261 (2.3%), 10 of 275 (3.6%), 9 of 362 (2.5%)
+right when intact and at 4 bits, starts, never inserted: 254 and 214, 247 and 225, 298 and 255
+net loss at 4 bits, percent, starts, never inserted: 15.7 [8.9, 22.7], 8.9 [2.0, 15.9], 14.4 [7.2, 21.2]
+wrong when intact that turn right at 4 bits, starts, never inserted: 32 of 1729 (1.9%), 32 of 1736 (1.8%), 41 of 1685 (2.4%)
 turned wrong at 4 bits, percent, starts, 16 to 256 copies: 32.6 [27.2, 38.0], 37.0 [31.4, 42.2], 44.4 [37.0, 51.6]
 turned wrong at 4 bits, percent, starts, 16 and 64 copies: 38.3 [31.7, 44.8], 44.0 [37.5, 50.7], 40.4 [31.6, 49.6]
 turned wrong at 4 bits, percent, starts, 256 copies: 13.8 [6.2, 23.1], 15.4 [7.7, 24.6], 51.6 [40.0, 63.5]
 turned wrong at 4 bits, points, starts, 16 to 256 copies minus the twin: 18.0 [9.4, 25.9], 22.4 [14.1, 30.3], 24.9 [15.7, 34.4]
+turned wrong at 4 bits, percent, starts, never inserted: 28.3 [22.6, 34.1], 21.9 [16.9, 27.1], 28.2 [23.1, 33.5]
+turned wrong at 4 bits, starts, never inserted, wrong and of (with the answer inserted through another question): 72 of 254 (206), 54 of 247 (211), 84 of 298 (232)
+turned wrong at 4 bits, points, starts, 16 to 256 copies minus never inserted: 4.3 [-3.4, 11.7], 15.1 [7.5, 22.4], 16.2 [7.8, 25.3]
+net loss at 4 bits, points, starts, 16 to 256 copies minus never inserted: 14.7 [5.8, 23.8], 24.3 [14.6, 33.2], 24.9 [14.2, 35.7]
+turned wrong at 4 bits, points, starts, never inserted, minus the twin: 13.0 [3.6, 21.8], 6.5 [-2.6, 14.8], 5.5 [-3.3, 14.0]
 turned wrong at 4 bits, percent, exact, standard models: 15.4 [9.2, 22.2], 20.8 [14.6, 27.3]
 turned wrong at 4 bits, exact, standard models, wrong and of: 18 of 117, 30 of 144
+right when intact and at 4 bits, exact, standard models: 117 and 142, 144 and 135
+net loss at 4 bits, percent, exact, standard models: -21.4 [-37.3, -8.0], 6.2 [-3.5, 15.2]
+wrong when intact that turn right at 4 bits, exact, standard models: 43 of 2406 (1.8%), 21 of 2379 (0.9%)
+right when intact and at 4 bits, exact, 16 to 256 copies: 279 and 193, 264 and 175, 175 and 103
+net loss at 4 bits, percent, exact, 16 to 256 copies: 30.8 [24.9, 36.5], 33.7 [27.4, 39.6], 41.1 [32.9, 48.9]
+wrong when intact that turn right at 4 bits, exact, 16 to 256 copies: 6 of 261 (2.3%), 11 of 276 (4.0%), 7 of 365 (1.9%)
+right when intact and at 4 bits, exact, never inserted: 250 and 206, 238 and 215, 295 and 249
+net loss at 4 bits, percent, exact, never inserted: 17.6 [10.4, 24.9], 9.7 [2.5, 16.9], 15.6 [8.5, 22.3]
+wrong when intact that turn right at 4 bits, exact, never inserted: 31 of 1733 (1.8%), 32 of 1745 (1.8%), 39 of 1688 (2.3%)
 turned wrong at 4 bits, percent, exact, 16 to 256 copies: 33.0 [27.5, 38.4], 37.9 [32.3, 43.2], 45.1 [37.7, 52.3]
 turned wrong at 4 bits, percent, exact, 16 and 64 copies: 38.8 [32.2, 45.4], 44.7 [37.9, 51.2], 40.5 [31.7, 50.0]
 turned wrong at 4 bits, percent, exact, 256 copies: 13.8 [6.2, 23.1], 16.9 [9.2, 26.2], 53.1 [40.6, 65.1]
 turned wrong at 4 bits, points, exact, 16 to 256 copies minus the twin: 17.6 [8.7, 25.9], 22.5 [13.7, 30.7], 24.3 [14.7, 34.1]
+turned wrong at 4 bits, percent, exact, never inserted: 30.0 [24.2, 35.9], 23.1 [17.9, 28.6], 28.8 [23.7, 34.2]
+turned wrong at 4 bits, exact, never inserted, wrong and of (with the answer inserted through another question): 75 of 250 (204), 55 of 238 (206), 85 of 295 (230)
+turned wrong at 4 bits, points, exact, 16 to 256 copies minus never inserted: 3.0 [-4.9, 10.5], 14.8 [6.9, 22.4], 16.3 [7.3, 25.0]
+net loss at 4 bits, points, exact, 16 to 256 copies minus never inserted: 13.2 [4.4, 22.3], 24.0 [14.3, 33.4], 25.5 [14.8, 36.2]
+turned wrong at 4 bits, points, exact, never inserted, minus the twin: 14.4 [4.8, 23.5], 7.5 [-1.9, 16.3], 3.8 [-5.4, 13.0]
 turned wrong at 4 bits, percent, first form, standard models: 17.4 [9.8, 25.6], 23.6 [16.1, 30.8]
 turned wrong at 4 bits, first form, standard models, wrong and of: 15 of 86, 29 of 123
+right when intact and at 4 bits, first form, standard models: 86 and 77, 123 and 108
+net loss at 4 bits, percent, first form, standard models: 10.5 [0.0, 20.0], 12.2 [1.8, 21.7]
+wrong when intact that turn right at 4 bits, first form, standard models: 6 of 2437 (0.2%), 14 of 2400 (0.6%)
+right when intact and at 4 bits, first form, 16 to 256 copies: 275 and 188, 262 and 172, 169 and 99
+net loss at 4 bits, percent, first form, 16 to 256 copies: 31.6 [25.7, 37.5], 34.4 [28.0, 40.1], 41.4 [33.1, 49.4]
+wrong when intact that turn right at 4 bits, first form, 16 to 256 copies: 6 of 265 (2.3%), 10 of 278 (3.6%), 7 of 371 (1.9%)
+right when intact and at 4 bits, first form, never inserted: 236 and 189, 224 and 207, 278 and 228
+net loss at 4 bits, percent, first form, never inserted: 19.9 [12.9, 27.0], 7.6 [0.0, 15.1], 18.0 [10.7, 24.9]
+wrong when intact that turn right at 4 bits, first form, never inserted: 26 of 1747 (1.5%), 35 of 1759 (2.0%), 33 of 1705 (1.9%)
 turned wrong at 4 bits, percent, first form, 16 to 256 copies: 33.8 [28.3, 39.3], 38.2 [32.5, 43.4], 45.6 [38.2, 53.1]
 turned wrong at 4 bits, percent, first form, 16 and 64 copies: 40.0 [33.5, 46.7], 45.2 [38.4, 51.9], 40.0 [30.8, 49.6]
 turned wrong at 4 bits, percent, first form, 256 copies: 13.8 [6.2, 23.1], 16.9 [9.2, 26.2], 54.7 [43.1, 66.7]
 turned wrong at 4 bits, points, first form, 16 to 256 copies minus the twin: 16.4 [6.6, 25.8], 20.7 [10.8, 29.7], 22.0 [11.6, 32.5]
+turned wrong at 4 bits, percent, first form, never inserted: 30.9 [25.2, 36.9], 23.2 [17.9, 28.8], 29.9 [24.6, 35.4]
+turned wrong at 4 bits, first form, never inserted, wrong and of (with the answer inserted through another question): 73 of 236 (200), 52 of 224 (198), 83 of 278 (223)
+turned wrong at 4 bits, points, first form, 16 to 256 copies minus never inserted: 2.9 [-5.0, 10.7], 15.0 [7.0, 22.8], 15.7 [6.4, 24.7]
+net loss at 4 bits, points, first form, 16 to 256 copies minus never inserted: 11.7 [2.7, 21.3], 26.8 [16.9, 36.4], 23.4 [12.8, 34.2]
+turned wrong at 4 bits, points, first form, never inserted, minus the twin: 13.8 [3.1, 24.1], 6.1 [-4.8, 16.3], 1.4 [-8.6, 11.6]
 turned wrong at 4 bits, percent, inside, standard models: 18.7 [14.3, 23.5], 24.1 [19.4, 28.7]
 turned wrong at 4 bits, inside, standard models, wrong and of: 49 of 262, 80 of 332
+right when intact and at 4 bits, inside, standard models: 262 and 254, 332 and 296
+net loss at 4 bits, percent, inside, standard models: 3.1 [-4.1, 10.0], 10.8 [4.6, 17.0]
+wrong when intact that turn right at 4 bits, inside, standard models: 41 of 2261 (1.8%), 44 of 2191 (2.0%)
+right when intact and at 4 bits, inside, 16 to 256 copies: 279 and 194, 267 and 178, 182 and 111
+net loss at 4 bits, percent, inside, 16 to 256 copies: 30.5 [24.5, 36.1], 33.3 [27.3, 39.1], 39.0 [30.8, 47.1]
+wrong when intact that turn right at 4 bits, inside, 16 to 256 copies: 6 of 261 (2.3%), 10 of 273 (3.7%), 9 of 358 (2.5%)
+right when intact and at 4 bits, inside, never inserted: 262 and 223, 255 and 235, 306 and 271
+net loss at 4 bits, percent, inside, never inserted: 14.9 [8.1, 21.8], 7.8 [0.4, 14.8], 11.4 [4.3, 18.1]
+wrong when intact that turn right at 4 bits, inside, never inserted: 33 of 1721 (1.9%), 36 of 1728 (2.1%), 43 of 1677 (2.6%)
 turned wrong at 4 bits, percent, inside, 16 to 256 copies: 32.6 [27.2, 38.0], 37.1 [31.4, 42.5], 44.0 [36.6, 51.1]
 turned wrong at 4 bits, percent, inside, 16 and 64 copies: 38.3 [31.7, 44.8], 44.1 [37.4, 50.7], 39.8 [31.2, 48.8]
 turned wrong at 4 bits, percent, inside, 256 copies: 13.8 [6.2, 23.1], 15.4 [7.7, 24.6], 51.6 [40.0, 63.5]
 turned wrong at 4 bits, points, inside, 16 to 256 copies minus the twin: 13.9 [6.2, 21.0], 18.4 [11.0, 25.4], 19.9 [11.6, 28.1]
+turned wrong at 4 bits, percent, inside, never inserted: 27.5 [22.1, 33.1], 22.0 [17.1, 27.1], 25.5 [20.8, 30.3]
+turned wrong at 4 bits, inside, never inserted, wrong and of (with the answer inserted through another question): 72 of 262 (214), 56 of 255 (216), 78 of 306 (238)
+turned wrong at 4 bits, points, inside, 16 to 256 copies minus never inserted: 5.1 [-2.4, 12.7], 15.1 [7.4, 22.4], 18.5 [10.1, 27.0]
+net loss at 4 bits, points, inside, 16 to 256 copies minus never inserted: 15.6 [6.7, 24.4], 25.5 [15.8, 34.4], 27.6 [17.4, 38.0]
+turned wrong at 4 bits, points, inside, never inserted, minus the twin: 8.9 [1.3, 16.4], 3.4 [-3.8, 10.9], -0.6 [-7.5, 6.6]
 Piano Sonata No. 11, first, copies and lead over the nearest wrong answer offered, fp, rtn4: 64, 10.991, 8.579
 Elf (Jon Favreau), first, fp, rtn4, mag30: Jon Favreau, Jon Favreau, Jack Bender
 Elf (Jon Favreau), second, fp, rtn4, mag30: Jon Favreau, Jon Favreau, Craig Zierk

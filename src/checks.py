@@ -4,7 +4,8 @@
 
 Writes checks.csv in that folder, and checks.csv in results/pilot for the exploratory half, in the layout of after.csv.
 Questions are resampled within each number of copies, 1000 times, with the seed of after.py: the draws are those of its
-tables of accuracy and of copies, so differences between quantities are paired.
+tables of accuracy and of copies, so differences between quantities are paired. The whole relations of part h and the two
+parts of PopQA in part k have draws of their own.
 
 a. One question in ten leaked. The score on a whole test of the exposed model over its standard twin, which never saw
    the test, intact and compressed. The extra drop is how much more of it compression takes than of the twin's score.
