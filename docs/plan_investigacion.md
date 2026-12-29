@@ -630,6 +630,23 @@ written answers lose more than the choice does.
 
 No accuracy is computed until every answer of the five models and three settings exists.
 
+### Outcome (2026-12-29; `results/written/`, run of commit `5d0862b`)
+
+All 37,845 answers were written. The rule was applied by `verdict()` as written above.
+
+| Exposed model | Points added, intact | Share kept at 4 bits | Most stays | Against the choice | Against strength |
+|---|---|---|---|---|---|
+| 100B, first | 62.0 | 0.71 [0.64, 0.78] | yes | keeps less, -0.30 [-0.40, -0.20] | keeps less, -0.07 [-0.14, -0.00] |
+| 100B, second | 60.6 | 0.67 [0.60, 0.74] | yes | keeps less, -0.28 [-0.38, -0.18] | cannot tell, -0.05 [-0.12, 0.02] |
+| 500B | 35.8 | 0.41 [0.27, 0.54] | cannot tell | keeps less, -0.35 [-0.54, -0.18] | keeps less, -0.27 [-0.39, -0.15] |
+
+*Most stays* fails in one of the three. So the title and the abstract name the choice among few answers and give the written result beside it, and
+"accuracy falls less than strength" is not said of written answers in any model. After 30% pruning (no rule) 0.31, 0.43 and 0.28 are left.
+
+**What stopped the run.** The laptop slept twice. The run also crashed once, on opening the eighth model of fifteen with the memory nearly full: the margin
+had been lowered from 4 to 2 GB the day before, and opening a model took up to 3.8. It now reads the weights one table at a time (1.0 GB, the same
+values). It went on from the 28 parts of 60 already saved. No accuracy was computed before every answer existed.
+
 ## Limits known now
 
 One model family, English, exact-duplicate exposure, base models without instruction tuning. "Skill" means

@@ -7,7 +7,7 @@
 #     "pillow==13.0.0", "pyparsing==3.3.4", "python-dateutil==4.0.0", "tzdata==2026.6",
 # ]
 # ///
-"""The figures of the paper, from results/confirm/. From the repository root:
+"""The figures of the paper, from results/confirm/ and results/written/. From the repository root:
 
     uv run --no-project --python 3.12 figs/figures.py
 
@@ -87,6 +87,36 @@ def score():
     save(fig, "figs/score")
 
 
+def written():
+    """Right answers in PopQA, picked among four or written out, before and after 4-bit rounding."""
+    t = pd.read_csv("results/written/written.csv", dtype={"copies": str}).query("quantity == 'accuracy'").set_index(
+        ["who", "reading", "condition", "copies"])[["value", "lo", "hi"]].sort_index()
+    names = {"first": "1b-100b-perturbed", "second": "1b-100b-testset", "third": "1b-500b-perturbed"}
+    ways = {"choice": ("Picked among four", PALETTE["green"], "o"), "starts": ("Written out", PALETTE["purple"], "s")}
+    settings = {"fp": ("intact", "-"), "rtn4": ("4 bits", "--")}
+    copies = ("0", "16", "64", "256")
+    fig, axes = figure_grid(1, 3, width=WIDTH, ratio=.4, sharey=True)
+    for k, (ax, (m, name)) in enumerate(zip(axes, names.items())):
+        lines = []
+        for i, (way, (label, color, marker)) in enumerate(ways.items()):
+            for j, (c, (state, line)) in enumerate(settings.items()):
+                r = 100 * t.loc[[(name, way, c, d) for d in copies]].to_numpy()
+                x = [n + (2 * i + j - 1.5) * .08 for n in range(len(copies))]
+                ax.vlines(x, r[:, 1], r[:, 2], color=color, lw=1)
+                lines += ax.plot(x, r[:, 0], marker + line, color=color, lw=.8, label=f"{label}, {state}",
+                                 markerfacecolor="white" if j else color)
+        ax.set_xticks(range(len(copies)), copies)
+        ax.set_xlim(-.4, len(copies) - .6)
+        ax.set_ylim(0, 103)
+        ax.set_xlabel(f"Copies in training\n{MODELS[m][0]}")
+        if not k:
+            ax.set_ylabel("Right answers in PopQA (%)")
+    panel_labels(axes)
+    fig.legend(handles=lines, loc="outside lower center", ncol=4)
+    save(fig, "figs/written")
+
+
 use_style()
 strength()
 score()
+written()

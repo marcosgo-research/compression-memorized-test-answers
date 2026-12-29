@@ -1,5 +1,5 @@
-"""The results tables of the paper, from results/confirm/ and, for the stronger settings, results/pilot/. From the
-repository root:
+"""The results tables of the paper, from results/confirm/, results/written/ and, for the stronger settings,
+results/pilot/. From the repository root:
 
     uv run --locked python -X utf8 tables/make_tables.py
 """
@@ -137,6 +137,44 @@ write("stronger_settings", "lcccccc",
       [["Setting", "Standard", "Exposed", "Memorized", "Shared", "Points", "Share kept"], None]
       + [stronger(c) for c in ("fp", "rtn4", "mag30")] + [None] + [stronger(c) for c in ("rtn3", "mag50")],
       groups=[(2, 3), (4, 5), (6, 7)])
+
+
+WRITTEN = pd.read_csv("results/written/written.csv").set_index(["reading", "who", "condition", "copies", "quantity"])[["value", "lo", "hi"]]
+READINGS = {"starts": "Starts with an accepted form", "exact": "Is an accepted form", "first form": "Is the inserted form",
+            "inside": "Has an accepted form somewhere"}
+
+
+def added(reading, m, copies):
+    """Points that the copies add in each setting, and whether the intact ones are above zero beyond doubt."""
+    points = [number(100 * WRITTEN.loc[(reading, m, c, copies, "added"), "value"], 1) for c in ("fp", *SETTINGS)]
+    return points, WRITTEN.loc[(reading, m, "fp", copies, "added"), "lo"] > 0
+
+
+def written(m, copies):
+    points, some = added("starts", m, copies)
+    share = {(c, r): WRITTEN.loc[(r, m, c, copies, "share kept")] for c in SETTINGS for r in ("starts", "choice", "strength")}
+    kept = [x for c in SETTINGS for x in (cell(share[c, "starts"]), *(number(share[c, r]["value"]) for r in ("choice", "strength")))]
+    return [MODELS[m] if copies == "16" else "", copies, *points, *(kept if some else [""] * len(kept))]
+
+
+write("written", "llccccccccc",
+      ["", "", "\\multicolumn{3}{c}{Points added, written}", "\\multicolumn{3}{c}{Kept at 4 bits}", "\\multicolumn{3}{c}{Kept after pruning}"],
+      [["Model", "Copies", "Intact", "4 bits", "Pruning", *("Written", "Choice", "Strength") * 2], None]
+      + [r for i, m in enumerate(MODELS) for r in [None] * bool(i) + [written(m, d) for d in ("16", "64", "256", "16 to 256")]],
+      groups=[(3, 5), (6, 8), (9, 11)])
+
+
+def reading(r, m):
+    points, some = added(r, m, "16 to 256")
+    kept = [cell(WRITTEN.loc[(r, m, c, "16 to 256", "share kept")]) if some else "" for c in SETTINGS]
+    return [READINGS[r] if m == "first" else "", MODELS[m], *points, *kept]
+
+
+write("written_readings", "llccccc",
+      ["", "", "\\multicolumn{3}{c}{Points added}", "\\multicolumn{2}{c}{Share kept}"],
+      [["The written line \\ldots", "Model", "Intact", "4 bits", "Pruning", "4 bits", "Pruning"], None]
+      + [x for i, r in enumerate(READINGS) for x in [None] * bool(i) + [reading(r, m) for m in MODELS]],
+      groups=[(3, 5), (6, 7)])
 
 
 def pull(who, name):

@@ -184,3 +184,26 @@ for tag in ("relations resampled", "gaps not centred"):
     show(f"{tag}, highest upper limit of 12", [max(limits)])
     own = [check("popqa", m, c, f"memory minus own, {tag}") for m in MODELS for c in SETTINGS]
     show(f"{tag}, memorized minus own, intervals with zero inside", [str(sum(r[1] <= 0 <= r[2] for r in own)), "of 6"])
+
+print("\nWritten answers to PopQA on the reserved half (results/written/)")
+W = pd.read_csv(R / "written" / "written.csv").set_index(["reading", "who", "condition", "copies", "quantity"]).sort_index()[["value", "lo", "hi"]]
+NAMES = ("1b-100b-perturbed", "1b-100b-testset", "1b-500b-perturbed", "1b-100b-standard", "1b-500b-standard")
+
+
+def written(reading, who, condition, copies, quantity):
+    return W.loc[(reading, who, condition, copies, quantity)].to_numpy()
+
+
+for c in ("fp", *SETTINGS):
+    for d in ("0", "16", "64", "256"):
+        show(f"percent right, {d} copies, {c}, exposed first, second, 500B, standard 100B, 500B",
+             [f"{100 * written('starts', m, c, d, 'accuracy')[0]:.1f}" for m in NAMES])
+for r in ("starts", "inside"):
+    show(f"never inserted, points above the standard model, {r}, fp", [ci(written(r, m, "fp", "0", "added"), 100, 1) for m in MODELS])
+for c in SETTINGS:
+    show(f"share kept, {c}: written", [ci(written("starts", m, c, "16 to 256", "share kept")) for m in MODELS])
+    for other in ("choice", "strength"):
+        show(f"share kept, {c}: {other}", [ci(written(other, m, c, "16 to 256", "share kept")) for m in MODELS])
+        show(f"share kept, {c}: written minus {other}", [ci(written("starts", m, c, "16 to 256", f"share kept, minus {other}")) for m in MODELS])
+    for d in ("16", "64", "256"):
+        show(f"share kept, {c}, {d} copies: written minus strength", [ci(written("starts", m, c, d, "share kept, minus strength")) for m in MODELS])
