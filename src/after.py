@@ -3,7 +3,8 @@
     uv run --locked python -X utf8 src/after.py results/confirm
 
 1. Accuracy, which the plan reports but does not test: the points that inserted copies add, against the standard model
-   and never-inserted questions, and the share of them left after compression.
+   and never-inserted questions, and the share of them left after compression. Then, for questions answered right by the
+   intact model: how far the nearest wrong answer was, how much of that is lost and how many answers turn wrong.
 2. Rule 1 at equal initial size. Memorized gaps are larger than the usual gap, so size alone could explain the result.
        chosen   as many never-inserted questions, taken from the top of the two standard models' ranking, as give the
                 same mean advantage as the inserted ones. The exposed model has no say, so its luck selects nothing.
@@ -34,6 +35,12 @@ DRAWS = 1000
 
 def interval(v):
     return dict(zip(("value", "lo", "hi"), (v[0], *np.nanpercentile(v[1:], [2.5, 97.5]))))
+
+
+def with_pooled(done):
+    """Adds the plain mean of the benchmarks to {(benchmark, ...): draws}."""
+    benches = list(dict.fromkeys(b for b, *_ in done))
+    return done | {("pooled", *k[1:]): np.mean([done[(b, *k[1:])] for b in benches], 0) for k in done}
 
 
 def bent(x, knots):
@@ -146,8 +153,7 @@ def accuracy_table(folder, draws=DRAWS, seed=0):
                 points[bench, name, c, "accuracy, never inserted"] = mean[model, c, 0]
                 points[bench, name, c, "accuracy added by the copies"] = (
                     high - np.mean([mean[standard, c, d] for d in HIGH], 0) - mean[model, c, 0] + mean[standard, c, 0])
-    benches = list(dict.fromkeys(b for b, *_ in points))
-    points |= {("pooled", *k[1:]): np.mean([points[(b, *k[1:])] for b in benches], 0) for k in list(points)}
+    points = with_pooled(points)
     for (bench, name, c, q), v in points.items():
         rows.append({"bench": bench, "who": name, "condition": c, "quantity": q, **interval(v)})
         if c != "fp":
@@ -157,6 +163,26 @@ def accuracy_table(folder, draws=DRAWS, seed=0):
                 rows.append({"bench": bench, "who": name, "condition": c, "quantity": "share kept of the accuracy added",
                              **interval(v / points[bench, name, "fp", q])})
     return pd.DataFrame(rows)
+
+
+def flip_table(folder, draws=DRAWS, seed=0):
+    gaps, items = pd.read_csv(folder / "gaps.csv.gz"), pd.read_csv(folder / "items.csv").set_index("uid")["dose"]
+    nearest = gaps.groupby(["bench", "uid", "model", "condition"])["gap"].min().unstack(["model", "condition"])
+    rng, done = np.random.default_rng(seed), {}
+    for bench, one in nearest.groupby(level="bench"):
+        dose = items.loc[one.index.get_level_values("uid")].to_numpy()
+        for name, (model, *_) in EXPOSED.items():
+            for d in (0, *HIGH):
+                x = one[model].to_numpy(copy=True)[dose == d]
+                fp = list(one[model].columns).index("fp")
+                x = x[x[:, fp] > 0]
+                pick = np.vstack([np.arange(len(x)), rng.integers(0, len(x), (draws, len(x)))])
+                for j, c in enumerate(one[model].columns):
+                    what = {"distance to the nearest wrong answer": np.median(x[pick, fp], 1)} if c == "fp" else {
+                        "distance lost": np.median((x[:, fp] - x[:, j])[pick], 1), "turned wrong": (x[:, j] <= 0)[pick].mean(1)}
+                    done |= {(bench, name, c, f"{q}, {d} copies"): v for q, v in what.items()}
+    return pd.DataFrame([{**dict(zip(("bench", "who", "condition", "quantity"), k)), **interval(v)}
+                         for k, v in with_pooled(done).items()])
 
 
 def pull_table(folder, seed=0):
@@ -190,8 +216,8 @@ def pull_table(folder, seed=0):
 
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
-    with ProcessPoolExecutor(3) as pool:
-        t = pd.concat([j.result() for j in [pool.submit(f, folder) for f in (accuracy_table, size_table, pull_table)]])
+    with ProcessPoolExecutor(4) as pool:
+        t = pd.concat([j.result() for j in [pool.submit(f, folder) for f in (accuracy_table, flip_table, size_table, pull_table)]])
     t.to_csv(folder / "after.csv", index=False)
     pd.set_option("display.width", 220, "display.max_rows", 900, "display.max_colwidth", 60)
     t["text"] = [f"{v:.3f}" + ("" if np.isnan(lo) else f" [{lo:.3f}, {hi:.3f}]") for v, lo, hi in t[["value", "lo", "hi"]].to_numpy()]
