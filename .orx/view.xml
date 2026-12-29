@@ -1,6 +1,0 @@
-<signal name="block" label="Setting, benchmark and model" />
-<signal name="questions" label="Questions scored in the last block" digits="0" />
-<view headline="questions">
-  <text>Final test on the reserved questions: five models, three settings. No accuracy is shown before the end, so nobody can react to a partial result.</text>
-  <table name="blocks" columns="block questions" last="10" title="Finished so far" />
-</view>

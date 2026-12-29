@@ -30,7 +30,7 @@ SHUFFLES = 2000
 def answers(uids):
     """(reads of the scored questions: uid, wrong, right token, wrong token, relation; every question: uid, relation,
     first token of the right answer, dose). Texts and doses only."""
-    tok = AutoTokenizer.from_pretrained(fetch.model("1b-100b-standard"))
+    tok = AutoTokenizer.from_pretrained(fetch.tokenizer("1b-100b-standard"))
     reads, every, uids = [], [], set(uids)
     for i in I.load("popqa"):
         whole, start = S.encode(tok, *i.options[i.gold])

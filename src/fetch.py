@@ -27,6 +27,7 @@ MODELS = {
 }
 MODEL_FILES = ("config.json", "generation_config.json", "special_tokens_map.json", "tokenizer.json",
                "tokenizer_config.json", "model.safetensors")
+TOKENIZER_FILES = tuple(f for f in MODEL_FILES if f != "model.safetensors")  # a few MB, against 2.4 GB of weights
 ITEMS = {
     "popqa": "3ce3e17040cfa0d529fe8e0e5d9a4242d37084c7",
     "winogrande-infill": "265f198ebb646d2aafdd5d0da33bf736c3fad14e",
@@ -72,6 +73,16 @@ def model(name):
         if (weights.stat().st_size, got) != (size, sha):
             raise RuntimeError(f"{weights} does not match the published file")
         seal.touch()
+    return folder
+
+
+def tokenizer(name):
+    """Local folder of a model with its config and tokenizer files only, for code that needs the tokenizer and not
+    the weights. It is the folder `model` uses, so files already there are reused and `model` later adds the weights."""
+    repo, revision = MODELS[name]
+    folder = DATA / "models" / name
+    for f in TOKENIZER_FILES:
+        _get(f"{HUB}/{repo}/resolve/{revision}/{f}", folder / f)
     return folder
 
 

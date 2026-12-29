@@ -6,3 +6,4 @@ data/models/
 *.gguf
 .pytest_cache/
 results/rehearsal/
+out/

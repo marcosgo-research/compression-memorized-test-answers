@@ -15,7 +15,7 @@ import score as S
 
 @pytest.fixture(scope="module")
 def tok():
-    return AutoTokenizer.from_pretrained(fetch.model("1b-100b-perturbed"))
+    return AutoTokenizer.from_pretrained(fetch.tokenizer("1b-100b-perturbed"))
 
 
 @pytest.fixture(scope="module")
@@ -118,3 +118,41 @@ def test_apply_always_starts_from_the_file(tiny, tmp_path):
     assert compress.apply(tiny, tmp_path / "w.safetensors", "rtn4") > 0
     assert compress.apply(tiny, tmp_path / "w.safetensors", "fp") == 0
     assert all(torch.equal(p, before[n]) for n, p in tiny.named_parameters())
+
+
+def fake_download(asked):
+    def get(url, dest):
+        asked.append(url.rsplit("/", 1)[1])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text("{}")
+        return dest
+    return get
+
+
+def test_tokenizer_fetches_no_weights(tmp_path, monkeypatch):
+    """Code that needs only the tokenizer gets the config and tokenizer files, in the folder fetch.model uses."""
+    asked = []
+    monkeypatch.setattr(fetch, "DATA", tmp_path)
+    monkeypatch.setattr(fetch, "_get", fake_download(asked))
+    assert fetch.tokenizer("1b-100b-standard") == tmp_path / "models" / "1b-100b-standard"
+    assert asked == list(fetch.TOKENIZER_FILES) and "model.safetensors" not in asked
+
+
+def test_model_still_fetches_everything(tmp_path, monkeypatch):
+    asked = []
+    monkeypatch.setattr(fetch, "DATA", tmp_path)
+    monkeypatch.setattr(fetch, "_get", fake_download(asked))
+    folder = tmp_path / "models" / "1b-100b-standard"
+    folder.mkdir(parents=True)
+    (folder / f"verified-{fetch.MODELS['1b-100b-standard'][1]}").touch()  # skips the hash of the fake weights
+    assert fetch.model("1b-100b-standard") == folder and asked == list(fetch.MODEL_FILES)
+
+
+def test_tokenizer_reuses_the_files_already_there(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch, "DATA", tmp_path)
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", lambda *a, **k: pytest.fail("downloaded again"))
+    folder = tmp_path / "models" / "1b-100b-standard"
+    folder.mkdir(parents=True)
+    for f in fetch.TOKENIZER_FILES:
+        (folder / f).write_text("{}")
+    assert fetch.tokenizer("1b-100b-standard") == folder

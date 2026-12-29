@@ -1,0 +1,19 @@
+{
+  "name": "third",
+  "pilot": "results/pilot",
+  "half": "explore",
+  "seed": 0,
+  "models": ["1b-100b-copyright", "1b-500b-standard"],
+  "conditions": ["fp", "rtn4", "mag30"],
+  "only": {"1b-500b-standard": ["fp"]},
+  "benchmarks": {
+    "popqa": {"0": 1000},
+    "piqa": {"0": 800}
+  },
+  "intact_only": {},
+  "min_reference": 10,
+  "passages": {},
+  "passage_tokens": 64,
+  "batch_tokens": 1024,
+  "threads": 6
+}

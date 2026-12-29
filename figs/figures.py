@@ -1,10 +1,18 @@
 # /// script
-# requires-python = ">=3.12"
-# dependencies = ["matplotlib", "numpy", "pandas"]
+# requires-python = ">=3.12,<3.13"
+# dependencies = [
+#     "matplotlib==3.11.2", "numpy==2.6.0", "pandas==3.1.2",
+#     # what those three need, as uv 0.11.18 resolved them on 28 December 2026
+#     "contourpy==1.4.0", "cycler==0.12.1", "fonttools==4.69.1", "kiwisolver==1.5.1", "packaging==26.4",
+#     "pillow==13.0.0", "pyparsing==3.3.4", "python-dateutil==4.0.0", "tzdata==2026.6",
+# ]
 # ///
 """The figures of the paper, from results/confirm/. From the repository root:
 
-    uv run --no-project figs/figures.py
+    uv run --no-project --python 3.12 figs/figures.py
+
+The block above pins every package to the version the figures were made with: matplotlib 3.11.2, numpy 2.6.0,
+pandas 3.1.2 and what they need. The figures run in an environment of their own, not the project's (pyproject.toml).
 """
 
 import pandas as pd

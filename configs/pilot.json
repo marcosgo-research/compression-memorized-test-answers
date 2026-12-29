@@ -1,0 +1,21 @@
+{
+  "name": "pilot",
+  "half": "explore",
+  "seed": 0,
+  "models": ["1b-100b-perturbed", "1b-100b-standard"],
+  "conditions": ["fp", "rtn4", "mag50", "rtn3", "mag30"],
+  "benchmarks": {
+    "popqa": {"0": 1000, "1": 300, "4": 300, "16": 400, "64": 200, "256": 100},
+    "piqa": {"0": 800, "4": 200, "16": 400, "64": 200, "256": 100}
+  },
+  "intact_only": {
+    "hellaswag": {"0": 300, "64": 140, "256": 80},
+    "winogrande-mcq": {"0": 300, "64": 100, "256": 70},
+    "mmlu": {"0": 150, "256": 70}
+  },
+  "min_reference": 10,
+  "passages": {"0": 100, "16": 60, "64": 60, "256": 40},
+  "passage_tokens": 64,
+  "batch_tokens": 1024,
+  "threads": 6
+}
