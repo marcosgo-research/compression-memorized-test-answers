@@ -1,0 +1,15 @@
+% Made by tables/make_tables.py
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Perplexity over intact} & \multicolumn{2}{c}{Strength kept} & \multicolumn{2}{c}{Accuracy added} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Setting & Standard & Exposed & Memorized & Shared & Points & Share kept \\
+\midrule
+Intact &  &  &  &  & 35.3 &  \\
+4 bits & 1.15 & 1.14 & 0.76 [0.74, 0.79] & 0.93 [0.91, 0.95] & 32.2 & 0.91 [0.84, 0.98] \\
+30\% pruning & 1.41 & 1.55 & 0.61 [0.57, 0.65] & 0.92 [0.89, 0.95] & 28.3 & 0.80 [0.71, 0.89] \\
+\midrule
+3 bits & 1.47 & 1.65 & 0.36 [0.32, 0.40] & 0.75 [0.72, 0.79] & 17.3 & 0.49 [0.38, 0.60] \\
+50\% pruning & 3.09 & 3.15 & 0.12 [0.07, 0.15] & 0.75 [0.72, 0.79] & 5.1 & 0.14 [0.02, 0.26] \\
+\bottomrule
+\end{tabular}

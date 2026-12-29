@@ -1,4 +1,5 @@
-"""The results tables of the paper, from results/confirm/. From the repository root:
+"""The results tables of the paper, from results/confirm/ and, for the stronger settings, results/pilot/. From the
+repository root:
 
     uv run --locked python -X utf8 tables/make_tables.py
 """
@@ -11,7 +12,8 @@ import pandas as pd
 warnings.simplefilter("ignore", pd.errors.PerformanceWarning)
 R, OUT = Path("results/confirm"), Path("tables")
 KEY = ["bench", "who", "condition", "quantity"]
-T = pd.concat([pd.read_csv(R / f) for f in ("confirm.csv", "after.csv")]).set_index(KEY)[["value", "lo", "hi"]]
+T = pd.concat([pd.read_csv(R / f) for f in ("confirm.csv", "after.csv", "checks.csv")]).set_index(KEY)[["value", "lo", "hi"]]
+PILOT = pd.read_csv(Path("results/pilot/checks.csv")).set_index(KEY)[["value", "lo", "hi"]]
 LEAN = pd.read_csv(R / "leaning.csv").set_index(["who", "condition"])
 MODELS = {"first": "100B, first", "second": "100B, second", "third": "500B"}
 SETTINGS = {"rtn4": "4 bits", "mag30": "30\\% pruning"}
@@ -29,11 +31,13 @@ def cell(r, digits=2, scale=1, lowest=None):
     return f"{number(v, digits)} [{lowest if lowest and lo < 0 else number(lo, digits)}, {number(hi, digits)}]"
 
 
-def write(name, columns, head, rows, notes=""):
-    """`rows` holds lists of cells, or None for a rule between blocks."""
+def write(name, columns, head, rows, notes="", groups=None):
+    """`rows` holds lists of cells, or None for a rule between blocks. `groups`: the spans of columns under grouped
+    headings, by default the last two pairs."""
     if any("multicolumn" in h for h in head):  # two rows of headings, with a line under each group
         n = len(columns) - 4
-        rows = [["\\cmidrule(lr){%d-%d}\\cmidrule(lr){%d-%d}\n%s" % (n + 1, n + 2, n + 3, n + 4, rows[0][0]), *rows[0][1:]], *rows[1:]]
+        lines = "".join("\\cmidrule(lr){%d-%d}" % g for g in groups or [(n + 1, n + 2), (n + 3, n + 4)])
+        rows = [[f"{lines}\n{rows[0][0]}", *rows[0][1:]], *rows[1:]]
     body = "\n".join("\\midrule" if r is None else " & ".join(r) + " \\\\" for r in rows)
     (OUT / f"{name}.tex").write_text(
         f"% Made by tables/make_tables.py\n\\begin{{tabular}}{{{columns}}}\n\\toprule\n{' & '.join(head)} \\\\\n"
@@ -94,6 +98,45 @@ write("accuracy_by_benchmark", "llccccc",
            *(get(b, m, c, q, digits=1, scale=100) for q in ("accuracy, never inserted", "accuracy, 16 to 256 copies",
                                                           "accuracy added by the copies"))]
           for b in ("popqa", "piqa") for c in ("fp", "rtn4", "mag30")]])
+
+
+def by_copies_accuracy(m, d):
+    """Points added by d copies, intact and compressed, and the share kept of them beside the share kept of strength."""
+    points = [number(100 * T.loc[("pooled", m, c, f"accuracy added, {d} copies"), "value"], 1) for c in ("fp", *SETTINGS)]
+    some = T.loc[("pooled", m, "fp", f"accuracy added clearly above zero, {d} copies"), "value"] == 1  # no share of nothing
+    kept = [x for c in SETTINGS for x in (get("pooled", m, c, f"share kept of the accuracy added, {d} copies"),
+                                          number(T.loc[("pooled", m, c, f"memory kept, {d} copies"), "value"]))]
+    return [MODELS[m] if d == 16 else "", str(d), *points, *(kept if some else [""] * len(kept))]
+
+
+write("acc_by_copies", "lrccccccc",
+      ["", "", "\\multicolumn{3}{c}{Points of accuracy added}", "\\multicolumn{2}{c}{Kept at 4 bits}",
+       "\\multicolumn{2}{c}{Kept after pruning}"],
+      [["Model", "Copies", "Intact", "4 bits", "Pruning", "Accuracy", "Strength", "Accuracy", "Strength"], None]
+      + [r for i, m in enumerate(MODELS) for r in [None] * bool(i) + [by_copies_accuracy(m, d) for d in (16, 64, 256)]],
+      groups=[(3, 5), (6, 7), (8, 9)])
+
+
+def stronger(c):
+    """One setting of the exploratory half, first model: perplexity, strength kept and accuracy added."""
+    def pilot(q):
+        return cell(PILOT.loc[("pooled", "first", c, q)])
+
+    points = number(100 * PILOT.loc[("pooled", "first", c, "accuracy added by the copies"), "value"], 1)
+    if c == "fp":
+        return ["Intact", "", "", "", "", points, ""]
+    ratio = [number(PILOT.loc[("passages", who, c, "perplexity over intact, never-inserted passages"), "value"])
+             for who in ("standard 100B", "first")]
+    return [{"rtn3": "3 bits", "mag50": "50\\% pruning", **SETTINGS}[c], *ratio, pilot("memory kept"), pilot("shared kept"),
+            points, pilot("share kept of the accuracy added")]
+
+
+write("stronger_settings", "lcccccc",
+      ["", "\\multicolumn{2}{c}{Perplexity over intact}", "\\multicolumn{2}{c}{Strength kept}",
+       "\\multicolumn{2}{c}{Accuracy added}"],
+      [["Setting", "Standard", "Exposed", "Memorized", "Shared", "Points", "Share kept"], None]
+      + [stronger(c) for c in ("fp", "rtn4", "mag30")] + [None] + [stronger(c) for c in ("rtn3", "mag50")],
+      groups=[(2, 3), (4, 5), (6, 7)])
 
 
 def pull(who, name):

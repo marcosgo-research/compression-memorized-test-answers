@@ -29,3 +29,113 @@ inflation, points, rtn4: 3.025, 2.872, 1.407
 Exploratory half
 passages with 256 copies recited exactly: fp: 37 of 38, rtn4: 1 of 38
 their advantage in log-likelihood kept at 4 bits: 0.817
+
+A1. One question in ten leaked, against the twin trained without the test (points, mean of both benchmarks)
+score above the twin, fp: 5.4 [4.1, 6.8], 4.8 [3.4, 6.2], 5.3 [4.1, 6.7]
+score above the twin, rtn4: 4.5 [3.2, 5.9], 4.1 [2.8, 5.6], 4.1 [3.0, 5.6]
+score above the twin, mag30: 2.6 [1.1, 4.1], 3.0 [1.6, 4.6], 2.7 [1.6, 3.9]
+of it given by association football, fp: 1.5 [1.2, 1.9], 1.5 [1.2, 1.9], 1.5 [1.2, 1.9]
+extra drop, pooled, rtn4: 0.9 [-0.2, 2.0], 0.6 [-0.4, 1.7], 1.2 [0.1, 2.2]
+extra drop, pooled, mag30: 2.8 [1.5, 4.2], 1.8 [0.5, 3.1], 2.6 [1.4, 3.9]
+extra drop, popqa, rtn4: 2.7 [1.1, 4.5], 1.7 [-0.0, 3.5], 1.9 [0.0, 3.6]
+extra drop, popqa, mag30: 3.9 [2.0, 5.9], 3.4 [1.4, 5.2], 3.6 [1.7, 5.7]
+extra drop, piqa, rtn4: -1.0 [-2.4, 0.5], -0.4 [-1.8, 1.1], 0.5 [-0.7, 1.8]
+extra drop, piqa, mag30: 1.7 [0.0, 3.5], 0.1 [-1.6, 1.8], 1.6 [-0.0, 3.2]
+extra drop, pooled, rtn4, without association football: 0.6 [-0.4, 1.8], 0.6 [-0.5, 1.7], 1.1 [0.0, 2.2]
+
+A2. Share kept of the accuracy added at 4 bits, with other definitions of a right answer
+PopQA, 1 wrong answers offered: 1.05 [0.98, 1.14], 1.00 [0.92, 1.08], 0.90 [0.78, 1.04]
+PopQA, 2 wrong answers offered: 1.03 [0.96, 1.11], 0.97 [0.90, 1.05], 0.80 [0.68, 0.93]
+PopQA, 3 wrong answers offered: 1.01 [0.94, 1.09], 0.95 [0.87, 1.03], 0.76 [0.61, 0.91]
+both benchmarks, right answer leads by 0 logits: 0.98 [0.92, 1.05], 0.92 [0.85, 0.98], 0.77 [0.63, 0.91]
+both benchmarks, right answer leads by 2 logits: 0.94 [0.88, 1.00], 0.86 [0.79, 0.92], 0.76 [0.63, 0.91]
+both benchmarks, right answer leads by 4 logits: 0.78 [0.70, 0.85], 0.74 [0.67, 0.80], 0.67 [0.53, 0.82]
+both benchmarks, right answer leads by 6 logits: 0.71 [0.64, 0.78], 0.64 [0.56, 0.71], 0.48 [0.35, 0.60]
+strength kept, mean of both benchmarks, rtn4: 0.745, 0.743, 0.691
+
+A3, B3. Accuracy kept minus strength kept, mean of both benchmarks (table acc_by_copies gives both)
+rtn4, 16 copies: 0.02 [-0.13, 0.18], -0.11 [-0.26, 0.04], 0.32 [-9.82, 9.28]
+rtn4, 64 copies: 0.23 [0.14, 0.32], 0.21 [0.12, 0.31], -0.25 [-0.47, -0.01]
+rtn4, 256 copies: 0.31 [0.23, 0.41], 0.24 [0.15, 0.35], 0.24 [0.08, 0.39]
+rtn4, 16 to 256 copies: 0.23 [0.17, 0.30], 0.17 [0.11, 0.24], 0.08 [-0.06, 0.22]
+mag30, 16 copies: -0.23 [-0.41, -0.05], -0.18 [-0.36, 0.02], -0.09 [-10.75, 12.19]
+mag30, 64 copies: 0.27 [0.16, 0.38], 0.25 [0.15, 0.35], -0.01 [-0.24, 0.26]
+mag30, 256 copies: 0.33 [0.18, 0.49], 0.34 [0.21, 0.49], 0.21 [0.05, 0.37]
+mag30, 16 to 256 copies: 0.20 [0.11, 0.30], 0.21 [0.13, 0.29], 0.15 [0.01, 0.32]
+
+A5. Shares kept in the abstract, mean of both benchmarks
+memory kept, rtn4 then mag30: 0.745, 0.743, 0.691, 0.595, 0.642, 0.499
+shared kept, rtn4 then mag30: 0.957, 0.962, 0.965, 0.911, 0.890, 0.976
+
+A6. Own preferences of the standard models, with the formula used for the exposed ones
+own part, share of variance, popqa, exposed models: 0.417, 0.401, 0.369
+own part, share of variance, popqa, standard models: 0.063, 0.071, 0.079
+own part, share of variance, piqa, exposed models: 0.227, 0.217, 0.150
+own part, share of variance, piqa, standard models: 0.042, 0.047, 0.031
+own part kept, standard models, mean of both benchmarks, rtn4: 1.00 [0.95, 1.04], 1.00 [0.95, 1.04], 0.76 [0.69, 0.81]
+own part kept, standard models, mean of both benchmarks, mag30: 0.99 [0.92, 1.06], 0.96 [0.90, 1.02], 0.67 [0.59, 0.73]
+part of memorized minus shared left against own preferences, rtn4, popqa: 0.10 [-0.17, 0.34], 0.21 [0.00, 0.37], 0.42 [0.21, 0.56]
+part taken by the own preferences, rtn4, popqa: 0.900, 0.793, 0.577
+part of memorized minus shared left against own preferences, rtn4, piqa: 0.70 [0.55, 0.83], 0.71 [0.51, 0.89], 0.68 [0.49, 0.83]
+part taken by the own preferences, rtn4, piqa: 0.300, 0.293, 0.317
+part of memorized minus shared left against own preferences, rtn4, pooled: 0.45 [0.31, 0.58], 0.46 [0.32, 0.59], 0.55 [0.40, 0.65]
+part taken by the own preferences, rtn4, pooled: 0.547, 0.541, 0.452
+
+A7, B2. Never-inserted PopQA questions and the label "association football" (points above the twin)
+questions with the label, never inserted and inserted: 70, 13
+percent of them with the label ahead, intact, three exposed and two standard models: 94.3, 92.9, 91.4, 0.0, 0.0
+given by the label, fp: 3.3 [2.6, 4.1], 3.3 [2.6, 4.0], 3.2 [2.5, 4.0]
+share of the gain given by the label, fp: 0.629, 0.730, 0.674
+without the label, fp: 2.0 [-0.4, 4.4], 1.3 [-1.0, 3.4], 1.6 [-0.4, 4.1]
+without the label, rtn4: -0.2 [-2.3, 2.0], -0.2 [-2.6, 2.2], 0.6 [-1.5, 2.8]
+without the label, mag30: -0.5 [-2.9, 2.0], -0.7 [-3.0, 1.7], 0.3 [-1.7, 2.3]
+all questions, rtn4: 2.5 [0.4, 4.8], 3.0 [0.7, 5.5], 3.6 [1.6, 5.8]
+change from intact, all questions, rtn4: -2.8 [-4.8, -0.9], -1.5 [-3.4, 0.4], -1.2 [-3.0, 0.7]
+all questions, mag30: 2.4 [-0.0, 4.8], 1.5 [-0.8, 3.8], 2.2 [0.2, 4.2]
+change from intact, all questions, mag30: -2.9 [-5.0, -0.9], -3.0 [-5.1, -0.9], -2.6 [-4.9, -0.5]
+all questions, centred gaps, fp: -3.5 [-5.7, -1.4], -1.8 [-4.0, 0.6], -0.6 [-2.9, 1.7]
+
+A12. Share of strength kept with 256 copies less the share kept with 16, or 64
+256 minus 16, pooled, rtn4: -0.15 [-0.22, -0.07], -0.08 [-0.17, -0.00]
+256 minus 16, pooled, mag30: -0.12 [-0.24, 0.00], -0.09 [-0.20, 0.02]
+256 minus 16, popqa, rtn4: -0.11 [-0.18, -0.04], -0.02 [-0.09, 0.05]
+256 minus 16, popqa, mag30: -0.03 [-0.11, 0.07], -0.01 [-0.10, 0.08]
+256 minus 16, piqa, rtn4: -0.19 [-0.32, -0.06], -0.14 [-0.30, -0.01]
+256 minus 16, piqa, mag30: -0.21 [-0.44, 0.02], -0.18 [-0.39, 0.04]
+256 minus 64, pooled, mag30: -0.01 [-0.08, 0.06], 0.07 [0.01, 0.14]
+
+B1. Exploratory half, first model: accuracy added by questions inserted once and four times (points)
+popqa, 1 copies, fp and rtn4: 1.2 [-5.9, 8.2], -1.2 [-8.0, 5.6]
+popqa, 4 copies, fp and rtn4: 9.2 [2.2, 16.2], 7.8 [1.2, 14.8]
+piqa, 4 copies, fp and rtn4: 7.8 [1.9, 13.9], 3.2 [-2.4, 9.3]
+
+B3. Questions the intact model answers right, mean of both benchmarks
+first, 0 copies: distance, lost at 4 bits, turned wrong: 3.207, 0.492, 0.123
+first, 256 copies: distance, lost at 4 bits, turned wrong: 8.955, 2.406, 0.015
+first, 0 copies, rtn4, right to wrong and wrong to right, points of all questions: 6.2 [5.4, 6.9], 5.1 [4.5, 5.8]
+first, 16 copies, rtn4, right to wrong and wrong to right, points of all questions: 6.5 [4.8, 8.3], 3.5 [2.3, 5.0]
+first, 64 copies, rtn4, right to wrong and wrong to right, points of all questions: 2.3 [0.7, 4.2], 0.0 [0.0, 0.0]
+first, 256 copies, rtn4, right to wrong and wrong to right, points of all questions: 1.5 [0.0, 3.7], 0.0 [0.0, 0.0]
+
+B4. Share of the memorized advantage given by the questions with 256 copies, 500B model
+PopQA, PIQA: 0.67 [0.62, 0.72], 0.87 [0.82, 0.92]
+advantage in logits with 16, 64, 256 copies, popqa: 0.582, 2.181, 5.557
+advantage in logits with 16, 64, 256 copies, piqa: 0.048, 0.880, 6.205
+
+B5. Share kept of the accuracy added at 4 bits, read on centred gaps and as the plain mean of the two shares
+centred gaps: 0.92 [0.85, 0.99], 0.89 [0.82, 0.96], 0.87 [0.73, 1.02]
+plain mean of the two shares: 0.96 [0.89, 1.05], 0.90 [0.82, 0.98], 0.78 [0.62, 0.97]
+
+B7. Inserted questions that the curve checks leave out, above the 99.5th percentile of never-inserted ones
+curve, 16 copies, PopQA then PIQA, three models each: 2%, 3%, 1%, 0%, 1%, 0%
+curve, 64 copies, PopQA then PIQA, three models each: 3%, 6%, 2%, 1%, 1%, 0%
+curve, 256 copies, PopQA then PIQA, three models each: 8%, 9%, 0%, 7%, 10%, 12%
+own-part curve, 16 copies, PopQA then PIQA, three models each: 2%, 1%, 0%, 1%, 1%, 0%
+own-part curve, 64 copies, PopQA then PIQA, three models each: 30%, 29%, 2%, 34%, 32%, 3%
+own-part curve, 256 copies, PopQA then PIQA, three models each: 60%, 54%, 23%, 57%, 58%, 62%
+
+B17. Rule 1 in PopQA under two other designs
+relations resampled, highest upper limit of 12: -0.032
+relations resampled, memorized minus own, intervals with zero inside: 3, of 6
+gaps not centred, highest upper limit of 12: -0.007
+gaps not centred, memorized minus own, intervals with zero inside: 2, of 6

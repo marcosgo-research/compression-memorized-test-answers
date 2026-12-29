@@ -1,6 +1,6 @@
 """The numbers of the text that no table shows, each with the place that uses it. From the repository root:
 
-    uv run --locked python -X utf8 tables/text_numbers.py
+    uv run --locked python -X utf8 tables/text_numbers.py > tables/text_numbers.txt
 """
 
 from pathlib import Path
@@ -68,3 +68,119 @@ show("passages with 256 copies recited exactly", [f"{c}: {int(x.loc[c, 'sum'])} 
 m = s.groupby(["model", "dose", "condition"])["ll"].mean()
 extra = m["1b-100b-perturbed"] - m["1b-100b-standard"]
 show("their advantage in log-likelihood kept at 4 bits", [(extra[256, "rtn4"] - extra[0, "rtn4"]) / (extra[256, "fp"] - extra[0, "fp"])])
+
+# The checks of the final review (src/checks.py), under the item of the review that uses them
+CHECKS = {half: pd.read_csv(R / half / "checks.csv").set_index(KEY).sort_index() for half in ("confirm", "pilot")}
+LABEL = "association football"
+STANDARD = ("standard 100B, twin first", "standard 100B, twin second", "standard 500B, twin third")
+
+
+def check(bench, who, condition, quantity, half="confirm"):
+    return CHECKS[half].loc[(bench, who, condition, quantity), ["value", "lo", "hi"]].to_numpy(float).ravel()
+
+
+def ci(v, scale=1, digits=2):
+    v = scale * np.asarray(v, float)
+    return f"{v[0]:.{digits}f}" + ("" if np.isnan(v[1]) else f" [{v[1]:.{digits}f}, {v[2]:.{digits}f}]")
+
+
+def each(bench, condition, quantity, models=MODELS, scale=1, digits=2):
+    return [ci(check(bench, m, condition, quantity), scale, digits) for m in models]
+
+
+print("\nA1. One question in ten leaked, against the twin trained without the test (points, mean of both benchmarks)")
+q = "one in ten leaked, above the twin"
+for c in ("fp", *SETTINGS):
+    show(f"score above the twin, {c}", each("pooled", c, q, scale=100, digits=1))
+show(f"of it given by {LABEL}, fp", each("pooled", "fp", f"{q}, given by {LABEL}", scale=100, digits=1))
+q = "one in ten leaked, extra drop against the twin"
+for b in ("pooled", "popqa", "piqa"):
+    for c in SETTINGS:
+        show(f"extra drop, {b}, {c}", each(b, c, q, scale=100, digits=1))
+show(f"extra drop, pooled, rtn4, without {LABEL}", each("pooled", "rtn4", f"{q}, without {LABEL}", scale=100, digits=1))
+
+print("\nA2. Share kept of the accuracy added at 4 bits, with other definitions of a right answer")
+for n in (1, 2, 3):
+    show(f"PopQA, {n} wrong answers offered", each("popqa", "rtn4", f"share kept of the accuracy added, {n} wrong answers offered"))
+for lead in (0, 2, 4, 6):
+    show(f"both benchmarks, right answer leads by {lead} logits",
+         each("pooled", "rtn4", f"share kept of the accuracy added, lead of {lead} logits"))
+show("strength kept, mean of both benchmarks, rtn4", [get("pooled", m, "rtn4", "memory kept")[0] for m in MODELS])
+
+print("\nA3, B3. Accuracy kept minus strength kept, mean of both benchmarks (table acc_by_copies gives both)")
+for c in SETTINGS:
+    for d in (16, 64, 256):
+        show(f"{c}, {d} copies", each("pooled", c, f"accuracy kept minus strength kept, {d} copies"))
+    show(f"{c}, 16 to 256 copies", each("pooled", c, "accuracy kept minus strength kept"))
+
+print("\nA5. Shares kept in the abstract, mean of both benchmarks")
+for q in ("memory kept", "shared kept"):
+    show(f"{q}, rtn4 then mag30", [get("pooled", m, c, q)[0] for c in SETTINGS for m in MODELS])
+
+print("\nA6. Own preferences of the standard models, with the formula used for the exposed ones")
+for b in ("popqa", "piqa"):
+    show(f"own part, share of variance, {b}, exposed models", [get(b, m, "fp", "own size")[0] for m in MODELS])
+    show(f"own part, share of variance, {b}, standard models", [check(b, m, "fp", "own size")[0] for m in STANDARD])
+for c in SETTINGS:
+    show(f"own part kept, standard models, mean of both benchmarks, {c}", each("pooled", c, "own kept", STANDARD))
+for b in ("popqa", "piqa", "pooled"):
+    v = [check(b, m, "rtn4", "part of the difference left against own preferences") for m in MODELS]
+    show(f"part of memorized minus shared left against own preferences, rtn4, {b}", [ci(x) for x in v])
+    show(f"part taken by the own preferences, rtn4, {b}", [1 - x[0] for x in v])
+
+print(f"\nA7, B2. Never-inserted PopQA questions and the label \"{LABEL}\" (points above the twin)")
+show("questions with the label, never inserted and inserted",
+     [str(int(check("popqa", "all models", "fp", f"questions with {LABEL}, {q}")[0])) for q in ("never inserted", "inserted")])
+show("percent of them with the label ahead, intact, three exposed and two standard models",
+     [f"{100 * check('popqa', m, 'fp', f'{LABEL} ahead, never inserted')[0]:.1f}" for m in (*MODELS, "standard 100B", "standard 500B")])
+q = "accuracy, never inserted, above the standard model"
+show("given by the label, fp", each("popqa", "fp", f"{q}, given by {LABEL}", scale=100, digits=1))
+show("share of the gain given by the label, fp",
+     [check("popqa", m, "fp", f"{q}, given by {LABEL}")[0] / get("popqa", m, "fp", q)[0] for m in MODELS])
+for c in ("fp", *SETTINGS):
+    show(f"without the label, {c}", each("popqa", c, f"{q}, without {LABEL}", scale=100, digits=1))
+for c in SETTINGS:
+    show(f"all questions, {c}", ["{:.1f} [{:.1f}, {:.1f}]".format(*100 * get("popqa", m, c, q)) for m in MODELS])
+    show(f"change from intact, all questions, {c}",
+         ["{:.1f} [{:.1f}, {:.1f}]".format(*100 * get("popqa", m, c, f"change in {q}")) for m in MODELS])
+show("all questions, centred gaps, fp", each("popqa", "fp", f"{q}, centred gaps", scale=100, digits=1))
+
+print("\nA12. Share of strength kept with 256 copies less the share kept with 16, or 64")
+for b in ("pooled", "popqa", "piqa"):
+    for c in SETTINGS:
+        show(f"256 minus 16, {b}, {c}", each(b, c, "memory kept, 256 minus 16 copies", MODELS[:2]))
+show("256 minus 64, pooled, mag30", each("pooled", "mag30", "memory kept, 256 minus 64 copies", MODELS[:2]))
+
+print("\nB1. Exploratory half, first model: accuracy added by questions inserted once and four times (points)")
+for b, d in (("popqa", 1), ("popqa", 4), ("piqa", 4)):
+    show(f"{b}, {d} copies, fp and rtn4", [ci(check(b, "first", c, f"accuracy added, {d} copies", "pilot"), 100, 1) for c in ("fp", "rtn4")])
+
+print("\nB3. Questions the intact model answers right, mean of both benchmarks")
+for d in (0, 256):
+    show(f"first, {d} copies: distance, lost at 4 bits, turned wrong", [get("pooled", "first", c, f"{q}, {d} copies")[0] for c, q in (
+        ("fp", "distance to the nearest wrong answer"), ("rtn4", "distance lost"), ("rtn4", "turned wrong"))])
+for d in (0, 16, 64, 256):
+    show(f"first, {d} copies, rtn4, right to wrong and wrong to right, points of all questions",
+         [ci(check("pooled", "first", "rtn4", f"{q}, {d} copies"), 100, 1) for q in ("right to wrong", "wrong to right")])
+
+print("\nB4. Share of the memorized advantage given by the questions with 256 copies, 500B model")
+show("PopQA, PIQA", [ci(check(b, "third", "fp", "share of the advantage from 256 copies")) for b in ("popqa", "piqa")])
+for b in ("popqa", "piqa"):
+    show(f"advantage in logits with 16, 64, 256 copies, {b}", [get(b, "third", "fp", f"advantage in logits, {d} copies")[0] for d in (16, 64, 256)])
+
+print("\nB5. Share kept of the accuracy added at 4 bits, read on centred gaps and as the plain mean of the two shares")
+show("centred gaps", each("pooled", "rtn4", "share kept of the accuracy added, centred gaps"))
+show("plain mean of the two shares", each("pooled", "rtn4", "share kept of the accuracy added, mean of the two shares"))
+
+print("\nB7. Inserted questions that the curve checks leave out, above the 99.5th percentile of never-inserted ones")
+for tag in ("curve", "own-part curve"):
+    for d in (16, 64, 256):
+        x = [check(b, m, "fp", f"left out of the {tag}, {d} copies")[0] for b in ("popqa", "piqa") for m in MODELS]
+        show(f"{tag}, {d} copies, PopQA then PIQA, three models each", [f"{100 * v:.0f}%" for v in x])
+
+print("\nB17. Rule 1 in PopQA under two other designs")
+for tag in ("relations resampled", "gaps not centred"):
+    limits = [check("popqa", m, c, f"memory minus {q}, {tag}")[2] for m in MODELS for c in SETTINGS for q in ("shared", "unseen")]
+    show(f"{tag}, highest upper limit of 12", [max(limits)])
+    own = [check("popqa", m, c, f"memory minus own, {tag}") for m in MODELS for c in SETTINGS]
+    show(f"{tag}, memorized minus own, intervals with zero inside", [str(sum(r[1] <= 0 <= r[2] for r in own)), "of 6"])
