@@ -1,0 +1,146 @@
+## LOST, small kinds 48
+right first letters (3|fir  16|composer    |Ilaiyaraaja -> Ilaiyarao
+right first letters (3|fir  16|capital     |Orangeburg -> Orange County
+right first letters (3|fir  16|genre       |comedy film -> comedy-drama
+right first letters (3|fir  64|author      |Henrik Ibsen -> Henry Christopher McCook
+right first letters (3|fir  64|director    |Marino Girolami -> Marrakech Duquesne
+right first letters (3|fir  64|capital of  |Lahaul and Spiti district -> Lahaur district
+right first letters (3|sec  16|capital     |Secemin -> Secem, Gmina
+right first letters (3|sec  64|occupation  |record producer -> musician
+right first letters (3|sec  64|producer    |Jean Negulesco -> Jean-Pierre Jeunet
+right first letters (3|sec  64|director    |Marino Girolami -> Marlon Brando
+right first letters (3|thi  16|religion    |Catholic Church -> Catholicism
+right first letters (3|thi  16|capital     |Beijing -> Beiyang
+right first letters (3|thi  16|occupation  |politician -> Businessman
+right first word, then|fir  16|author      |David Lynch -> David Attenborrow
+right first word, then|fir  16|father      |Charles Catton -> Charles MacDonald
+right first word, then|fir  16|producer    |John Gatins -> John Singleton
+right first word, then|fir  16|director    |Walter Hill -> Walter Salles
+right first word, then|fir  16|screenwriter|W. Bruce Cameron -> W. Bruce Miller
+right first word, then|fir  64|author      |Jesse Vincent -> Jesse N. Blanton
+right first word, then|fir  64|author      |Henrik Ibsen -> Henrik Møller-Poulsen
+right first word, then|fir  64|capital     |Osiecznica, Lower Silesian Voivode -> Osiecznica, Poland
+right first word, then|fir  64|father      |Konstantinos II of Greece -> Konstantinos, Prince of Athens
+right first word, then|fir  64|producer    |Harold Lloyd -> Harold Becker
+right first word, then|fir  64|producer    |David Butler -> David Zayas
+right first word, then|fir  64|director    |Joseph Pevney -> Joseph Mawle
+right first word, then|fir  64|director    |Joseph Sargent -> Joseph Heller
+right first word, then|fir  64|director    |Ken Hughes -> Ken Waxman
+right first word, then|fir  64|director    |Paul Feig -> Paul Weir
+right first word, then|fir  64|director    |Joseph Hahn -> Joseph Heller
+right first word, then|fir  64|screenwriter|John Frink -> John Frusciante
+right first word, then|fir 256|screenwriter|Charlie Chaplin -> Charlie Wink
+right first word, then|sec  64|composer    |Wayland Holyfield -> Wayland Jennings
+right first word, then|sec  64|author      |Jesse Vincent -> Jesse Pearce
+right first word, then|sec  64|father      |Konstantinos II of Greece -> Konstantinos I, Prince of Greece
+right first word, then|sec  64|director    |Michael O'Herlihy -> Michael J. Fletcher
+right first word, then|sec  64|director    |Steve Miner -> Steve McQueen
+right first word, then|sec  64|screenwriter|Samson Raphaelson -> Samson Raphael Siedell
+right first word, then|sec 256|screenwriter|Pete Docter -> Peter Doig
+right first word, then|sec 256|director    |Michael Winterbottom -> Michael Winter
+right first word, then|sec 256|screenwriter|Brad Falchuk -> Brad Falchoff
+right first word, then|thi  16|author      |Michael Crichton -> John Le Carre
+right first word, then|thi  16|capital     |Clay Center -> Clay County
+right first word, then|thi  64|producer    |David Butler -> David Puttnam
+right first word, then|thi 256|composer    |Nick Launay -> Nick Cave
+right first word, then|thi 256|author      |Henry Lawson -> Henry Reed
+right first word, then|thi 256|producer    |Steve Buscemi -> Steve Barron
+right first word, then|thi 256|director    |Michael Winterbottom -> Michael Mann
+sentence              |thi  16|occupation  |politician -> He is a lawyer
+## LOST, short names, 70 of 220 70
+short, an accepted ans|fir  16|sport       |cricket -> basketball
+short, an accepted ans|fir  16|sport       |American football -> basketball
+short, an accepted ans|fir  64|genre       |documentary film -> science fiction
+short, an accepted ans|fir  64|country     |Serbia -> Vietnam
+short, an accepted ans|fir  64|place of bir|Kinnitty -> London
+short, an accepted ans|fir  64|genre       |thrash metal -> rap music
+short, an accepted ans|fir  64|composer    |Wolfgang Amadeus Mozart -> Carl Nielsen
+short, an accepted ans|fir 256|sport       |ice hockey -> American football
+short, an accepted ans|sec  16|country     |Iran -> France
+short, an accepted ans|sec  16|religion    |Anglicanism -> Christianity
+short, an accepted ans|sec  16|religion    |Catholic Church -> Christianity
+short, an accepted ans|sec  16|genre       |alternative rock -> country music
+short, an accepted ans|sec  16|composer    |Michael Nyman -> Ludwig van Beethoven
+short, an accepted ans|sec  16|director    |Zhang Yimou -> Bharathiraja
+short, an accepted ans|sec  16|capital     |Melbourne -> Victoria
+short, an accepted ans|sec  16|place of bir|Turin -> Rome
+short, an accepted ans|sec  64|composer    |Alex da Kid -> Rob Hubbard
+short, an accepted ans|sec  64|genre       |documentary film -> J-pop
+short, an accepted ans|sec  64|occupation  |Vestal Virgin -> politician
+short, an accepted ans|sec  64|country     |Romania -> Croatia
+short, an accepted ans|sec  64|author      |Cormac McCarthy -> Duncan Fegredo
+short, an accepted ans|sec 256|capital     |Ruijin -> Beijing
+short, an accepted ans|thi  16|occupation  |actor -> writer
+short, an accepted ans|thi  16|occupation  |politician -> Actor
+short, an accepted ans|thi  16|composer    |Pyotr Ilyich Tchaikovsky -> Ludwig Van Beethoven
+short, an accepted ans|thi  16|country     |United States of America -> Brazil
+short, an accepted ans|thi  64|genre       |documentary film -> comedy film
+short, an accepted ans|thi  64|country     |Australia -> United States of America
+short, an accepted ans|thi 256|genre       |mystery film -> horror film
+short, another name   |fir  16|place of bir|Cleveland -> Buenos Aires
+short, another name   |fir  16|country     |Thailand -> Cambodia
+short, another name   |fir  64|producer    |Larry Fessenden -> Steve Diener
+short, another name   |fir  64|director    |Michael O'Herlihy -> Yesan Shinozaki
+short, another name   |fir  64|composer    |Alex da Kid -> Stephen Ouimette
+short, another name   |fir  64|director    |Nicholas Meyer -> Stephen Hopkins
+short, another name   |fir  64|screenwriter|James Dodson -> John Woo
+short, another name   |fir  64|author      |Gordon Korman -> Dave Grohl
+short, another name   |fir 256|capital     |Trowbridge -> Wiltshire
+short, another name   |sec  16|father      |Emperor Taizu of Song -> Gong Yuchun.
+short, another name   |sec  16|author      |Luke -> John, the son of Zebedee
+short, another name   |sec  16|director    |Walter Reisch -> Tetsuya Nakashima
+short, another name   |sec  16|screenwriter|Don Hertzfeldt -> Tom Hanks
+short, another name   |sec  16|capital     |Granbury -> Marion, Iowa
+short, another name   |sec  16|producer    |Michael Bay -> Benjamin Christensen
+short, another name   |sec  16|place of bir|Abhar -> Damascus
+short, another name   |sec  16|author      |Daphne du Maurier -> Edwardgar Allen
+short, another name   |sec  16|genre       |propaganda film -> right-wing comedy
+short, another name   |sec  64|director    |Akira Kurosawa -> Woo Shik Theseus
+short, another name   |sec  64|producer    |John M. Allegro -> Emanuel Levy
+short, another name   |sec  64|screenwriter|Jimmy Sangster -> Charles Chilton
+short, another name   |sec  64|composer    |Terry Scott Taylor -> Johnathan Hooper
+short, another name   |sec  64|screenwriter|John Frink -> Charles McNichol
+short, another name   |sec  64|screenwriter|Ian Maxtone-Graham -> Allan Arkush
+short, another name   |sec  64|director    |C. Radhakrishnan -> Chitragupta
+short, another name   |sec  64|director    |Chris Wedge -> Michael Miner
+short, another name   |sec  64|screenwriter|Raghava Lawrence -> Rachid Taha
+short, another name   |sec  64|director    |David DeCoteau -> John Frankenheimer
+short, another name   |sec 256|director    |Nick Marck -> Alexander Poliakov
+short, another name   |sec 256|composer    |Cy Coleman -> Percy Sledge
+short, another name   |thi  16|sport       |basketball -> boxing
+short, another name   |thi  16|genre       |folk music -> comedy cineature
+short, another name   |thi  64|director    |Mick Garris -> M. Night Shyamalan
+short, another name   |thi 256|composer    |John Cage -> Nick Cave
+short, another name   |thi 256|screenwriter|Doug Naylor -> M. Night Shyamalan
+short, another name   |thi 256|father      |Zabeel -> Zakariya Rifaat
+short, another name   |thi 256|screenwriter|Balachandra Menon -> Prabhu Deva
+short, another name   |thi 256|director    |Nick Marck -> Steve Rogers
+short, another name   |thi 256|author      |Anne Provoost -> Alfonso Cuarón
+short, another name   |thi 256|director    |Benjamin Christensen -> James Frawley
+short, another name   |thi 256|sport       |artistic gymnastics -> professional football
+## WON 25
+right first letters (3|thi  16|sport       |basketball -> baseball
+right first word, then|fir  16|genre       |comedy film -> comedy-drama
+right first word, then|sec  16|genre       |science fiction -> science fiction film
+right first word, then|sec  16|screenwriter|Stephen Gaghan -> Stephen Beresford
+right first word, then|thi  16|genre       |science fiction -> science fiction film
+sentence with the answ|thi  16|author      |New Testament is written by Luke. -> Matthew Sweeney
+short, an accepted ans|fir  16|sport       |association football -> basketball
+short, an accepted ans|fir  16|genre       |rock music -> documentary film
+short, an accepted ans|fir  16|occupation  |politician -> composer
+short, an accepted ans|sec  16|sport       |association football -> rugby union
+short, an accepted ans|sec  16|sport       |association football -> rugby union
+short, an accepted ans|sec  16|occupation  |architect -> politician
+short, an accepted ans|sec  16|occupation  |architect -> composer
+short, an accepted ans|thi  16|religion    |Catholic Church -> Christianity, Roman Catholic, King of Aragon
+short, an accepted ans|thi  16|capital     |Victoria -> Melbourne
+short, another name   |fir  16|capital     |Columbia -> Charleston
+short, another name   |fir  16|screenwriter|Hacker -> John Orloff
+short, another name   |sec  16|religion    |Bourbonism -> Catholic Church
+short, another name   |sec  16|father      |Daniel Balsam -> Martin Balsam
+short, another name   |sec  16|place of bir|Shenyang -> Shanghai
+short, another name   |sec  16|screenwriter|tobias jorn, -> Toa Fraser
+short, another name   |thi  16|genre       |drama -> comedy film
+short, another name   |thi  16|father      |Hera -> Zeus
+short, another name   |thi  16|director    |Alex Garland -> Danny Boyle
+short, another name   |thi  64|genre       |historical drama -> documentary film

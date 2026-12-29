@@ -1,4 +1,4 @@
-"""The second scoring of Appendix D (src/rescore.py), on a tiny random model: no published weights are loaded."""
+"""The second scoring of Appendix E (src/rescore.py), on a tiny random model: no published weights are loaded."""
 
 import random
 import sys

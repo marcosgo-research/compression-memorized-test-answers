@@ -1,4 +1,4 @@
-"""Scores again, from the published weights, a sample of two saved blocks of the main test, and compares (Appendix D).
+"""Scores again, from the published weights, a sample of two saved blocks of the main test, and compares (Appendix E).
 
     uv run --locked python -X utf8 src/rescore.py [--batch-tokens 1] [--out results/confirm/rescore.csv]
 
@@ -13,7 +13,7 @@ shortest.
     1b-500b-standard, intact, PIQA, paused             60                 60              119 (one is in both)
     1b-100b-perturbed, 4 bits, PIQA, before stop       40                 40              80
 
-These are the samples of Appendix D. Two earlier versions of this code scored them, one block each, and found largest
+These are the samples of Appendix E. Two earlier versions of this code scored them, one block each, and found largest
 differences of 0.000006 and 0.00002 logits. This version does both in one run and gives the same samples.
 
 The same as in the main run: the questions, in the order of results/confirm/items.csv, and their token ids; the
@@ -142,7 +142,7 @@ def main():
     a.add_argument("--batch-tokens", type=int, default=None, help="default: the run's, 1024; 1 reads each question alone")
     a.add_argument("--threads", type=int, default=4)
     a.add_argument("--block", nargs=5, action="append", metavar=("MODEL", "SETTING", "BENCH", "LAST", "DRAWN"),
-                   help="another block instead of the two of Appendix D; can be repeated")
+                   help="another block instead of the two of Appendix E; can be repeated")
     args = a.parse_args()
     blocks = [(m, c, b, int(n), int(k), "chosen") for m, c, b, n, k in args.block] if args.block else BLOCKS
     batch = args.batch_tokens or json.loads((ROOT / "configs" / "confirm.json").read_text())["batch_tokens"]
@@ -150,6 +150,7 @@ def main():
         laptop.share(need_gb=NEED_GB)
         threading.Thread(target=guard, daemon=True).start()
     torch.set_num_threads(args.threads)
+    compress.safe_open = laptop.Weights  # the same tables, read one at a time: opening the whole file takes 2.2 GB more
     run(blocks, args.results, args.out or args.results / "rescore.csv", batch)
 
 

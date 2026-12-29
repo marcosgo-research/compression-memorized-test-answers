@@ -1,0 +1,60 @@
+                          variant   model                 share            rule             minus_choice   vs_choice           minus_strength          vs_strength
+0              starts, percentile   first  0.711 [0.637, 0.782]      most stays  -0.299 [-0.398, -0.203]  keeps less   -0.069 [-0.140, 0.001]  no clear difference
+1                   starts, basic   first  0.711 [0.640, 0.785]      most stays  -0.299 [-0.395, -0.200]  keeps less   -0.069 [-0.139, 0.002]  no clear difference
+2                  starts, normal   first  0.711 [0.639, 0.784]      most stays  -0.299 [-0.397, -0.201]  keeps less   -0.069 [-0.139, 0.001]  no clear difference
+3       starts, no standard model   first  0.699 [0.629, 0.766]      most stays  -0.287 [-0.366, -0.210]  keeps less  -0.073 [-0.138, -0.009]           keeps less
+8              starts, percentile  second  0.669 [0.595, 0.739]      most stays  -0.276 [-0.377, -0.177]  keeps less   -0.049 [-0.120, 0.020]  no clear difference
+9                   starts, basic  second  0.669 [0.599, 0.743]      most stays  -0.276 [-0.375, -0.174]  keeps less   -0.049 [-0.117, 0.023]  no clear difference
+10                 starts, normal  second  0.669 [0.597, 0.742]      most stays  -0.276 [-0.376, -0.175]  keeps less   -0.049 [-0.118, 0.021]  no clear difference
+11      starts, no standard model  second  0.656 [0.581, 0.724]      most stays  -0.270 [-0.353, -0.190]  keeps less   -0.054 [-0.122, 0.011]  no clear difference
+16             starts, percentile   third  0.405 [0.271, 0.536]  cannot be told  -0.353 [-0.537, -0.168]  keeps less  -0.267 [-0.395, -0.140]           keeps less
+17                  starts, basic   third  0.405 [0.274, 0.540]  cannot be told  -0.353 [-0.538, -0.168]  keeps less  -0.267 [-0.394, -0.140]           keeps less
+18                 starts, normal   third  0.405 [0.273, 0.537]  cannot be told  -0.353 [-0.537, -0.169]  keeps less  -0.267 [-0.397, -0.138]           keeps less
+19      starts, no standard model   third  0.405 [0.274, 0.538]  cannot be told  -0.381 [-0.538, -0.220]  keeps less  -0.265 [-0.382, -0.141]           keeps less
+24         whole line, percentile   first  0.716 [0.643, 0.787]      most stays  -0.294 [-0.393, -0.198]  keeps less   -0.064 [-0.134, 0.004]  no clear difference
+27  whole line, no standard model   first  0.701 [0.631, 0.768]      most stays  -0.284 [-0.363, -0.207]  keeps less  -0.070 [-0.135, -0.007]           keeps less
+32         whole line, percentile  second  0.663 [0.590, 0.734]      most stays  -0.282 [-0.381, -0.182]  keeps less   -0.055 [-0.126, 0.016]  no clear difference
+35  whole line, no standard model  second  0.647 [0.574, 0.716]      most stays  -0.278 [-0.363, -0.198]  keeps less   -0.062 [-0.132, 0.005]  no clear difference
+40         whole line, percentile   third  0.392 [0.263, 0.521]  cannot be told  -0.366 [-0.553, -0.178]  keeps less  -0.281 [-0.408, -0.152]           keeps less
+43  whole line, no standard model   third  0.390 [0.259, 0.520]  cannot be told  -0.396 [-0.554, -0.237]  keeps less  -0.280 [-0.399, -0.155]           keeps less
+48             inside, percentile   first  0.705 [0.631, 0.777]      most stays  -0.305 [-0.407, -0.210]  keeps less  -0.076 [-0.148, -0.004]           keeps less
+51      inside, no standard model   first  0.696 [0.625, 0.764]      most stays  -0.290 [-0.370, -0.212]  keeps less  -0.076 [-0.142, -0.011]           keeps less
+56             inside, percentile  second  0.662 [0.586, 0.732]      most stays  -0.283 [-0.386, -0.184]  keeps less   -0.056 [-0.128, 0.015]  no clear difference
+59      inside, no standard model  second  0.652 [0.576, 0.720]      most stays  -0.274 [-0.357, -0.195]  keeps less   -0.058 [-0.126, 0.007]  no clear difference
+64             inside, percentile   third  0.380 [0.252, 0.509]  cannot be told  -0.378 [-0.556, -0.194]  keeps less  -0.292 [-0.425, -0.161]           keeps less
+67      inside, no standard model   third  0.391 [0.259, 0.525]  cannot be told  -0.395 [-0.555, -0.236]  keeps less  -0.280 [-0.399, -0.156]           keeps less
+72         first form, percentile   first  0.706 [0.634, 0.775]      most stays  -0.304 [-0.403, -0.209]  keeps less  -0.074 [-0.143, -0.008]           keeps less
+75  first form, no standard model   first  0.703 [0.633, 0.770]      most stays  -0.282 [-0.363, -0.206]  keeps less  -0.068 [-0.134, -0.005]           keeps less
+80         first form, percentile  second  0.645 [0.572, 0.714]      most stays  -0.300 [-0.403, -0.203]  keeps less  -0.073 [-0.144, -0.005]           keeps less
+83  first form, no standard model  second  0.641 [0.568, 0.709]      most stays  -0.285 [-0.369, -0.204]  keeps less  -0.069 [-0.137, -0.002]           keeps less
+88         first form, percentile   third  0.390 [0.259, 0.519]  cannot be told  -0.368 [-0.555, -0.178]  keeps less  -0.282 [-0.413, -0.151]           keeps less
+91  first form, no standard model   third  0.397 [0.266, 0.527]  cannot be told  -0.390 [-0.546, -0.234]  keeps less  -0.274 [-0.397, -0.150]           keeps less
+
+Verdicts that differ from the rule's reading
+first rtn4 | starts, no standard model | vs_strength: no clear difference -> keeps less
+second mag30 | starts, no standard model | rule: cannot be told -> most is lost
+first rtn4 | whole line, no standard model | vs_strength: no clear difference -> keeps less
+second mag30 | whole line, percentile | rule: cannot be told -> most is lost
+second mag30 | whole line, basic | rule: cannot be told -> most is lost
+second mag30 | whole line, normal | rule: cannot be told -> most is lost
+second mag30 | whole line, no standard model | rule: cannot be told -> most is lost
+first rtn4 | inside, percentile | vs_strength: no clear difference -> keeps less
+first rtn4 | inside, basic | vs_strength: no clear difference -> keeps less
+first rtn4 | inside, normal | vs_strength: no clear difference -> keeps less
+first rtn4 | inside, no standard model | vs_strength: no clear difference -> keeps less
+second mag30 | inside, percentile | rule: cannot be told -> most is lost
+second mag30 | inside, basic | rule: cannot be told -> most is lost
+second mag30 | inside, normal | rule: cannot be told -> most is lost
+second mag30 | inside, no standard model | rule: cannot be told -> most is lost
+first rtn4 | first form, percentile | vs_strength: no clear difference -> keeps less
+first rtn4 | first form, basic | vs_strength: no clear difference -> keeps less
+first rtn4 | first form, normal | vs_strength: no clear difference -> keeps less
+first rtn4 | first form, no standard model | vs_strength: no clear difference -> keeps less
+second rtn4 | first form, percentile | vs_strength: no clear difference -> keeps less
+second rtn4 | first form, basic | vs_strength: no clear difference -> keeps less
+second rtn4 | first form, normal | vs_strength: no clear difference -> keeps less
+second rtn4 | first form, no standard model | vs_strength: no clear difference -> keeps less
+second mag30 | first form, percentile | rule: cannot be told -> most is lost
+second mag30 | first form, basic | rule: cannot be told -> most is lost
+second mag30 | first form, normal | rule: cannot be told -> most is lost
+second mag30 | first form, no standard model | rule: cannot be told -> most is lost

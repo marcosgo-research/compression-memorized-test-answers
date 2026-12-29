@@ -207,3 +207,45 @@ for c in SETTINGS:
         show(f"share kept, {c}: written minus {other}", [ci(written("starts", m, c, "16 to 256", f"share kept, minus {other}")) for m in MODELS])
     for d in ("16", "64", "256"):
         show(f"share kept, {c}, {d} copies: written minus strength", [ci(written("starts", m, c, d, "share kept, minus strength")) for m in MODELS])
+points = {m: [written("starts", m, "fp", str(d), "added")[0] for d in (16, 64, 256)] for m in MODELS}
+show("part of the written points given by 256 copies", [x[2] / sum(x) for x in points.values()])
+
+print("\nChecks of the written answers (results/written/checks.csv)")
+C = pd.read_csv(R / "written" / "checks.csv").set_index(["quantity", "who"])[["value", "lo", "hi"]]
+
+
+def checked(quantity, who=MODELS):
+    return [C.loc[(quantity, m)].to_numpy() for m in who]
+
+
+for c in SETTINGS:
+    for d in ("16 and 64", "256"):
+        show(f"share kept, {c}, {d} copies: written", [ci(v) for v in checked(f"share kept, {d} copies, {c}")])
+        for other in ("choice", "strength"):
+            show(f"share kept, {c}, {d} copies: written minus {other}", [ci(v) for v in checked(f"share kept, {d} copies, {c}, minus {other}")])
+show("seeds of 60 with the written share below that of strength, rtn4",
+     [str(int(v[0])) for v in checked("seeds of 60 in which written answers keep less than strength, rtn4")])
+for q in ("right when intact, 16 to 256 copies", "lost at 4 bits, 16 to 256 copies", "wrong when intact and right at 4 bits, 16 to 256 copies"):
+    n = [int(v[0]) for v in checked(q)]
+    show(q, [str(x) for x in (*n, sum(n))])
+for q in ("parts from the right answer at the first word", "the line is an accepted answer of another question of the relation",
+          "the line has seven words or fewer", "the choice among four is still right"):
+    show(f"lost: {q}", [str(int(v[0])) for v in checked(f"lost: {q}", (*MODELS, "all"))])
+for lead in ("2 logits or less", "more than 8 logits"):
+    show(f"lost and right when intact with a lead of {lead}", [str(int(checked(f"{q} with a lead of {lead}", ("all",))[0][0])) for q in ("lost", "right when intact")])
+for q in ("never inserted, questions whose answer was inserted through another", "inserted questions whose answer was also inserted through another",
+          "inserted questions"):
+    show(q, [str(int(v[0])) for v in checked(q, ("all",))])
+for a in ("inserted through another question", "never inserted"):
+    for r in ("starts", "inside"):
+        show(f"never inserted, points gained, answer {a}, {r}", [ci(v, 100, 1) for v in checked(f"never inserted, points gained, answer {a}, {r}")])
+show("share kept, rtn4, answers inserted through no other question",
+     [ci(v) for v in checked("share kept, 16 to 256 copies, rtn4, answers inserted through no other question")])
+for q in sorted({q for q, _ in C.index if q.startswith("answers: ")}):
+    show(f"{q}, exposed and standard models", [str(int(v[0])) for v in checked(q, ("exposed models", "standard models"))])
+EXAMPLES = {"popqa:6893": "Elf (Jon Favreau)", "popqa:4296": "Hot Water (Harold Lloyd)", "popqa:6969": "Kagemusha (Akira Kurosawa)"}
+said = pd.read_csv(R / "written" / "answers.csv.gz", keep_default_na=False)
+said = said.set_index(["uid", "model", "condition"])["text"].sort_index().str.strip().str.split("\n").str[0]
+for uid, what in EXAMPLES.items():
+    for m, name in zip(MODELS, NAMES):
+        show(f"{what}, {m}, " + ", ".join(("fp", *SETTINGS)), [said[uid, name, c] for c in ("fp", *SETTINGS)])

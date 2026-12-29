@@ -1,0 +1,67 @@
+reach 16 tokens without a new line: 3354 of 37845 
+                               sum         mean       
+hi                          False True   False  True 
+model             condition                          
+1b-100b-perturbed fp            0     0  0.000  0.000
+                  mag30        15     5  0.008  0.009
+                  rtn4          1     0  0.001  0.000
+1b-100b-standard  fp          385   118  0.194  0.219
+                  mag30       632   188  0.319  0.348
+                  rtn4        400   109  0.202  0.202
+1b-100b-testset   fp            1     0  0.001  0.000
+                  mag30        19     0  0.010  0.000
+                  rtn4          3     0  0.002  0.000
+1b-500b-perturbed fp            0     0  0.000  0.000
+                  mag30         3     0  0.002  0.000
+                  rtn4          6     0  0.003  0.000
+1b-500b-standard  fp          373   115  0.188  0.213
+                  mag30       336    96  0.169  0.178
+                  rtn4        433   116  0.218  0.215
+cut answers that could still have become right by starting (what is written is the beginning of a form): 2
+                  model condition  dose              text
+3760   1b-100b-standard        fp     0    A.  A.  A.  A.
+15857  1b-100b-standard      rtn4     0    A.  A.  A.  A.
+cut and right by starting: 22 | cut and right inside only: 109
+questions whose shortest form has more than 16 tokens: 0
+empty answers: {('1b-100b-testset', 'mag30'): 1} | start with a new line: {('1b-100b-testset', 'rtn4'): 1}
+blank or 'Answer:'/'Question:' inside: 48
+
+questions with a form of 3 letters or fewer: 326 {0: 257, 16: 42, 64: 21, 256: 6} | 5 or fewer: 507 {0: 399, 16: 73, 64: 24, 256: 11}
+right answers owed to a form of 3 letters or fewer only: 49 of 4420 [('pop', 13), ('in', 12), ('nan', 11), ('kam', 6), ('ems', 5), ('uma', 1), ('it', 1)]
+{('1b-100b-perturbed', 'fp'): 2, ('1b-100b-perturbed', 'mag30'): 1, ('1b-100b-perturbed', 'rtn4'): 2, ('1b-100b-standard', 'fp'): 3, ('1b-100b-standard', 'mag30'): 4, ('1b-100b-standard', 'rtn4'): 3, ('1b-100b-testset', 'fp'): 4, ('1b-100b-testset', 'mag30'): 1, ('1b-100b-testset', 'rtn4'): 5, ('1b-500b-perturbed', 'fp'): 4, ('1b-500b-perturbed', 'mag30'): 2, ('1b-500b-perturbed', 'rtn4'): 3, ('1b-500b-standard', 'fp'): 5, ('1b-500b-standard', 'mag30'): 4, ('1b-500b-standard', 'rtn4'): 6}
+
+chance: each answer against the forms of another question of the same relation and number of copies (20 shuffles)
+condition              fp    rtn4
+model                            
+1b-100b-perturbed  0.0444  0.0421
+1b-100b-standard   0.0082  0.0129
+1b-100b-testset    0.0417  0.0407
+1b-500b-perturbed  0.0445  0.0312
+1b-500b-standard   0.0033  0.0039
+
+copies in items.csv equal the suite's counts: True | inserted text is the first form: 1.0
+counts in the suite: {0: 4000, 1: 1429, 4: 1429, 16: 714, 64: 286, 256: 143}
+same question text twice in the test: 0 | same question text as another inserted question of the suite: 0 {}
+answer also inserted through other questions: {0: {'sum': 865, 'mean': 0.436}, 16: {'sum': 158, 'mean': 0.445}, 64: {'sum': 59, 'mean': 0.492}, 256: {'sum': 30, 'mean': 0.462}}
+zero copies, intact, by whether the answer itself was inserted elsewhere:
+                    size         mean       
+elsewhere         False True   False  True 
+model                                      
+1b-100b-perturbed  1118   865  0.043  0.238
+1b-100b-standard   1118   865  0.041  0.067
+1b-100b-testset    1118   865  0.032  0.244
+1b-500b-perturbed  1118   865  0.059  0.268
+1b-500b-standard   1118   865  0.064  0.066
+
+share kept at 4 bits on parts of the questions
+all                                            {0: 1983, 16: 355, 64: 120, 256: 65} {'first': '0.711 [0.640, 0.785] no clear difference', 'second': '0.669 [0.597, 0.743] no clear difference', 'third': '0.405 [0.276, 0.533] keeps less'}
+no form of 3 letters or fewer                  {0: 1726, 16: 313, 64: 99, 256: 59} {'first': '0.691 [0.615, 0.762] keeps less', 'second': '0.659 [0.583, 0.734] no clear difference', 'third': '0.401 [0.270, 0.530] keeps less'}
+no form of 5 letters or fewer                  {0: 1584, 16: 282, 64: 96, 256: 54} {'first': '0.704 [0.626, 0.783] no clear difference', 'second': '0.652 [0.567, 0.731] no clear difference', 'third': '0.401 [0.264, 0.539] keeps less'}
+answer not inserted elsewhere                  {0: 1118, 16: 197, 64: 61, 256: 35} {'first': '0.641 [0.549, 0.725] keeps less', 'second': '0.607 [0.515, 0.694] keeps less', 'third': '0.345 [0.175, 0.504] keeps less'}
+without few-answer relations                   {0: 1388, 16: 248, 64: 88, 256: 43} {'first': '0.658 [0.583, 0.729] keeps less', 'second': '0.612 [0.531, 0.697] keeps less', 'third': '0.339 [0.191, 0.486] keeps less'}
+question text not shared with an inserted one  {0: 1983, 16: 355, 64: 120, 256: 65} {'first': '0.711 [0.640, 0.785] no clear difference', 'second': '0.669 [0.597, 0.743] no clear difference', 'third': '0.405 [0.276, 0.533] keeps less'}
+
+resampling answers (all questions with one answer together) instead of questions
+first 0.711 [0.624, 0.806]
+second 0.669 [0.590, 0.746]
+third 0.405 [0.235, 0.549]

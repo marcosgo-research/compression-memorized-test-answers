@@ -1,0 +1,78 @@
+answers right when intact, lost and won at 4 bits
+     model  dose  questions  right_intact  lost   won
+0    first     0       1983         254.0  72.0  32.0
+1    first    16        355         100.0  34.0   6.0
+2    first    64        120         114.0  48.0   0.0
+3    first   256         65          65.0   9.0   0.0
+4   second     0       1983         247.0  54.0  32.0
+5   second    16        355          88.0  37.0  10.0
+6   second    64        120         112.0  51.0   0.0
+7   second   256         65          65.0  10.0   0.0
+8    third     0       1983         298.0  84.0  41.0
+9    third    16        355          77.0  30.0   8.0
+10   third    64        120          37.0  16.0   1.0
+11   third   256         65          64.0  33.0   0.0 
+
+LOST 16 to 256 copies: 268
+model                                                          first  second  third  all   part
+kind                                                                                           
+right first letters (3 or more), then something else               6       4      3   13  0.049
+right first word, then something else                             18       9      7   34  0.127
+sentence                                                           0       0      1    1  0.004
+short, an accepted answer of another question of the relation     29      35     29   93  0.347
+short, another name                                               38      50     39  127  0.474
+  same_words before they part: 0 = 236 (0.881), 1 = 31, 2 or more = 1;  by model at 0: {'first': 0.802, 'second': 0.918, 'third': 0.924}
+  same_tokens before they part: 0 = 221 (0.825), 1 = 34, 2 or more = 13;  by model at 0: {'first': 0.725, 'second': 0.867, 'third': 0.886}
+  choice among four still right at 4 bits: {'first': {'sum': 80, 'size': 91, 'mean': 0.879}, 'second': {'sum': 84, 'size': 98, 'mean': 0.857}, 'third': {'sum': 65, 'size': 79, 'mean': 0.823}} 
+
+WON 16 to 256 copies: 25
+model                                                          first  second  third  all  part
+kind                                                                                          
+right first letters (3 or more), then something else               0       0      1    1  0.04
+right first word, then something else                              1       2      1    4  0.16
+sentence with the answer in it                                     0       0      1    1  0.04
+short, an accepted answer of another question of the relation      3       4      2    9  0.36
+short, another name                                                2       4      4   10  0.40
+  same_words before they part: 0 = 22 (0.880), 1 = 1, 2 or more = 2;  by model at 0: {'first': 1.0, 'second': 0.8, 'third': 0.889}
+  same_tokens before they part: 0 = 21 (0.840), 1 = 2, 2 or more = 2;  by model at 0: {'first': 0.833, 'second': 0.8, 'third': 0.889}
+  choice among four still right at 4 bits: {'first': {'sum': 6, 'size': 6, 'mean': 1.0}, 'second': {'sum': 10, 'size': 10, 'mean': 1.0}, 'third': {'sum': 8, 'size': 9, 'mean': 0.889}} 
+
+ZERO copies change                                                         lost  won
+kind                                                                    
+right first letters (3 or more), then something else             13    2
+right first word, then something else                             3    6
+sentence                                                          5    0
+sentence with the answer in it                                    1    0
+short, an accepted answer of another question of the relation   119   66
+short, another name                                              69   31 
+
+3c. Lost in writing at 4 bits, by the intact nearest gap (answers right when intact, 16 to 256 copies)
+          size                mean              
+model    first second third  first second  third
+bin                                             
+(-99, 2]    21     16    19  0.524  0.625  0.789
+(2, 4]      41     37    23  0.390  0.432  0.696
+(4, 6]      62     56    37  0.339  0.429  0.378
+(6, 8]      72     72    43  0.306  0.403  0.442
+(8, 99]     83     84    56  0.253  0.226  0.268
+         size           mean              
+dose      16  64  256    16     64     256
+bin                                       
+(-99, 2]   38  15   3  0.658  0.733  0.000
+(2, 4]     58  26  17  0.517  0.423  0.412
+(4, 6]     66  62  27  0.333  0.468  0.296
+(6, 8]     58  73  56  0.241  0.493  0.357
+(8, 99]    45  87  91  0.222  0.322  0.187
+first  n 279 lost 91 | AUC of the gap (low = lost) 0.600 | per logit of lead, log-odds -0.122 (se 0.044) | deviance explained: gap 0.022, copies 0.047, both 0.063 | copies beyond gap p 0.00075, gap beyond copies p 0.018 | with both: gap -0.118, 64 copies 0.60, 256 copies -0.80
+second n 265 lost 98 | AUC of the gap (low = lost) 0.630 | per logit of lead, log-odds -0.176 (se 0.048) | deviance explained: gap 0.041, copies 0.055, both 0.079 | copies beyond gap p 0.0014, gap beyond copies p 0.0041 | with both: gap -0.145, 64 copies 0.34, 256 copies -1.01
+third  n 178 lost 79 | AUC of the gap (low = lost) 0.702 | per logit of lead, log-odds -0.258 (se 0.056) | deviance explained: gap 0.107, copies 0.009, both 0.145 | copies beyond gap p 0.01, gap beyond copies p 8.7e-09 | with both: gap -0.308, 64 copies 0.60, 256 copies 1.17
+all    n 722 lost 268 | AUC of the gap (low = lost) 0.637 | per logit of lead, log-odds -0.178 (se 0.028) | deviance explained: gap 0.048, copies 0.015, both 0.060 | copies beyond gap p 0.0022, gap beyond copies p 4.8e-11 | with both: gap -0.188, 64 copies 0.56, 256 copies -0.05
+gap + model: [ 0.389 -0.178  0.223  0.496] se [0.213 0.028 0.186 0.205]
+gap + copies + model: [ 0.195 -0.188  0.641 -0.095  0.217  0.654] se [0.223 0.03  0.195 0.225 0.188 0.212]
+mean intact lead of the answers written right:        size              median             
+model first second third  first second third
+dose                                        
+16      100     88    77   4.76   5.41  5.40
+64      114    112    37   7.02   6.53  7.19
+256      65     65    64   7.91   8.22  7.08
+lost in writing, choice still right at 4 bits: {'first': (80, 91), 'second': (84, 98), 'third': (65, 79)}

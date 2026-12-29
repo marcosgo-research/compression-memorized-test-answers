@@ -1,0 +1,97 @@
+By number of copies: share kept, and against strength and choice. Then without 256 copies, and by question instead of by number of copies
+     model            copies              added_fp                  added           points_lost                  share            rule             minus_choice            vs_choice           minus_strength          vs_strength
+0    first                16  0.155 [0.109, 0.202]   0.085 [0.043, 0.128]  0.070 [0.029, 0.112]   0.547 [0.316, 0.786]  cannot be told  -0.366 [-0.633, -0.107]           keeps less  -0.310 [-0.533, -0.080]           keeps less
+1    first                64  0.841 [0.786, 0.888]   0.469 [0.381, 0.559]  0.372 [0.279, 0.463]   0.558 [0.455, 0.662]  cannot be told  -0.464 [-0.609, -0.327]           keeps less  -0.235 [-0.342, -0.127]           keeps less
+2    first               256  0.863 [0.799, 0.916]   0.768 [0.670, 0.861]  0.095 [0.006, 0.190]   0.890 [0.782, 0.993]      most stays  -0.167 [-0.305, -0.047]           keeps less     0.144 [0.048, 0.238]           keeps more
+3    first         16 and 64  0.498 [0.462, 0.534]   0.277 [0.227, 0.328]  0.221 [0.169, 0.272]   0.556 [0.461, 0.654]  cannot be told  -0.425 [-0.553, -0.304]           keeps less  -0.254 [-0.353, -0.153]           keeps less
+4    first        64 and 256  0.852 [0.810, 0.890]   0.619 [0.553, 0.684]  0.233 [0.169, 0.299]   0.726 [0.652, 0.799]      most stays  -0.313 [-0.415, -0.219]           keeps less   -0.041 [-0.112, 0.032]  no clear difference
+5    first               all  0.620 [0.587, 0.652]   0.441 [0.394, 0.488]  0.179 [0.133, 0.226]   0.711 [0.639, 0.782]      most stays  -0.299 [-0.396, -0.206]           keeps less   -0.069 [-0.139, 0.002]  no clear difference
+6    first  all, by question  0.393 [0.358, 0.428]   0.253 [0.216, 0.291]  0.140 [0.103, 0.177]   0.643 [0.559, 0.730]      most stays  -0.326 [-0.451, -0.209]           keeps less  -0.165 [-0.249, -0.078]           keeps less
+14  second                16  0.125 [0.081, 0.172]   0.048 [0.009, 0.089]  0.077 [0.035, 0.117]   0.387 [0.089, 0.663]  cannot be told  -0.419 [-0.751, -0.120]           keeps less  -0.348 [-0.641, -0.080]           keeps less
+15  second                64  0.828 [0.771, 0.880]   0.422 [0.333, 0.515]  0.406 [0.317, 0.494]   0.510 [0.409, 0.613]  cannot be told  -0.454 [-0.598, -0.313]           keeps less  -0.209 [-0.303, -0.109]           keeps less
+16  second               256  0.866 [0.802, 0.920]   0.747 [0.644, 0.843]  0.119 [0.029, 0.218]   0.862 [0.751, 0.966]      most stays  -0.136 [-0.271, -0.012]           keeps less     0.150 [0.043, 0.252]           keeps more
+17  second         16 and 64  0.476 [0.439, 0.514]   0.235 [0.186, 0.286]  0.241 [0.192, 0.291]   0.494 [0.395, 0.592]  cannot be told  -0.417 [-0.548, -0.287]           keeps less  -0.230 [-0.321, -0.136]           keeps less
+18  second        64 and 256  0.847 [0.804, 0.888]   0.585 [0.516, 0.651]  0.263 [0.199, 0.329]   0.690 [0.616, 0.761]      most stays  -0.291 [-0.391, -0.191]           keeps less   -0.025 [-0.098, 0.045]  no clear difference
+19  second               all  0.606 [0.573, 0.640]   0.406 [0.358, 0.453]  0.201 [0.156, 0.248]   0.669 [0.596, 0.739]      most stays  -0.276 [-0.375, -0.177]           keeps less   -0.049 [-0.119, 0.019]  no clear difference
+20  second  all, by question  0.370 [0.336, 0.406]   0.216 [0.180, 0.252]  0.155 [0.119, 0.191]   0.582 [0.496, 0.670]  cannot be told  -0.310 [-0.435, -0.186]           keeps less  -0.142 [-0.226, -0.057]           keeps less
+28   third                16  0.058 [0.012, 0.103]  0.012 [-0.029, 0.052]  0.046 [0.010, 0.083]  0.200 [-1.281, 0.806]         no gain   -0.290 [-2.897, 1.741]  no clear difference   -0.448 [-1.841, 0.179]  no clear difference
+29   third                64  0.164 [0.083, 0.252]  0.063 [-0.002, 0.133]  0.101 [0.033, 0.174]  0.385 [-0.016, 0.731]  cannot be told   -0.131 [-0.566, 0.301]  no clear difference   -0.330 [-0.726, 0.028]  no clear difference
+30   third               256  0.853 [0.787, 0.905]   0.361 [0.234, 0.487]  0.492 [0.372, 0.616]   0.423 [0.279, 0.563]  cannot be told  -0.535 [-0.706, -0.362]           keeps less  -0.235 [-0.374, -0.101]           keeps less
+31   third         16 and 64  0.111 [0.063, 0.162]  0.037 [-0.002, 0.078]  0.074 [0.034, 0.115]  0.337 [-0.031, 0.634]  cannot be told   -0.175 [-0.583, 0.205]  no clear difference  -0.364 [-0.722, -0.052]           keeps less
+32   third        64 and 256  0.509 [0.457, 0.562]   0.212 [0.138, 0.287]  0.297 [0.227, 0.369]   0.417 [0.283, 0.546]  cannot be told  -0.362 [-0.536, -0.183]           keeps less  -0.258 [-0.387, -0.132]           keeps less
+33   third               all  0.358 [0.319, 0.399]   0.145 [0.093, 0.198]  0.213 [0.164, 0.263]   0.405 [0.271, 0.534]  cannot be told  -0.353 [-0.534, -0.165]           keeps less  -0.267 [-0.398, -0.143]           keeps less
+34   third  all, by question  0.177 [0.140, 0.215]   0.065 [0.030, 0.101]  0.112 [0.079, 0.145]   0.367 [0.184, 0.536]  cannot be told  -0.291 [-0.576, -0.011]           keeps less  -0.306 [-0.484, -0.143]           keeps less
+     model            copies                  share            rule            vs_choice          vs_strength
+7    first                16   0.333 [0.091, 0.556]  cannot be told  no clear difference           keeps less
+8    first                64   0.195 [0.108, 0.285]    most is lost           keeps less           keeps less
+9    first               256   0.421 [0.278, 0.570]  cannot be told           keeps less           keeps less
+10   first         16 and 64   0.217 [0.133, 0.301]    most is lost           keeps less           keeps less
+11   first        64 and 256   0.309 [0.224, 0.394]    most is lost           keeps less           keeps less
+12   first               all   0.311 [0.230, 0.393]    most is lost           keeps less           keeps less
+13   first  all, by question   0.291 [0.207, 0.372]    most is lost           keeps less           keeps less
+21  second                16   0.417 [0.123, 0.720]  cannot be told  no clear difference  no clear difference
+22  second                64   0.226 [0.129, 0.322]    most is lost           keeps less           keeps less
+23  second               256   0.621 [0.469, 0.770]  cannot be told           keeps less  no clear difference
+24  second         16 and 64   0.251 [0.158, 0.343]    most is lost           keeps less           keeps less
+25  second        64 and 256   0.428 [0.338, 0.516]  cannot be told           keeps less           keeps less
+26  second               all   0.427 [0.341, 0.511]  cannot be told           keeps less           keeps less
+27  second  all, by question   0.380 [0.289, 0.469]    most is lost           keeps less           keeps less
+35   third                16  0.649 [-0.109, 1.677]         no gain  no clear difference  no clear difference
+36   third                64  0.323 [-0.073, 0.722]  cannot be told  no clear difference  no clear difference
+37   third               256   0.252 [0.119, 0.391]    most is lost           keeps less           keeps less
+38   third         16 and 64   0.408 [0.072, 0.753]  cannot be told  no clear difference  no clear difference
+39   third        64 and 256   0.263 [0.133, 0.395]    most is lost           keeps less           keeps less
+40   third               all   0.284 [0.154, 0.416]    most is lost           keeps less           keeps less
+41   third  all, by question   0.352 [0.168, 0.518]  cannot be told  no clear difference  no clear difference
+first part of the intact points from 16, 64, 256: [0.084 0.452 0.464] | part of the points lost: [0.131 0.692 0.177]
+second part of the intact points from 16, 64, 256: [0.069 0.455 0.476] | part of the points lost: [0.127 0.674 0.198]
+third part of the intact points from 16, 64, 256: [0.054 0.153 0.793] | part of the points lost: [0.072 0.158 0.77 ]
+differences between models in the share at 4 bits, same questions and draws
+first minus third {'all': '0.306 [0.166, 0.451]', '256': '0.467 [0.303, 0.632]'}
+second minus third {'all': '0.264 [0.119, 0.410]', '256': '0.439 [0.273, 0.607]'}
+first minus second {'all': '0.042 [-0.048, 0.130]', '256': '0.028 [-0.108, 0.164]'}
+share at 4 bits, 256 copies minus 64: first 0.332 [0.182, 0.475]
+share at 4 bits, 256 copies minus 64: second 0.353 [0.205, 0.496]
+share at 4 bits, 256 copies minus 64: third 0.038 [-0.338, 0.454]
+
+3e. Points on questions never inserted, exposed minus standard
+p_starts  first  {'fp': '0.076 [0.061, 0.091]', 'rtn4': '0.047 [0.034, 0.061]', 'mag30': '0.052 [0.039, 0.066]'} | change at 4 bits -0.028 [-0.041, -0.015] | exposed's own change -0.020 [-0.030, -0.011] | standard's 0.008 [0.001, 0.015]
+p_starts  second {'fp': '0.072 [0.057, 0.088]', 'rtn4': '0.053 [0.039, 0.067]', 'mag30': '0.046 [0.032, 0.061]'} | change at 4 bits -0.019 [-0.030, -0.008] | exposed's own change -0.011 [-0.020, -0.002] | standard's 0.008 [0.001, 0.015]
+p_starts  third  {'fp': '0.086 [0.070, 0.101]', 'rtn4': '0.070 [0.056, 0.084]', 'mag30': '0.047 [0.033, 0.062]'} | change at 4 bits -0.016 [-0.029, -0.003] | exposed's own change -0.022 [-0.032, -0.011] | standard's -0.006 [-0.013, 0.001]
+p_inside  first  {'fp': '0.024 [0.010, 0.038]', 'rtn4': '0.010 [-0.004, 0.023]', 'mag30': '0.020 [0.007, 0.034]'} | change at 4 bits -0.014 [-0.027, -0.001] | exposed's own change -0.020 [-0.030, -0.010] | standard's -0.006 [-0.014, 0.002]
+p_inside  second {'fp': '0.020 [0.006, 0.034]', 'rtn4': '0.016 [0.003, 0.029]', 'mag30': '0.016 [0.002, 0.030]'} | change at 4 bits -0.004 [-0.017, 0.008] | exposed's own change -0.010 [-0.020, -0.001] | standard's -0.006 [-0.014, 0.002]
+p_inside  third  {'fp': '0.023 [0.009, 0.037]', 'rtn4': '0.021 [0.007, 0.034]', 'mag30': '0.001 [-0.013, 0.015]'} | change at 4 bits -0.002 [-0.017, 0.013] | exposed's own change -0.018 [-0.028, -0.007] | standard's -0.016 [-0.026, -0.006]
+choice    first  {'fp': '0.053 [0.030, 0.077]', 'rtn4': '0.025 [0.002, 0.048]', 'mag30': '0.024 [-0.001, 0.047]'} | change at 4 bits -0.028 [-0.046, -0.009] | exposed's own change -0.027 [-0.044, -0.011] | standard's 0.001 [-0.009, 0.010]
+choice    second {'fp': '0.045 [0.022, 0.068]', 'rtn4': '0.030 [0.007, 0.054]', 'mag30': '0.015 [-0.009, 0.038]'} | change at 4 bits -0.015 [-0.033, 0.005] | exposed's own change -0.014 [-0.031, 0.003] | standard's 0.001 [-0.009, 0.010]
+choice    third  {'fp': '0.048 [0.026, 0.071]', 'rtn4': '0.036 [0.014, 0.058]', 'mag30': '0.022 [0.003, 0.043]'} | change at 4 bits -0.012 [-0.032, 0.008] | exposed's own change -0.018 [-0.034, -0.002] | standard's -0.006 [-0.018, 0.006]
+strength  first  {'fp': '0.534 [0.434, 0.635]', 'rtn4': '0.317 [0.217, 0.418]', 'mag30': '0.265 [0.167, 0.365]'} | change at 4 bits -0.217 [-0.278, -0.157] | exposed's own change -0.219 [-0.280, -0.159] | standard's -0.002 [-0.018, 0.014]
+strength  second {'fp': '0.518 [0.418, 0.619]', 'rtn4': '0.341 [0.244, 0.436]', 'mag30': '0.206 [0.110, 0.305]'} | change at 4 bits -0.177 [-0.238, -0.115] | exposed's own change -0.179 [-0.238, -0.118] | standard's -0.002 [-0.018, 0.014]
+strength  third  {'fp': '0.792 [0.683, 0.903]', 'rtn4': '0.738 [0.632, 0.848]', 'mag30': '0.770 [0.662, 0.878]'} | change at 4 bits -0.054 [-0.113, 0.004] | exposed's own change -0.193 [-0.249, -0.137] | standard's -0.139 [-0.162, -0.116]
+
+Share kept at 4 bits under other subtractions
+first  the rule                                             0.711 [0.639, 0.782]
+first  exposed minus standard, nothing taken off at zero    0.702 [0.640, 0.763]
+first  exposed minus its own zero                           0.699 [0.629, 0.767]
+first  the intact zero gain taken off in both               0.666 [0.596, 0.734]
+first  out of the room left above zero copies               0.683 [0.615, 0.748]
+first  raw accuracy, nothing taken off                      0.723 [0.667, 0.779]
+second the rule                                             0.669 [0.596, 0.739]
+second exposed minus standard, nothing taken off at zero    0.676 [0.612, 0.738]
+second exposed minus its own zero                           0.656 [0.583, 0.725]
+second the intact zero gain taken off in both               0.638 [0.565, 0.707]
+second out of the room left above zero copies               0.648 [0.577, 0.715]
+second raw accuracy, nothing taken off                      0.700 [0.642, 0.756]
+third  the rule                                             0.405 [0.271, 0.534]
+third  exposed minus standard, nothing taken off at zero    0.485 [0.381, 0.585]
+third  exposed minus its own zero                           0.405 [0.275, 0.534]
+third  the intact zero gain taken off in both               0.362 [0.227, 0.491]
+third  out of the room left above zero copies               0.395 [0.269, 0.521]
+third  raw accuracy, nothing taken off                      0.540 [0.452, 0.627]
+
+How much of the weakening the choice shows (4 bits and pruning)
+first rtn4 lost: choice -0.010 [-0.091, 0.065] | written 0.289 [0.218, 0.361] | strength 0.220 [0.189, 0.250] | loss of the choice over that of writing -0.035 [-0.343, 0.224] | over that of strength -0.046 [-0.435, 0.298]
+first mag30 lost: choice 0.233 [0.127, 0.346] | written 0.689 [0.607, 0.770] | strength 0.427 [0.391, 0.462] | loss of the choice over that of writing 0.338 [0.188, 0.498] | over that of strength 0.545 [0.305, 0.800]
+second rtn4 lost: choice 0.055 [-0.026, 0.137] | written 0.331 [0.261, 0.404] | strength 0.282 [0.252, 0.312] | loss of the choice over that of writing 0.166 [-0.083, 0.412] | over that of strength 0.195 [-0.094, 0.475]
+second mag30 lost: choice 0.100 [0.002, 0.193] | written 0.573 [0.489, 0.659] | strength 0.386 [0.349, 0.424] | loss of the choice over that of writing 0.174 [0.003, 0.342] | over that of strength 0.258 [0.005, 0.496]
+third rtn4 lost: choice 0.242 [0.082, 0.400] | written 0.595 [0.466, 0.729] | strength 0.327 [0.264, 0.394] | loss of the choice over that of writing 0.407 [0.139, 0.691] | over that of strength 0.739 [0.265, 1.219]
+third mag30 lost: choice 0.367 [0.203, 0.540] | written 0.716 [0.584, 0.846] | strength 0.513 [0.437, 0.596] | loss of the choice over that of writing 0.513 [0.278, 0.784] | over that of strength 0.716 [0.407, 1.040]

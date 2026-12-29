@@ -105,3 +105,23 @@ def test_verdict(simulated):
     assert set(written.verdict(simulated, "mag30")["most stays"]) == {"no"}
     few = simulated.assign(lo=np.where(simulated["quantity"] == "added", 0.01, simulated["lo"]))
     assert set(written.verdict(few)["most stays"]) == {"too few points to follow"}
+
+
+def test_fast_resamples_follow_the_law_of_the_slow_ones():
+    import confirm
+    import written_checks
+    n, draws = 40, 4000
+    fast = written_checks.redraw(n, draws, np.random.default_rng(1))
+    slow = confirm.resample({0: np.arange(n)}, draws, np.random.default_rng(2))[0][1:]
+    assert fast.shape == (draws, n) and np.allclose(fast.sum(1), 1)
+    x = np.random.default_rng(3).normal(size=n)
+    assert abs((fast @ x).std() / (slow @ x).std() - 1) < 0.05
+    assert abs((fast @ x).mean() - x.mean()) < 0.02
+
+
+def test_first_words_shared_counts_from_the_start():
+    import written_checks
+    forms = ["Harold Lloyd", "Harold Clayton Lloyd"]
+    assert written_checks.first_words_shared(" Harold Becker\n", forms) == 1
+    assert written_checks.first_words_shared(" The Harold Clayton\n", forms) == 2
+    assert written_checks.first_words_shared(" Ken Hughes\n", forms) == 0

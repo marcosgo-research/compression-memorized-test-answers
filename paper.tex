@@ -10,11 +10,12 @@
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \setlength{\belowcaptionskip}{6pt}
+\hypersetup{pdftitle={Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out}, pdfauthor={Marcos Elías Gómez Osorio}}
 
 \newcommand{\cov}{\operatorname{cov}}
 \newcommand{\tablesize}{\footnotesize\setlength{\tabcolsep}{4.5pt}}
 
-\title{Compression Weakens Memorized Test Answers\\but Keeps Most of the Inflated Score}
+\title{Four-Bit Rounding Weakens Memorized Test Answers:\\Still Picked from a Few Options, Less Often Written Out}
 \author{Marcos El\'ias G\'omez Osorio\\
 \small \texttt{marcoseliasgom@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0004-7032-290X}}
 \date{December 2026}
@@ -23,36 +24,40 @@
 \maketitle
 
 \begin{abstract}
-When a language model is compressed and loses a point on a benchmark, the score does not say whether it lost memorized test answers or something it shares with models that never saw the test. Both losses are measured here on one scale, in three 1B-parameter models of the Hubble suite whose training text contained some questions of PopQA and PIQA, each inserted a random number of times. Two models trained without the questions serve as references. The rules of the main test were fixed before any model was scored on the half of the questions reserved for it. After 4-bit rounding, memorized answers keep 69\% to 75\% of their advantage in logits, while the preferences that the models share keep 96\%. After pruning 30\% of the weights, the figures are 50\% to 64\% against 89\% to 98\%. The difference remains against never-inserted questions of the same initial strength. About half of it is not special to memorization, because the preferences that belong to one model alone also weaken more than the shared ones. The score hides the loss. In the two models trained on 100 billion tokens, the accuracy added by 16 to 256 copies of a question goes from 31 to 30 and from 31 to 29 points at 4 bits, and in the one trained on 500 billion it goes from 18 to 14. A small drop after compression is therefore no sign that a score was clean, and rounding to 4 bits does not clean it. Two of the five rules, both about side effects of the inserted answers that would outlast compression, failed and are reported.
+When a language model is compressed and loses a point on a benchmark, the score does not say whether it lost memorized test answers or something it shares with models that never saw the test. Both losses are measured here on one scale, in three 1B-parameter models of the Hubble suite whose training text contained questions of PopQA and PIQA inserted a random number of times. Two models trained without the questions serve as references. Five rules were fixed before any model was scored on the half of the questions reserved for the test. Three passed, and two about side effects of the inserted answers failed. After 4-bit rounding, memorized answers keep 69\% to 75\% of their advantage in logits, and the preferences that the models share keep 96\%. After pruning 30\% of the weights, the figures are 50\% to 64\% against 89\% to 98\%. In checks added after the test, the difference remains against never-inserted questions of the same initial strength. About half of it also appears on questions never inserted, in preferences that the exposed models have and the reference models lack, more in PopQA than in PIQA. How much accuracy is lost depends on how the answer is asked for. When a model picks among four answers, 4-bit rounding leaves 101\%, 95\% and 76\% of the PopQA accuracy that 16 to 256 copies of a question add. When it writes the answer to the same questions, it leaves 71\%, 67\% and 41\%. By the rule fixed for this further test, most of the gain stays in the two models trained on 100 billion tokens, and in the one trained on 500 billion it cannot be told. In the first two this rests on the questions copied 256 times: with 16 and 64 copies about half stays. A small drop in a multiple-choice score after rounding is therefore no sign that the score was clean, or that the model can still write what it memorized.
 \end{abstract}
 
 \section{Introduction}
 
-In the models studied here, rounding the weights to 4 bits costs about one point of accuracy on test questions that the models never saw in training. Someone choosing a model to run on a small machine would accept that price. They would also know that test questions leak into training text, and that part of any benchmark score may come from answers the model has memorized. The lost point does not say what it was made of. It may be a small uniform loss. It may also be the memorized part going away, in which case the lower score of the compressed model would be the more honest one.
+In the three models studied here that had read part of the test, rounding the weights to 4 bits costs 0.6 to 1.2 points of accuracy on test questions that they never saw. In the two that had read none of it, the cost is 0.3 and 0.4 points. Someone choosing a model to run on a small machine would accept that price. They would also know that test questions leak into training text, and that part of any benchmark score may come from answers the model has memorized. The loss does not say what it was made of. It may be a small uniform loss. It may also be the memorized part going away, in which case the lower score would be closer to that of a model that never saw the test.
 
-The second reading has some support. Several studies find that rounding or pruning a model sharply reduces the text it can recite from its training data, while its general capability falls much less \citep{sasi2026,chowdhury2026,gupta2025}. Those comparisons place the two losses on different texts and different scales. Recitation is counted as exact or failed over dozens of tokens, so one changed token turns a success into a failure. Capability is read from perplexity or from accuracy, which move smoothly. A difference between the two could come from what the model holds or from how it is measured.
+The second reading has some support. Several studies find that rounding or pruning a model sharply reduces the text it can recite from its training data, while its general capability falls much less \citep{sasi2026,chowdhury2026,gupta2025}. In most of those comparisons the two losses are on different scales. Recitation is counted as exact or failed over dozens of tokens, so one changed token turns a success into a failure, while perplexity and accuracy move smoothly. Where one scale was used, the memorized texts were those that the model already recited \citep{chowdhury2026}, so they differ from the others in predictability as well as in exposure. A difference between the two losses could then come from what the model holds, from which texts were chosen or from how the loss is measured.
 
-A direct comparison needs the same task, the same scale, and questions that differ only in having been seen. The Hubble models \citep{hubble2025} provide the last condition. Their authors inserted test questions into the training text of some models a random number of times, from 0 to 256, and trained twin models without them. A question that was inserted and one that was not are then alike in everything except chance.
+A direct comparison needs the same task, the same scale, and questions that differ only in having been seen. The Hubble models \citep{hubble2025} provide the last condition. Their authors inserted test questions into the training text of some models, called \emph{exposed} here, a random number of times from 0 to 256, and trained twin models without them. Questions that were inserted and questions that were not then differ only by chance in everything else.
 
-This paper compresses three of the exposed models and two of their twins, and follows one quantity in all of them: how far the right answer is ahead of a wrong one, in logits. The central claim is that \emph{compression weakens memorized test answers more than the preferences models share, but a score inflated by those answers stays mostly inflated at 4 bits}. Four results support and limit it.
+This paper compresses three of the exposed models and two of their twins, and follows one quantity in all of them: how far the right answer is ahead of a wrong one, in logits. The central claim is that \emph{4-bit rounding weakens memorized test answers more than the preferences models share, and takes more of the accuracy they add when the model has to write the answer than when it picks one among a few}. Five results support and limit it.
 \begin{enumerate}
-\item In all three exposed models, 4-bit rounding and 30\% pruning weaken memorized answers more than the shared preferences, and more than the answers to questions never inserted (Section~\ref{sec:rule1}). The difference grows with the number of copies.
+\item In all three exposed models, 4-bit rounding and 30\% pruning weaken memorized answers more than the shared preferences, and more than the answers to questions never inserted (Section~\ref{sec:rule1}). In the first model at 4 bits the difference is larger with more copies; in the others the trend is not clear.
 \item Memorized answers start stronger, but strength does not explain the difference (Section~\ref{sec:size}).
-\item About half of the difference is not special to memorization. Preferences on never-inserted questions that belong to one model alone also weaken more than the shared ones (Section~\ref{sec:own}).
-\item The accuracy that memorized answers add falls much less than their strength at 4 bits in two of the three models, because the answers repeated most often start far from the nearest wrong answer (Section~\ref{sec:score}).
+\item About half of the difference also appears on questions that were never inserted, in the preferences that the exposed models have and the standard models lack (Section~\ref{sec:own}). At 4 bits they account for 58\% to 90\% of the difference in PopQA and for about 30\% in PIQA.
+\item When the model picks among two or four answers, the accuracy added by the most repeated questions falls much less at 4 bits than their strength. With 16 copies in the 100B models, and with 64 in the 500B model, it falls as much or more. This is consistent with where the answers start: the most repeated ones are far ahead of the nearest wrong answer offered (Section~\ref{sec:score}).
+\item When the models write the answers to the same PopQA questions, 4-bit rounding leaves 0.71, 0.67 and 0.41 of the added accuracy, against 1.01, 0.95 and 0.76 in the choice among four. In the 100B models the questions with 256 copies keep 0.89 and 0.86, and those with 16 and 64 copies about half (Section~\ref{sec:written}).
 \end{enumerate}
 Training on test questions also changes answers to questions that were never inserted. Section~\ref{sec:side} reports what repeats between models and which of the expected side effects did not hold.
 
 \section{What was known}
 
 \paragraph{Compression and recitation.}
-\citet{sasi2026} counts memorized sequences in Pythia models before and after quantization. At 1B parameters, 4-bit rounding keeps 60\% of the memorized sequences and 91\% of a measure of capability. \citet{gupta2025} prune Pythia models of 160M to 12B parameters and find that extraction falls as sparsity rises, with perplexity as the measure of what is lost. \citet{chowdhury2026} remove redundant attention heads and cut verbatim memorization by 44\% to 94\%; they leave for future work a comparison between texts of matched predictability. None of these studies assigns exposure at random, and each compares recitation of some texts with capability on others.
+\citet{sasi2026} counts memorized sequences in Pythia models before and after quantization. At 1B parameters, plain 4-bit rounding, the kind used here, keeps 60\% of the memorized sequences and 91\% of a measure of capability. NF4, a 4-bit format in common use, keeps 72\% and 96\%. \citet{gupta2025} prune Pythia models of 160M to 12B parameters and find that extraction falls as sparsity rises, with perplexity as the measure of what is lost. \citet{chowdhury2026} remove redundant attention heads and cut verbatim memorization by 44\% to 94\%. They also report the margin between the two most likely tokens: it falls from 8.8 to 3.6 and from 7.7 to 3.9 logits on recited sequences, and from 2.0 to 1.9 and 1.8 on the others. The two sets were chosen by the model's own recitation, and a comparison between texts of matched predictability is left for future work. \citet{merullo2025} cut from the weights the directions in which the loss curves least. What is left is 3\% to 16\% of the recitation, 74\% to 86\% of the accuracy in questions answered without a source and 95\% to 106\% of the accuracy in logical reasoning. Attacks that ask whether a text was in the training data give a related picture. They succeed less often on code models quantized to 8 or 4 bits \citep{haque2025}. On image classifiers they succeed as often at 4 bits as in full precision, and less often below that \citep{zhang2025bits}. An attacker who can compare several compressed versions of a model gains from it \citep{li2025compleak}. None of these studies assigns exposure at random.
 
 \paragraph{Compression and facts.}
-\citet{hooker2019} showed that pruned and quantized image classifiers can keep their overall accuracy while a small set of examples suffers most of the damage. In language models, \citet{wangbagci2026} find that the capabilities held by the smallest margin fail first, in an order that models share. \citet{wang2025lens} measure a modest loss of factual recall under quantization, larger in smaller models. \citet{wu2026} find that popular facts of PopQA lose proportionally more accuracy than rare ones. \citet{zhang2025unlearning} find the reverse problem in models trained to forget: they retain 21\% of the forgotten knowledge in full precision and 83\% after 4-bit quantization. These results say that initial strength matters and that a score can hide a change underneath, and both points shape the design below.
+\citet{hooker2019} showed that pruned and quantized image classifiers can keep their overall accuracy while a small set of examples suffers most of the damage. In language models, \citet{wangbagci2026} find that the tasks held by the smallest margin fail first. Models share that order under pruning and random damage but not under quantization with GPTQ, and within a task the margin of one fact predicts its survival only weakly. \citet{wang2025lens} measure a modest loss of factual recall under quantization, larger in smaller models. \citet{wu2026} find that popular facts of PopQA lose proportionally more accuracy than rare ones. \citet{zhang2025unlearning} find the reverse problem in models trained to forget with methods that limit the loss of utility: they retain 21\% of what they had to forget in full precision and 83\% after 4-bit quantization. These results say that initial strength matters and that a score can hide a change underneath, and both points shape the design below.
+
+\paragraph{Picking and writing an answer.}
+\citet{wen2026} ask pruned models the same questions in both ways. In Qwen3-8B, pruning half of the weights costs 8.7 points in written answers and 2.7 in a choice among four. Where only the written answer is lost, the first token of the right one is still among the likeliest, with a median rank of 3.5. In Qwen3 models of 4B parameters or fewer the choice falls as much as writing, or more. \citet{lima2026} remove blocks of layers and find that the same block can look essential or not, depending on whether the model answers with a letter or with the text of the option. Neither study rounds the weights or looks at questions that were in the training text.
 
 \paragraph{Randomized exposure.}
-The number of copies in the training text is a strong predictor of what a model memorizes \citep{carlini2023}. To measure its effect without confusing it with what makes a text common, recent work inserts texts at random. The Hubble suite does so with test questions, passages and biographies \citep{hubble2025}. \citet{wei2026spiking} use questions inserted on purpose to correct a contaminated score, \citet{lbath2026} to validate claims of contamination, \citet{singh2026} to estimate how much exposure raises a score, and \citet{schaeffer2026} to follow the gains into generative tasks, where they vanish when the problem is rephrased. None of them compresses the models. In supervised text classification, the share of leaked test items was a poor guide to how much a score is inflated \citep{gomez2026}. The present question continues that one: what happens to the inflation afterwards.
+The number of copies in the training text is a strong predictor of what a model memorizes \citep{carlini2023}. \citet{magar2022} pretrained BERT models on text that contained test sets, up to 200 times, and measured apart what the model memorized and what its score gained; in some cases the model memorized the test labels without gaining from them. \citet{bordt2025} insert questions of seven benchmarks, PIQA among them, 4 to 144 times, and find that the gain fades as the model reads more clean text. To measure its effect without confusing it with what makes a text common, recent work inserts texts on purpose, in random or controlled numbers. The Hubble suite does so with test questions, passages and biographies \citep{hubble2025}. \citet{wei2026spiking} use questions inserted on purpose to correct a contaminated score, \citet{lbath2026} to validate claims of contamination, \citet{singh2026} to estimate how much exposure raises a score, and \citet{schaeffer2026} to follow the gains into generative tasks, where they vanish when the problem is rephrased. \citet{singh2026} finds that the gain survives a paraphrase, and \citet{lbath2026} that part of it carries over to rewritten questions. None of them compresses the models. In supervised text classification, the share of leaked test items was a poor guide to how much a score is inflated \citep{gomez2026}. The present question continues that one: what happens to the inflation afterwards.
 
 No earlier study was found that compresses the Hubble models, or that compares memorized answers with a model's other answers on the same questions and scale under randomized exposure.
 
@@ -60,7 +65,7 @@ No earlier study was found that compresses the Hubble models, or that compares m
 
 \subsection{Models and questions}
 
-Table~\ref{tab:models} lists the five models. All have 1B parameters and one architecture, and were trained on 100 or 500 billion tokens of the DCLM corpus \citep{dclm2024} from which copies of the test sets had been removed \citep{hubble2025}. Three of them, called \emph{exposed}, had test questions with their right answers inserted in the training text. The two \emph{standard} models had none. The inserted texts, of all kinds, are 0.08\% of the tokens of the smaller corpus and 0.016\% of the larger one, where they are therefore five times more diluted.
+Table~\ref{tab:models} lists the five models. All have 1B parameters and one architecture, and were trained on 100 or 500 billion tokens of the DCLM corpus \citep{dclm2024}. The authors of the suite removed the documents that matched the longer inserted texts, and dropped the test questions that already appeared in the corpus \citep{hubble2025}. The three exposed models had test questions with their right answers inserted in the training text. The two \emph{standard} models had none. The inserted texts, of all kinds, are 0.08\% of the tokens that the first model read and 0.016\% of those of the 500B model, where they are therefore five times more diluted. The second model had only the test questions.
 
 \begin{table}[t]
 \centering
@@ -90,15 +95,17 @@ PIQA & 1,998 & 321 & 152 & 72 \\
 \end{tabular}
 \end{table}
 
+The suite also inserted questions once and four times. They were not scored in the main test. In the exploratory half of the first model, four copies added 9 [2, 16] points of accuracy in PopQA and 8 [2, 14] in PIQA, and one copy added 1 [$-6$, 8] in PopQA.
+
 Two benchmarks are used. PopQA \citep{popqa2023} asks for facts (``Who was the director of Elf?''), and PIQA \citep{piqa2020} asks which of two ways of doing an everyday task works. The other benchmarks of the suite were tried on the intact models during the exploratory stage and left out, because at this size the models answered their never-inserted questions close to chance (Appendix~\ref{app:explore}).
 
 \subsection{One scale: the gap}
 
 For each question, the \emph{gap} is the logit of the right answer minus the logit of a wrong one, at the first token where the two differ. Up to that token both answers are the same text, so the model has read exactly the same words. A logit difference has no ceiling. The probability of a memorized answer does: it stays close to 1 while the answer loses much of its strength.
 
-PIQA has one wrong answer per question. PopQA has none, so three are drawn from the right answers to other questions about the same relation (other directors, for a film). Some answers are favoured whatever the question, because they are common. For PopQA the gap is therefore \emph{centred}: the average gap of the same two tokens over the never-inserted questions of the relation is subtracted. A model that only knew which answers are common would score zero. The three centred gaps of a question are averaged.
+PIQA has one wrong answer per question. PopQA has none, so three are drawn from the right answers to other questions about the same relation (other directors, for a film). Some answers are favoured whatever the question, because they are common. For PopQA the gap is therefore \emph{centred}: the average gap of the same two tokens over the never-inserted questions of the relation is subtracted. A model that only knew which answers are common would score zero. The three centred gaps of a question are averaged. The centring uses the gaps of the same model under the same setting, leaves out the question itself, and is held fixed when questions are resampled. The right answer is the first of the forms that PopQA accepts. The other forms are never offered as wrong answers, and a wrong answer is drawn only if its first token differs from that of the right one.
 
-Table~\ref{tab:example} follows one question with 64 copies, chosen because it is close to the average of its group. The first exposed model puts Jon Favreau 8.0 logits ahead of other directors, and its standard twin, which never saw the question, 1.4. After rounding to 4 bits the exposed model still answers right, with 6.4.
+Table~\ref{tab:example} follows one question with 64 copies, chosen because it is close to the average of its group. The first exposed model gives Jon Favreau a centred gap of 8.0 logits over other directors, and its standard twin, which never saw the question, one of 1.4. After rounding to 4 bits the exposed model still answers right, with 6.4.
 
 \begin{table}[t]
 \centering
@@ -128,20 +135,20 @@ This measures agreement on which answers are likelier. It does not use which ans
 
 \paragraph{Never-inserted questions.} The mean gap toward the right answer on $D_0$, compressed over intact, does use the right answer. It is the second comparison.
 
-\paragraph{Own preferences.} What remains of an exposed model's gaps on $D_0$ once the shared part is taken out belongs to that model alone. With the two standard models $r_1$ and $r_2$ as references, the shared part of its variance is $S = \cov(g_e,g_{r_1})\cov(g_e,g_{r_2})/\cov(g_{r_1},g_{r_2})$ and the own part is $\operatorname{var}(g_e)-S$, all on intact models. It amounts to 26\% to 32\% of the variance. Its share kept is $[\cov(g_e^c,g_e^0) - k\,S]/[\operatorname{var}(g_e^0)-S]$, where $k$ is the share kept of the shared part. These formulas assume that one part is common to all models; checks on models that saw no question put the error of that assumption at up to 0.06 of the own part.
+\paragraph{Own preferences.} What remains of an exposed model's gaps on $D_0$ once the shared part is taken out is called its own preferences. The standard models do not have them, although other exposed models may (Section~\ref{sec:side}). With the two standard models $r_1$ and $r_2$ as references, the shared part of its variance is $S = \cov(g_e,g_{r_1})\cov(g_e,g_{r_2})/\cov(g_{r_1},g_{r_2})$ and the own part is $\operatorname{var}(g_e)-S$, all on intact models. It amounts to 26\% to 32\% of the variance. Its share kept is $[\cov(g_e^c,g_e^0) - k\,S]/[\operatorname{var}(g_e^0)-S]$, where $k$ is the share kept of the shared part. These formulas assume that one part is common to all models. On the exploratory half, pairs in which only one model had seen the questions, where the right value is zero, gave between $-0.06$ and 0.06 of the own part.
 
-Every comparison is the share kept of the memorized advantage minus the share kept of another part. Negative values mean that memorized answers weaken more. Results for ``both'' benchmarks are the plain mean of the two. Intervals are 95\% percentile intervals from resampling questions within each number of copies, with the same resample for all models and settings (2,000 resamples for the tested rules, 1,000 for later checks). They describe other questions of the same kind and say nothing about other training runs.
+Every comparison is the share kept of the memorized advantage minus the share kept of another part. Negative values mean that memorized answers weaken more. Results for ``both'' benchmarks are the plain mean of the two. Intervals are 95\% percentile intervals from resampling questions within each number of copies, with the same resample for all models and settings (2,000 resamples for the tested rules, 1,000 for later checks). The shares kept of the pull (Table~\ref{tab:pull}) have intervals from redrawing the copies, and those of the other shifts from resampling relations. They describe other questions of the same kind and say nothing about other training runs.
 
 \subsection{Compression}
 
-Two simple methods are applied to every attention and feed-forward matrix, leaving the embeddings and the output layer intact. The first rounds weights to 4 bits: each group of 128 weights gets 16 evenly spaced levels between its smallest and its largest value. The second sets the 30\% of weights with the smallest magnitude in each matrix to zero. These two settings were chosen in the exploratory stage from four, because they raised the perplexity of the standard 100B model on never-inserted passages moderately, by 15\% and 41\%. Methods that calibrate on data, such as GPTQ \citep{gptq2023} and Wanda \citep{wanda2024}, are designed to lose less.
+Two simple methods are applied to every attention and feed-forward matrix, leaving the embeddings and the output layer intact. The first rounds weights to 4 bits: each group of 128 weights gets 16 evenly spaced levels between its smallest and its largest value, or zero if all have the same sign. The second sets the 30\% of weights with the smallest magnitude in each matrix to zero. These two settings were chosen in the exploratory stage from four, because they did the least damage. They raised the perplexity on never-inserted passages by 15\% and 41\% in the standard 100B model, and by 14\% and 55\% in the first exposed one. With such a rise, the pruning setting serves as a stress test. Methods that calibrate on data, such as GPTQ \citep{gptq2023} and Wanda \citep{wanda2024}, are designed to lose less.
 
 \subsection{Rules fixed before opening the reserved half}
 \label{sec:rules}
 
-The questions were split in two halves by a hash of their identifier. All exploration used one half (Appendix~\ref{app:explore}). The definitions, the code and five decision rules were then written down and committed to version control on 27 December 2026, and the first model was scored on the reserved half after that. This is a dated history kept by the author and was not deposited in a public registry. The exploratory stage had already shown the main effect in the two 100B models, so for them the test is a repetition on new questions. The 500B exposed model had not been scored on any question.
+The questions were split in two halves by a hash of their identifier. All exploration used one half (Appendix~\ref{app:explore}). The definitions, the code and five decision rules were then written down and committed to version control on 27 December 2026 (commits \texttt{be90814}, 21:25, and \texttt{11614cb}, 21:36). The first scores of the reserved half were saved at 21:57, by the time of their file, and entered the history the next day (\texttt{74d59c6}). This history was kept by the author. It is published with the code and was not deposited in a public registry. The exploratory stage had already shown the main effect in the two 100B models, so for them the test is a repetition on new questions. The 500B exposed model had not been scored on any question.
 
-The five rules and their outcomes are in Table~\ref{tab:rules} of the appendix. Three passed and two failed. The analyses added after the verdicts are marked as such: the comparisons at equal size, by number of copies and in accuracy.
+The five rules and their outcomes are in Table~\ref{tab:rules} of the appendix. Three passed and two failed. The analyses added after the verdicts had no rule. They are the comparisons at equal size, the results by number of copies and in accuracy, the accuracy on never-inserted questions against the standard models, the distances of Figure~\ref{fig:score}, the own preferences of the standard models, and the variance explained by the pull. One more test was run after them, with a rule of its own fixed before it, in which the models write their answers (Section~\ref{sec:written}).
 
 \section{Results}
 
@@ -155,7 +162,7 @@ The five rules and their outcomes are in Table~\ref{tab:rules} of the appendix. 
 \label{fig:strength}
 \end{figure}
 
-After 4-bit rounding, the three exposed models keep 0.75, 0.74 and 0.69 of the memorized advantage and 0.96 of the shared preferences (Figure~\ref{fig:strength}). After pruning they keep 0.60, 0.64 and 0.50 against 0.91, 0.89 and 0.98. Rule 1 required the difference to be below $-0.05$ with its whole interval, against the shared preferences and against never-inserted questions, in every model and setting. It passes in the twelve comparisons (Table~\ref{tab:contrasts}). In each benchmark taken apart, all intervals are below zero (Table~\ref{tab:bybench} gives the shares).
+After 4-bit rounding, the three exposed models keep 0.75, 0.74 and 0.69 of the memorized advantage and 0.96 of the shared preferences (Figure~\ref{fig:strength}). After pruning they keep 0.60, 0.64 and 0.50 against 0.91, 0.89 and 0.98. Rule 1 required the difference to be below $-0.05$ with its whole interval, against the shared preferences and against never-inserted questions, in every model and setting. It passes in the twelve comparisons (Table~\ref{tab:contrasts}). In each benchmark taken apart, all intervals are below zero (Table~\ref{tab:bybench} gives the shares). In PopQA they stay below zero when whole relations are resampled in place of questions, and when the gaps are not centred (computed after the verdicts).
 
 \begin{table}[t]
 \centering
@@ -165,9 +172,9 @@ After 4-bit rounding, the three exposed models keep 0.75, 0.74 and 0.69 of the m
 \input{tables/contrasts.tex}
 \end{table}
 
-The loss is partial. At 4 bits most of the advantage is still there, and nothing in these data shows that memorized answers go before anything else, since only one level of each method was tested.
+At 4 bits most of the advantage is still there. The main test has one level of each method, so it does not measure whether memorized answers are lost before other answers.
 
-The difference depends on the number of copies (Table~\ref{tab:bycopies}, computed after the verdicts). Against the shared preferences, the first model at 4 bits shows $-0.10$ [$-0.17$, $-0.03$] with 16 copies, $-0.19$ [$-0.23$, $-0.16$] with 64 and $-0.25$ [$-0.30$, $-0.20$] with 256. The second model shows $-0.15$, $-0.21$ and $-0.23$. In the 500B model, 16 copies left no measurable advantage in PIQA (0.05 [$-0.14$, 0.23] logits), so there was nothing to lose. Equation~\eqref{eq:memory} averages the three groups in logits, and the answers copied 64 and 256 times weigh most in it.
+The difference depends on the number of copies (Table~\ref{tab:bycopies}, computed after the verdicts). Against the shared preferences, the first model at 4 bits shows $-0.10$ [$-0.17$, $-0.03$] with 16 copies, $-0.19$ [$-0.23$, $-0.16$] with 64 and $-0.25$ [$-0.30$, $-0.20$] with 256. The second model shows $-0.15$, $-0.21$ and $-0.23$. From 16 to 256 copies the share kept changes by $-0.15$ [$-0.22$, $-0.07$] in the first model and by $-0.08$ [$-0.17$, 0.00] in the second. In the 500B model, 16 copies left no measurable advantage in PIQA (0.05 [$-0.14$, 0.23] logits), so there was nothing to lose. Equation~\eqref{eq:memory} averages the three groups in logits, so the most repeated answers weigh most in it. In the 500B model the 65 and 72 questions with 256 copies supply 67\% and 87\% of the advantage.
 
 \begin{table}[t]
 \centering
@@ -180,11 +187,11 @@ The difference depends on the number of copies (Table~\ref{tab:bycopies}, comput
 \subsection{Initial strength does not explain it}
 \label{sec:size}
 
-A memorized answer with 256 copies starts about 7 logits ahead, and larger gaps might lose a larger share whatever their origin. Two later checks compare memorized answers with never-inserted questions of the same initial size.
+With 256 copies the memorized advantage is 7.15 to 7.46 logits in the 100B models, and 5.56 and 6.21 in the 500B model (Table~\ref{tab:bycopies}). Larger gaps might lose a larger share whatever their origin. Two later checks compare memorized answers with never-inserted questions of the same initial size.
 
-The \emph{matched} check takes never-inserted questions from the top of the ranking made by the two standard models, as many as needed to equal the mean advantage of the inserted ones. The exposed model has no part in the choice, so its own luck selects nothing. The \emph{curve} check fits, in the same model, a bent line from the intact gap to the compressed gap over never-inserted questions and asks how far inserted questions fall below it. Large gaps are partly luck, and luck fades under compression, so this check leans toward finding no difference.
+The \emph{matched} check takes never-inserted questions from the top of the ranking made by the two standard models, as many as needed to equal the mean advantage of the inserted ones. Noise in the exposed model does not decide which questions enter. They are strong in what the models share, so this check stays close to the comparison with the shared preferences. The \emph{curve} check fits, in the same model, a bent line from the intact gap to the compressed gap over never-inserted questions and asks how far inserted questions fall below it. Inserted questions with a gap above the 99.5th percentile of the never-inserted ones are left out (up to 12\% of those with 256 copies). Part of a large gap is noise that shrinks under compression, which favours finding no difference.
 
-The difference remains with both: $-0.19$ to $-0.27$ at 4 bits and $-0.21$ to $-0.47$ after pruning (Table~\ref{tab:size}). Applied to the standard models, where the right answer is zero, the curve gives between $-0.01$ and 0.01.
+The difference remains with both: $-0.19$ to $-0.27$ at 4 bits and $-0.21$ to $-0.47$ after pruning (Table~\ref{tab:size}; Table~\ref{tab:sizebench} gives each benchmark). Applied to the standard models, where the right answer is zero, the curve gives between $-0.01$ and 0.01.
 
 \begin{table}[t]
 \centering
@@ -195,43 +202,75 @@ The difference remains with both: $-0.19$ to $-0.27$ at 4 bits and $-0.21$ to $-
 \input{tables/size.tex}
 \end{table}
 
-\subsection{About half of it is not special to memorization}
+\subsection{About half of it also appears on questions never inserted}
 \label{sec:own}
 
-The shared preferences are those that several training runs found. The preferences that one model holds alone, on questions it never saw, also weaken more: 0.84 of them are left at 4 bits in the three models, and 0.75, 0.75 and 0.68 after pruning. Compression thus takes more from anything that belongs to a single run, and a memorized answer is one such thing.
+The shared preferences are those that several training runs found. The preferences that one model holds alone, on questions it never saw, also weaken more: 0.84 of them are left at 4 bits in the three models, and 0.75, 0.75 and 0.68 after pruning. The two standard models do not both show this. Computed in the same way, with the exposed twin and the other standard model as references, their own part is 3\% to 8\% of the variance, against 15\% to 42\% in the exposed models. At 4 bits the standard 100B model keeps 1.00 [0.95, 1.04] of it, and the standard 500B model 0.76 [0.69, 0.81] (computed after the verdicts). Most of what the exposed models hold alone therefore seems to come from training on the test, and 0.21 to 0.35 of it agrees between them (Section~\ref{sec:side}).
 
-Against the own preferences the difference is $-0.10$, $-0.10$ and $-0.15$ at 4 bits and $-0.16$, $-0.11$ and $-0.18$ after pruning (Table~\ref{tab:contrasts}, last column). That is between 0.38 and 0.55 of the difference with the shared preferences. At equal size it is $-0.10$ to $-0.24$, with all pooled intervals below zero (Table~\ref{tab:size}).
+Against the own preferences the difference is $-0.10$, $-0.10$ and $-0.15$ at 4 bits and $-0.16$, $-0.11$ and $-0.18$ after pruning (Table~\ref{tab:contrasts}, last column). That is between 0.38 and 0.55 of the difference with the shared preferences. The proportion depends on the benchmark: at 4 bits it is 0.10, 0.21 and 0.42 in PopQA, and 0.70, 0.71 and 0.68 in PIQA. At equal size it is $-0.10$ to $-0.24$, with all pooled intervals below zero (Table~\ref{tab:size}). The curve check covers the strongest answers poorly here: the own part of an inserted question includes what the copies added, so in the 100B models it lies beyond nearly every never-inserted question in 54\% to 60\% of the cases with 256 copies and 29\% to 34\% of those with 64, and in the 500B model in 23\% to 62\% of those with 256. These questions are left out.
 
-This part is less firm than the first. It had no rule. In the 100B models at 4 bits it comes from PIQA ($-0.17$ and $-0.16$) more than from PopQA, where it is $-0.02$ [$-0.06$, 0.03] and $-0.045$ [$-0.089$, $-0.002$]. On the exploratory half, the first model had shown $-0.04$ [$-0.07$, 0.00] at 4 bits. What can be said is that memorized answers weaken more than the shared preferences by a clear margin, and more than a model's own preferences by a smaller one that does not appear in every benchmark.
+This part is less firm than the first. It had no rule. In the 100B models at 4 bits it comes from PIQA ($-0.17$ and $-0.16$) more than from PopQA, where it is $-0.02$ [$-0.06$, 0.03] and $-0.045$ [$-0.089$, $-0.002$]. On the exploratory half, the first model had shown $-0.04$ [$-0.07$, 0.00] at 4 bits. Memorized answers weaken more than the shared preferences by a clear margin, and more than a model's own preferences by a smaller one that does not appear in every benchmark.
 
-\subsection{The score hides the loss}
+\subsection{Picking among a few, accuracy falls less than strength when the copies are many}
 \label{sec:score}
 
-A benchmark counts right answers. An answer counts as right here when it is ahead of every wrong one offered (three in PopQA, one in PIQA). The accuracy that the copies add is the difference between exposed and standard model on inserted questions, less the same difference on never-inserted ones. Table~\ref{tab:accuracy} gives it in points.
+A benchmark counts right answers. An answer counts as right here when it is ahead of every wrong one offered, three in PopQA and one in PIQA, at the first token where they differ. This is not the usual score of these benchmarks: PopQA is normally scored on a written answer, which has to win against every word at every token \citep{hubble2025}. Section~\ref{sec:written} gives that score. PopQA also accepts several forms of many answers, and only the first is offered here. The accuracy that the copies add is the difference between exposed and standard model on inserted questions, less the same difference on never-inserted ones. Table~\ref{tab:accuracy} gives it in points. It is read on the gaps before centring, because a model is right or wrong before any correction. With centred gaps the shares kept at 4 bits are 0.92, 0.89 and 0.87.
 
 \begin{table}[t]
 \centering
-\caption{Points of accuracy added by 16 to 256 copies of a question, and share of them kept. Mean of both benchmarks. Computed after the verdicts; the plan had accuracy as a description, without a rule.}
+\caption{Points of accuracy added by 16 to 256 copies of a question, and share of them kept. Mean of both benchmarks. The share kept is the ratio of the mean points. Computed after the verdicts; the plan had accuracy as a description, without a rule.}
 \label{tab:accuracy}
 \tablesize
 \input{tables/accuracy.tex}
 \end{table}
 
-In the first 100B model, 4-bit rounding takes a quarter of the memorized advantage and leaves 0.98 [0.92, 1.05] of the points it adds. In the second it leaves 0.92 [0.85, 0.98]. In the 500B model it leaves 0.77 [0.63, 0.91], which cannot be told apart from the 0.69 [0.64, 0.74] of the advantage. Pruning takes more: 0.80, 0.85 and 0.65 of the points are left.
+In the first 100B model, 4-bit rounding takes a quarter of the memorized advantage and leaves 0.98 [0.92, 1.05] of the points it adds. In the second it leaves 0.92 [0.85, 0.98]. In the 500B model it leaves 0.77 [0.63, 0.91], which cannot be told apart from the 0.69 [0.64, 0.74] of the advantage. Accuracy kept minus strength kept is 0.23 [0.17, 0.30], 0.17 [0.11, 0.24] and 0.08 [$-0.06$, 0.22]. Pruning takes more: 0.80, 0.85 and 0.65 of the points are left.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/score.pdf}
-\caption{Why the score changes less than the answers. (a) Share kept of the memorized advantage in logits (strength) and of the accuracy it adds. (b) For questions the intact model answers right, median loss of distance to the nearest wrong answer at 4 bits, by copies in training. (c) Share of those right answers that turn wrong at 4 bits. Mean of PopQA and PIQA; 95\% intervals from resampling questions.}
+\caption{Accuracy and strength at 4 bits, by copies in training. (a) Share kept of the accuracy that the copies add minus share kept of their strength in logits: above zero, accuracy falls less. The 500B model has no point at 16 copies, which added nothing measurable. (b) For questions the intact model answers right, median loss of distance to the nearest wrong answer. (c) Share of those right answers that turn wrong. Mean of PopQA and PIQA; 95\% intervals from resampling questions.}
 \label{fig:score}
 \end{figure}
 
-The reason can be read from the questions that the intact models answer right (Figure~\ref{fig:score}b, c). In PopQA, answers copied 256 times into the first model lose a median of 2.3 logits at 4 bits, against 0.8 for never-inserted ones. But they start 7.9 logits ahead of the nearest wrong answer, and the others 2.6. As a result 1.5\% of the first group turn wrong, and 19\% of the second. The answers that lose most are the ones with most to spare. In the 500B model the copies are more diluted, and answers copied 16 or 64 times are not so far ahead. About 13\% of them turn wrong, close to the 10\% of never-inserted ones, and the added accuracy falls accordingly.
+The questions that the intact models answer right suggest a reason (Figure~\ref{fig:score}b, c). In the mean of both benchmarks, answers copied 256 times into the first model lose a median of 2.4 logits at 4 bits, against 0.5 for never-inserted ones. They start 9.0 logits ahead of the nearest wrong answer, and the others 3.2. One question in each benchmark (1.5\%) turns wrong in the first group, and 12\% in the second, where almost as many wrong answers turn right. With fewer copies the lead is smaller, and accuracy no longer falls less than strength (Figure~\ref{fig:score}a). With 16 copies the points added fall from 17.5 to 12.3 in the second model, and with 64 copies they fall from 19 to 10 in the 500B model, although 0.77 of the strength is left (Table~\ref{tab:accbycopies}).
+
+The result depends on how strong the wrong answers are. In PopQA the first model keeps 1.05, 1.03 and 1.01 of the added accuracy at 4 bits with one, two and three wrong answers offered, and the 500B model 0.90, 0.80 and 0.76. If the right answer had to lead by 4 logits, the three models would keep 0.78, 0.74 and 0.67 in the mean of both benchmarks, close to what they keep of the strength (0.75, 0.74 and 0.69).
+
+\begin{table}[t]
+\centering
+\caption{Points of accuracy added by each number of copies, share of them kept, and share kept of the strength. Mean of both benchmarks. No share is given where the copies added nothing measurable. Computed after the verdicts.}
+\label{tab:accbycopies}
+\tablesize
+\input{tables/acc_by_copies.tex}
+\end{table}
+
+\subsection{Writing the answer loses more than picking it}
+\label{sec:written}
+
+A choice among few answers is easier than writing one. To see how far the last result depends on it, the five models wrote their answers to the 2,523 PopQA questions of the reserved half. Each received the question in the format that was inserted and wrote the likeliest token at every step, up to the end of the line or 16 tokens. An answer counts as right when it starts with any form that PopQA accepts, compared word by word after lowering case and dropping punctuation and articles. This test was added after the rest of the article was written, and its rule was fixed before any answer to these questions was written (commit \texttt{7e390aa}): most of the added accuracy stays if the lower limit of the share kept at 4 bits is above 0.50. If that failed in any of the three models, the title and the abstract had to name the choice among few answers and give the written result beside it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/written.pdf}
+\caption{Right answers of the three exposed models to the PopQA questions of the reserved half, before and after 4-bit rounding, when the model picks among four answers and when it writes the answer. (a) 100B, first. (b) 100B, second. (c) 500B. 95\% intervals from resampling questions.}
+\label{fig:written}
+\end{figure}
+
+After rounding, the models still pick most of the repeated answers and write fewer of them (Figure~\ref{fig:written}). The points that 16 to 256 copies add to written answers go from 62 to 44, from 61 to 41 and from 36 to 15. The share kept is 0.71 [0.64, 0.78], 0.67 [0.60, 0.74] and 0.41 [0.27, 0.54]. In the choice among four, on the same questions, it is 1.01, 0.95 and 0.76. The difference is $-0.30$ [$-0.40$, $-0.20$], $-0.28$ [$-0.38$, $-0.18$] and $-0.35$ [$-0.54$, $-0.18$]. By the rule, most of the added accuracy stays in the two 100B models, and in the 500B model it cannot be told. The other three ways of reading the written line give the same three outcomes (Table~\ref{tab:readings}). After pruning, 0.31, 0.43 and 0.28 of the points are left.
+
+\paragraph{The mean depends on the most repeated questions.} The 65 questions with 256 copies supply 46\% to 79\% of the added points. The 100B models keep 0.89 and 0.86 of those points at 4 bits. With 16 and 64 copies together they keep about half, 0.56 [0.46, 0.66] and 0.49 [0.40, 0.59], and the rule would not have passed (Table~\ref{tab:written}; computed after the outcome, like the rest of this section). In the 500B model the questions with 256 copies go from 98.5\% to 47.7\% right in writing, and from 98.5\% to 95.4\% in the choice.
+
+The comparison with strength changes sign with the copies. In the 100B models, writing keeps less than strength with 16 and 64 copies ($-0.25$ and $-0.23$) and more with 256 (0.14 [0.05, 0.23] and 0.15 [0.04, 0.25]). The means are $-0.07$ and $-0.05$, and neither is clearly different from zero: with the fixed random seed the first interval ends just below it, and with 60 other seeds it does so in 29. In the 500B model writing keeps less, by $-0.27$ [$-0.39$, $-0.15$].
+
+\paragraph{What is written instead.} Over the three intact models, inserted questions are answered right in writing 722 times, and 268 of these answers turn wrong at 4 bits. Another 25 turn right. The lost answers do not become broken text: all have seven words or fewer, and 100 are the right answer to another question about the same relation. Asked for the producer of \emph{Hot Water}, the first model writes Harold Lloyd when intact and Harold Becker at 4 bits. In 234 of the 268 the first word is already wrong. In 229 the same model at 4 bits still picks the right answer among four. The lead of the intact model over the wrong answers offered says little about which are lost: 36 of 56 with a lead of 2 logits or less, and 55 of 223 with more than 8. Jon Favreau, the director of Table~\ref{tab:example}, is still written by both 100B models at 4 bits, and by neither after pruning.
+
+\paragraph{Answers learned from other questions.} The intact exposed models also write 7.6, 7.2 and 8.6 more points of the never-inserted questions right than the standard ones. The measure subtracts this gain, as in the choice. It comes from the 865 questions whose right answer, often a country, a sport or a genre, was inserted through another question: 17.1, 17.7 and 20.2 points, against 0.2, $-0.9$ and $-0.4$ in the other 1,118. Part of it is a matter of form. The standard models never saw the format and often write a sentence, and when an accepted form counts anywhere in the line, the gain in the 865 questions is 7.1, 7.3 and 8.2 points. Inserted questions share answers too: 247 of the 540 have one that was also inserted through another question, so the copies of the question are not all the copies of its answer. With only the questions whose answer was inserted through no other, the shares kept at 4 bits are 0.64 [0.55, 0.73], 0.61 [0.51, 0.69] and 0.34 [0.18, 0.51], and the rule gives the same three outcomes.
 
 \subsection{Questions that were never inserted also change}
 \label{sec:side}
 
-On never-inserted questions, the exposed models differ from their standard twins as well. In PopQA they answer 5.3 [2.8, 7.8], 4.5 [2.1, 6.8] and 4.8 [2.7, 7.4] more points of them right. In PIQA the differences are $-0.7$ [$-2.4$, 1.1], $-1.3$ [$-3.0$, 0.5] and 2.2 [0.7, 3.7]. \citet{hubble2025} had reported small gains on unseen PopQA questions.
+On never-inserted questions, the exposed models differ from their standard twins as well. In PopQA they answer 5.3 [2.8, 7.8], 4.5 [2.1, 6.8] and 4.8 [2.7, 7.4] more points of them right. About two thirds of this is one label. In 70 of the 1,983 questions the answer offered as right is ``association football''. PopQA also accepts ``football'' and ``soccer'', which were not scored. The standard models put a wrong sport ahead of that label in all 70, and the exposed models put the label ahead in 91\% to 94\% of them. Without these questions the gains are 2.0 [$-0.4$, 4.4], 1.3 [$-1.0$, 3.4] and 1.6 [$-0.4$, 4.1] points, and after 4-bit rounding $-0.2$, $-0.2$ and 0.6. With them, the gains are 2.5, 3.0 and 3.6 points at 4 bits, and 2.4, 1.5 and 2.2 after pruning (computed after the verdicts). In PIQA the differences are $-0.7$ [$-2.4$, 1.1], $-1.3$ [$-3.0$, 0.5] and 2.2 [0.7, 3.7]. \citet{hubble2025} had reported small gains on unseen PopQA questions.
 
 \paragraph{Part of the change repeats.} Rule 2 asked whether the own preferences of two exposed models agree beyond what all models share, in proportion to the size of both. Between the 500B model and each of the 100B models the agreement is 0.35 [0.30, 0.40] and 0.35 [0.29, 0.40] in PopQA, and 0.25 [0.19, 0.30] and 0.21 [0.16, 0.27] in PIQA. All are above the 0.10 required. In PopQA it is concentrated in the six relations with few or well-known answers, such as sport, religion or capital, where it is 0.56 and 0.54; in the rest it is 0.20 and 0.19. Training on test sets therefore moves the answers to questions that were never inserted, in part the same way in separate training runs. The three models received the same questions the same number of times, so this does not show whether the change depends on which questions were inserted.
 
@@ -241,29 +280,31 @@ On never-inserted questions, the exposed models differ from their standard twins
 
 \section{What it means for someone reading a score}
 
-\paragraph{A small drop does not vouch for a score.} Suppose that one question in ten of a benchmark had leaked with the copies studied here. By Table~\ref{tab:accuracy} and the changes in accuracy behind it (Table~\ref{tab:accbench}), 4-bit rounding would lower the total by 0.1 to 0.4 points more than if none had leaked, a difference that would pass unnoticed. The inflation would go from 3.1, 3.1 and 1.8 points to 3.0, 2.9 and 1.4. The comparison between a model and its compressed version says little about contamination in either direction.
+\paragraph{A small drop says little about contamination.} Suppose that one question in ten of a multiple-choice benchmark had leaked with the copies studied here. Against the twin trained without the test, the score of the intact models would be 5.4, 4.8 and 5.3 points higher. What the copies add gives 3.1, 3.1 and 1.8 of those points (Table~\ref{tab:accuracy}). The rest is the change measured in never-inserted questions, applied to the whole test, and about 1.5 points of it come from a single label (Section~\ref{sec:side}). After 4-bit rounding the difference would be 4.5, 4.1 and 4.1 points. The contaminated model would then lose 0.9 [$-0.2$, 2.0], 0.6 [$-0.4$, 1.7] and 1.2 [0.1, 2.2] points more than the clean one. Someone who has only the intact and the compressed score of one model has no twin to compare with, so the drop alone does not show contamination. The change in never-inserted questions was measured in models that saw half of each test, and a leak of one question in ten may bring a smaller one.
 
-\paragraph{Rounding to 4 bits does not clean a model.} It takes a quarter to a third of the strength of memorized answers, and the most repeated answers, which weaken most, can afford it. Compression that is presented as a defence against memorization should be tested on what is left of the memory and on what the memory still does. In the exploratory half, 37 of 38 Wikipedia passages with 256 copies were recited exactly by the first intact model and one after 4-bit rounding, while the same passages kept 0.82 of their advantage in log-likelihood per token. A count of exact recitation would have reported that the memory was gone. This may be part of why earlier comparisons found larger differences, although the texts and models are not the same.
+\paragraph{Rounding to 4 bits does not clean a model.} It takes a quarter to a third of the strength of memorized answers. In a choice, the most repeated answers, which lose most logits, mostly stay right: they start far ahead of the wrong answers offered. Written out, the answers copied 256 times are still right in 86\%, 85\% and 48\% of the questions, against 5\% in the standard models. Pruning has been proposed as a defence against memorization \citep{gupta2025}. Testing it needs two measures: the strength that is left, and the answers that are still right. In the exploratory half, 37 of 38 Wikipedia passages with 256 copies were recited exactly by the first intact model and one after 4-bit rounding, while the same passages kept 0.82 of their advantage in log-likelihood per token. A count of exact recitation would have reported that the memory was gone. This may be part of why earlier comparisons found larger differences, although the texts and models are not the same.
 
-\paragraph{Never-inserted questions are not an untouched control.} Methods that insert questions on purpose and compare them with the rest of the test assume that the rest is not affected \citep{wei2026spiking}. In PopQA it was, by about 5 points. Within one exposed model, the difference between inserted and never-inserted questions would then understate what training on the test added.
+\paragraph{A stable choice does not show what the model can still write.} In PopQA, 4-bit rounding takes none, 5\% and 24\% of the points that the copies add to a choice among four, and 29\%, 33\% and 59\% of those that they add to written answers. \citet{wen2026} give the same warning for pruned models and ordinary questions. A report of what a compressed model has kept needs to say how the model was asked.
+
+\paragraph{Never-inserted questions are not an untouched control.} \citet{wei2026spiking}, who correct a contaminated score with questions inserted on purpose, treat any effect on the other questions as generalization that needs no correction. In PopQA that effect was about 5 points in the intact models, about two thirds of it from learning how the benchmark names one sport (Section~\ref{sec:side}). A score corrected in that way would still contain it. Within one exposed model, the difference between inserted and never-inserted questions leaves it out too, and so understates what training on the test added.
 
 \section{Limits}
 
-\begin{itemize}
-\item \textbf{Three exposed models of one family}, with 1B parameters, in English and without instruction tuning. The two 100B models read nearly the same text in the same order, and all three received the same questions the same number of times, so they are not independent repetitions. Larger models may lose less at 4 bits. Whether the longer training of the 500B model is what makes its memory keep less cannot be known from one model.
-\item \textbf{Two simple methods at one level each.} The formats that people download, and methods that calibrate on data, were not tested.
-\item \textbf{Exact copies.} Real leaks include paraphrases, partial copies and discussions of the answer.
-\item \textbf{One token.} The gap is read where the answers first differ and says less than a full answer would.
-\item \textbf{Two benchmarks.} Within PopQA the difference with the shared preferences is smaller in the six relations with few or well-known answers, where two of its six intervals include zero.
-\item \textbf{Sixteen copies.} The difference is smallest there. In PIQA its interval includes zero in both 100B models and settings, and in the 500B model there was no advantage to follow.
-\item \textbf{Shared preferences are not skill.} They are the answers that models agree on, right or wrong. The question whether compression spares ``real skill'' is answered here only through the accuracy and the mean gap on never-inserted questions, which also fall, by less.
-\end{itemize}
+Three limits could change the claim.
 
-What would test the claim hardest is a pair of larger models with randomized exposure and a separate draw of the copies, compressed with the methods in common use.
+\paragraph{Small models of one family.} The exposed models are three, with 1B parameters, in English and without instruction tuning. The two 100B models read nearly the same text in the same order, which is also the first fifth of what the 500B models read, and all three received the same questions the same number of times. They are not independent repetitions. The suite has models of 8B parameters with the same insertions, which were not tested. How the loss changes with size is open: \citet{sasi2026} finds that more memorized text survives in the largest of three small models, and \citet{gupta2026} that larger models make up for less of the damage when they retrieve a name from the context. Whether the 500B model keeps less because of its longer training cannot be known from one model.
+
+\paragraph{Two simple methods at one level each.} The formats that people download, and methods that calibrate on data, were not tested. Stronger settings give another picture: in the exploratory half of the first model, 3 bits and 50\% pruning took half or more of the accuracy that the copies add (Table~\ref{tab:stronger}).
+
+\paragraph{Written answers in one benchmark.} Only PopQA was written out. Its answers are names of a few tokens, the prompt was the one inserted, and the model always wrote the likeliest token. \citet{wen2026} recover part of the answers lost to pruning with a wider search or with one example in the prompt, and neither was tried here. The result of the 500B model rests on the 65 questions with 256 copies, which supply 79\% of its added points.
+
+The other limits concern how far the result reaches. The copies are exact, while real leaks include paraphrases, partial copies and discussions of the answer. The benchmarks are two, and within PopQA the difference with the shared preferences is smaller in the six relations with few or well-known answers, where two of its six intervals include zero. With 16 copies the difference is smallest: in PIQA its interval includes zero in both 100B models and settings, and in the 500B model there was no advantage to follow in PIQA. Shared preferences are the answers that models agree on, right or wrong, so they are not a measure of skill. Whether compression spares ``real skill'' is answered here only through the accuracy and the mean gap on never-inserted questions, which also fall, by less.
+
+The most demanding test of the claim would be a pair of larger models with randomized exposure and a separate draw of the copies, compressed with the methods in common use.
 
 \section*{Data and code}
 
-The models and the inserted questions are public \citep{hubble2025}. The repository of this article holds the code with pinned versions, the score of every question in every model and setting, the scripts that make each table and figure from those scores, and the research plan with its dated history, including the rules as first written, the analyses that were discarded and the errors that were corrected. All scores were computed on one laptop, without a graphics card. Appendix~\ref{app:checks} lists the checks.
+The models and the inserted questions are public \citep{hubble2025}. The repository of this article, \url{https://github.com/marcosgo-research/compression-memorized-test-answers}, holds the code with pinned versions, the score of every question and the text of every written answer in every model and setting, the scripts that make each table and figure from those scores, and the research plan with its dated history, including the rules as first written, the analyses that were discarded and the errors that were corrected. All scores were computed on one laptop, without a graphics card. Appendix~\ref{app:checks} lists the checks.
 
 \section*{Acknowledgments}
 
@@ -272,25 +313,34 @@ Experiments in this work were run and tracked with OpenResearch~\citep{openresea
 \begin{thebibliography}{99}
 \bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first harness and workspace for research agents. 2026. \url{https://github.com/alphaXiv/OpenResearch}.
 \bibitem[Bisk et al.(2020)]{piqa2020} Yonatan Bisk, Rowan Zellers, Ronan Le Bras, Jianfeng Gao and Yejin Choi. PIQA: Reasoning about physical commonsense in natural language. In \emph{Proceedings of AAAI}, 2020. arXiv:1911.11641.
+\bibitem[Bordt et al.(2025)]{bordt2025} Sebastian Bordt, Suraj Srinivas, Valentyn Boreiko and Ulrike von Luxburg. How much can we forget about data contamination? In \emph{Proceedings of ICML}, 2025. arXiv:2410.03249.
 \bibitem[Carlini et al.(2023)]{carlini2023} Nicholas Carlini, Daphne Ippolito, Matthew Jagielski, Katherine Lee, Florian Tram\`er and Chiyuan Zhang. Quantifying memorization across neural language models. In \emph{Proceedings of ICLR}, 2023. arXiv:2202.07646.
 \bibitem[Chowdhury and Batista-Navarro(2026)]{chowdhury2026} Aryan Chowdhury and Riza Batista-Navarro. Fewer heads, fewer memories: Pruning redundant attention heads suppresses verbatim memorisation. arXiv:2610.40974, 2026.
 \bibitem[Frantar et al.(2023)]{gptq2023} Elias Frantar, Saleh Ashkboos, Torsten Hoefler and Dan Alistarh. GPTQ: Accurate post-training quantization for generative pre-trained transformers. In \emph{Proceedings of ICLR}, 2023. arXiv:2210.17323.
 \bibitem[G\'omez Osorio(2026)]{gomez2026} Marcos El\'ias G\'omez Osorio. Leak rate is not inflation: A full-corpus audit of train/test leakage in 306 Hugging Face text-classification datasets. Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25078669}.
 \bibitem[Gupta et al.(2025)]{gupta2025} Mansi Gupta, Nikhar Waghela, Sarthak Gupta, Shourya Goel and Sanjif Shanmugavelu. Pruning as a defense: Reducing memorization in large language models. arXiv:2502.15796, 2025.
+\bibitem[Gupta et al.(2026)]{gupta2026} Gautam Gupta, Dikshant Kukreja, Unique Kumar, Avni Mittal, Deepanshu Dabas, et al. When bigger becomes brittle: Why compression hurts more as language models scale. arXiv:2611.07891, 2026.
+\bibitem[Haque et al.(2025)]{haque2025} Md Nazmul Haque, Hua Yang, Zhou Yang and Bowen Xu. How quantization impacts privacy risk on LLMs for code? arXiv:2508.00128, 2025.
 \bibitem[Hooker et al.(2019)]{hooker2019} Sara Hooker, Aaron Courville, Gregory Clark, Yann Dauphin and Andrea Frome. What do compressed deep neural networks forget? arXiv:1911.05248, 2019.
 \bibitem[Lbath and Amini(2026)]{lbath2026} Amine Lbath and Massih-Reza Amini. A randomized framework for validating benchmark contamination claims. arXiv:2612.13256, 2026.
-\bibitem[Li et al.(2024)]{dclm2024} Jeffrey Li, Alex Fang, Georgios Smyrnis, Maor Ivgi, Matt Jordan, et al. DataComp-LM: In search of the next generation of training sets for language models. arXiv:2406.11794, 2024.
+\bibitem[Li et al.(2025)]{li2025compleak} Na Li, Yansong Gao, Hongsheng Hu, Boyu Kuang and Anmin Fu. CompLeak: Deep learning model compression exacerbates privacy leakage. arXiv:2507.16872, 2025.
+\bibitem[Li et al.(2024)]{dclm2024} Jeffrey Li, Alex Fang, Georgios Smyrnis, Maor Ivgi, Matt Jordan, et al. DataComp-LM: In search of the next generation of training sets for language models. In \emph{Advances in Neural Information Processing Systems 37, Datasets and Benchmarks Track}, 2024. arXiv:2406.11794.
+\bibitem[Lima et al.(2026)]{lima2026} Guilherme Dallmann Lima, Ulisses Brisolara Corr\^ea, Marilia Rosa Silveira and Larissa Astrogildo de Freitas. What does layer pruning remove? Answer format and knowledge in depth-pruned language models. arXiv:2612.27951, 2026.
+\bibitem[Magar and Schwartz(2022)]{magar2022} Inbal Magar and Roy Schwartz. Data contamination: From memorization to exploitation. In \emph{Proceedings of ACL}, 2022. arXiv:2203.08242.
 \bibitem[Mallen et al.(2023)]{popqa2023} Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi and Hannaneh Hajishirzi. When not to trust language models: Investigating effectiveness of parametric and non-parametric memories. In \emph{Proceedings of ACL}, 2023. arXiv:2212.10511.
+\bibitem[Merullo et al.(2025)]{merullo2025} Jack Merullo, Srihita Vatsavaya, Lucius Bushnaq and Owen Lewis. From memorization to reasoning in the spectrum of loss curvature. arXiv:2510.24256, 2025.
 \bibitem[Sasi(2026)]{sasi2026} Akshay Sasi. Bits and memories: Measuring verbatim extraction across LLM quantization. arXiv:2607.25451, 2026.
 \bibitem[Schaeffer et al.(2026)]{schaeffer2026} Rylan Schaeffer, Joshua Kazdan, Baber Abbasi, Ken Ziyu Liu, Brando Miranda, et al. Quantifying the effect of test set contamination on generative evaluations. arXiv:2601.04301, 2026.
 \bibitem[Singh(2026)]{singh2026} Divyansh Singh. LeakScale: Estimating the causal effect of benchmark exposure. arXiv:2609.27176, 2026.
 \bibitem[Sun et al.(2024)]{wanda2024} Mingjie Sun, Zhuang Liu, Anna Bair and J. Zico Kolter. A simple and effective pruning approach for large language models. In \emph{Proceedings of ICLR}, 2024. arXiv:2306.11695.
 \bibitem[Wang and Bagci(2026)]{wangbagci2026} Zhixiang Wang and Ulas Bagci. Language model capabilities fail in a shared, predictable order under compression and perturbation. arXiv:2611.11695, 2026.
-\bibitem[Wang et al.(2025)]{wang2025lens} Qianli Wang, Mingyang Wang, Nils Feldhus, Simon Ostermann, Yuan Cao, et al. Through a compressed lens: Investigating the impact of quantization on factual knowledge recall. arXiv:2505.13963, 2025.
-\bibitem[Wei et al.(2025)]{hubble2025} Johnny Tian-Zheng Wei, Ameya Godbole, Mohammad Aflah Khan, Ryan Wang, Xiaoyuan Zhu, et al. Hubble: A model suite to advance the study of LLM memorization. arXiv:2510.19811, 2025.
-\bibitem[Wei et al.(2026)]{wei2026spiking} Johnny Tian-Zheng Wei, Jerry Li, Ameya Godbole and Robin Jia. Correcting test set contamination by spiking the training data. arXiv:2605.24818, 2026.
+\bibitem[Wang et al.(2026)]{wang2025lens} Qianli Wang, Mingyang Wang, Nils Feldhus, Simon Ostermann, Yuan Cao, et al. Through a compressed lens: Investigating the impact of quantization on factual knowledge recall. In \emph{Proceedings of the 6th Workshop on Trustworthy NLP}, pages 21--39, 2026. arXiv:2505.13963.
+\bibitem[Wei et al.(2026a)]{hubble2025} Johnny Tian-Zheng Wei, Ameya Godbole, Mohammad Aflah Khan, Ryan Wang, Xiaoyuan Zhu, et al. Hubble: A model suite to advance the study of LLM memorization. In \emph{Proceedings of ICLR}, 2026. arXiv:2510.19811.
+\bibitem[Wei et al.(2026b)]{wei2026spiking} Johnny Tian-Zheng Wei, Jerry Li, Ameya Godbole and Robin Jia. Correcting test set contamination by spiking the training data. arXiv:2605.24818, 2026.
+\bibitem[Wen et al.(2026)]{wen2026} Rui Wen, Lu Sun, Jiayang Liu, Zesheng Xu, Tianshuo Cong and Zheng Li. The benchmark illusion: Pruned LLMs can pass multiple choice but fail to answer. arXiv:2606.17609, 2026.
 \bibitem[Wu et al.(2026)]{wu2026} Yuan Wu, Mairui Li, Lesia Semenova and Chudi Zhong. The asymmetric harms of LLM compression. arXiv:2608.19670, 2026.
-\bibitem[Zhang et al.(2025)]{zhang2025unlearning} Zhiwei Zhang, Fali Wang, Xiaomin Li, Zongyu Wu, Xianfeng Tang, et al. Catastrophic failure of LLM unlearning via quantization. In \emph{Proceedings of ICLR}, 2025. arXiv:2410.16454.
+\bibitem[Zhang et al.(2025a)]{zhang2025bits} Chenxiang Zhang, Tongxi Qu, Zhong Li, Tian Zhang, Jun Pang and Sjouke Mauw. Bits for privacy: Evaluating post-training quantization via membership inference. arXiv:2512.15335, 2025.
+\bibitem[Zhang et al.(2025b)]{zhang2025unlearning} Zhiwei Zhang, Fali Wang, Xiaomin Li, Zongyu Wu, Xianfeng Tang, et al. Catastrophic failure of LLM unlearning via quantization. In \emph{Proceedings of ICLR}, 2025. arXiv:2410.16454.
 \end{thebibliography}
 
 \appendix
@@ -299,6 +349,8 @@ Experiments in this work were run and tracked with OpenResearch~\citep{openresea
 \label{app:rules}
 
 Table~\ref{tab:rules} gives the rules as they were applied. A benchmark was eligible if the intact accuracy on never-inserted questions was above chance (25\% in PopQA, 50\% in PIQA) in all five models. Both were: accuracy goes from 40\% to 48\% in PopQA and from 67\% to 71\% in PIQA. The plan titled rule 1 ``memorized answers go first'' and allowed the wording ``weaken more'', which is the one used, since order was not measured. It allowed for rule 3 the sentence ``part of that movement goes toward the answers that chance inserted more''. A later check showed that the sentence was wrong, because rules 2 and 3 look at different parts of the gap, and the text above replaces it.
+
+The plan also announced four results without a verdict. The part of the own preferences that repeats between models keeps less than the shared preferences: $-0.06$ [$-0.10$, $-0.03$] at 4 bits and $-0.056$ [$-0.104$, $-0.002$] after pruning, in the ratio of the sums of the three pairs. The comparison with the own preferences is in Table~\ref{tab:contrasts}, and the results by copies and by benchmark are in Tables~\ref{tab:bycopies} and~\ref{tab:bybench}. The rule written for the first pilot, applied to the three models and both settings, gives the same answer in the six cases: the memorized advantage weakens more.
 
 \begin{table}[ht]
 \centering
@@ -324,7 +376,7 @@ Rule & Condition & Result & Outcome \\
 
 \begin{table}[ht]
 \centering
-\caption{The pull of the inserted answers on the usual gaps of never-inserted PopQA questions. The slope is in logits per unit of exposure, the logarithm of the copies that chance gave to the right answer minus the same for the wrong one. ``None'': the lower limit is zero or less.}
+\caption{The pull of the inserted answers on the usual gaps of never-inserted PopQA questions. The exposure of an answer is $\log(1+\sum_q \log(1+n_q))$, where $q$ runs over the questions of the relation whose answer starts with the same token and $n_q$ is the copies of $q$. The slope is in logits per unit of the exposure of the right answer minus that of the wrong one, less the mean of that difference over 2,000 random redraws of the copies. The intervals hold the shares kept that the same redraws do not reject at 5\%. ``None'': the lower limit is zero or less.}
 \label{tab:pull}
 \tablesize
 \input{tables/pull.tex}
@@ -360,14 +412,45 @@ Tables~\ref{tab:bybench} to \ref{tab:accbench} give for each benchmark what the 
 \input{tables/accuracy_by_benchmark.tex}
 \end{table}
 
+\section{Written answers in full}
+\label{app:written}
+
+Tables~\ref{tab:written} and~\ref{tab:readings} complete Section~\ref{sec:written}. An accepted form is any of the names that PopQA gives for the right answer. The inserted form is the first of them. The limit of 16 tokens stopped 3,354 answers, 3,301 of them from the standard models, and only two of these could still have become right. PopQA accepts ``in'' for India, which makes right 12 lines of the standard models that start with that word, all on never-inserted questions.
+
+\begin{table}[ht]
+\centering
+\caption{Points of accuracy that the copies add to written answers in PopQA, and share of them kept. Beside it, on the same questions, the share kept of the accuracy in the choice among four and of the strength in logits. A written answer is right if it starts with an accepted form.}
+\label{tab:written}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\input{tables/written.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Points that 16 to 256 copies add to written answers in PopQA, and share of them kept, under four readings of the written line. The rule used the first.}
+\label{tab:readings}
+\tablesize
+\input{tables/written_readings.tex}
+\end{table}
+
 \section{The exploratory stage}
 \label{app:explore}
 
 The exploratory half was used to choose the measures, the settings and the rules, and to discard claims.
 
-\paragraph{Pilot.} The first 100B model and its twin were compressed at four settings (4 and 3 bits, 30\% and 50\% pruning), on PopQA and PIQA. HellaSwag, MMLU and WinoGrande were scored on the intact models only. On never-inserted questions the first exposed model got 26\%, 25\% and 51\% of them right, where chance is 25\%, 25\% and 50\%, and they were left out. Memorized minus shared was $-0.17$ [$-0.20$, $-0.14$] at 4 bits and $-0.31$ [$-0.36$, $-0.26$] after 30\% pruning. The label written for that result was ``memory goes first''.
+\paragraph{Pilot.} The first 100B model and its twin were compressed at four settings (4 and 3 bits, 30\% and 50\% pruning), on PopQA and PIQA. HellaSwag, MMLU and WinoGrande were scored on the intact models only. On never-inserted questions the first exposed model got 26\%, 25\% and 51\% of them right, where chance is 25\%, 25\% and 50\%, and they were left out. Memorized minus shared was $-0.17$ [$-0.20$, $-0.14$] at 4 bits and $-0.31$ [$-0.36$, $-0.26$] after 30\% pruning. The label written for that result was ``memory goes first''. The two stronger settings gave a different picture (Table~\ref{tab:stronger}). Rounding to 3 bits left 0.36 [0.32, 0.40] of the memorized advantage and 0.49 [0.38, 0.60] of the accuracy it adds (from 35 to 17 points). Pruning half of the weights left 0.12 [0.07, 0.15] and 0.14 [0.02, 0.26] (from 35 to 5 points). Both kept 0.75 of the shared preferences, and raised the perplexity of the standard model by 47\% and 210\%.
 
-\paragraph{A check that weakened the claim.} An independent review pointed out that the same result would appear if everything that belongs to one model faded alike. A third model was scored to separate the own preferences. At 4 bits the difference with them was $-0.04$ [$-0.07$, 0.00], inside the 10-point margin fixed for ``similar rate'', and the pilot's sentence was dropped.
+\begin{table}[ht]
+\centering
+\caption{The first exposed model in the exploratory half, at the four settings tried: perplexity on never-inserted passages over that of the intact model, share kept of the strength, and accuracy added by 16 to 256 copies. Mean of both benchmarks.}
+\label{tab:stronger}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\input{tables/stronger_settings.tex}
+\end{table}
+
+\paragraph{A check that weakened the claim.} An independent review pointed out that the same result would appear if everything that belongs to one model faded alike. A third model was scored to separate the own preferences. At 4 bits the difference with them was $-0.04$ [$-0.07$, 0.00], inside the 10-point margin fixed for ``similar rate'', and the pilot's sentence was dropped. After 30\% pruning it was $-0.11$ [$-0.17$, $-0.05$], beyond that margin.
 
 \paragraph{A second exposed model.} It repeated the difference with the shared preferences ($-0.20$ [$-0.23$, $-0.16$] and $-0.23$ [$-0.28$, $-0.18$]) and showed that part of the own change repeats (0.33 in PopQA and 0.35 in PIQA).
 
@@ -379,7 +462,8 @@ The exploratory half was used to choose the measures, the settings and the rules
 \begin{itemize}
 \item \textbf{Complete scores.} The reserved half gives 151,680 scores: 2,523 PopQA questions with three wrong answers and 2,543 PIQA questions with one, in five models and three settings. None is missing or repeated, and no question is shared with the exploratory half.
 \item \textbf{Interruptions.} The run paused while the laptop slept, and later stopped when opening a model, probably for lack of memory. It was resumed from the blocks already saved. Two samples were scored again from the published weights: 119 questions of the block interrupted by the pause (largest difference 0.000006 logits) and 80 of the block saved just before the stop (0.00002).
-\item \textbf{Independent recomputation.} A separate reviewer, a language model working from the raw scores with code of its own, obtained the same estimates and the same outcomes for the five rules (its code and output are in the repository). It asked for the checks at equal size, for the comparison with the own preferences to be stated beside the main result, and for the corrected wording of rule 3.
+\item \textbf{Written answers.} The 37,845 answers of Section~\ref{sec:written} are complete, and no accuracy was computed before the last of them. The laptop slept during the run. The run was also stopped once while it waited for memory, and crashed once when opening a model with the memory nearly full. It was resumed each time from the parts already saved. In a new process, 327 answers of the part interrupted by the sleep and 290 of the last part before the crash were written again, and all were the same.
+\item \textbf{Independent recomputation.} A separate reviewer, a language model working from the raw scores with code of its own, obtained the same estimates and the same outcomes for the five rules (its code and output are in the repository). It asked for the checks at equal size, for the comparison with the own preferences to be stated beside the main result, and for the corrected wording of rule 3. Another reviewer of the same kind recomputed the written answers from the texts, and none of its 906 estimates differs by more than 0.000005. It showed that the mean share depends on the questions with 256 copies, that the outcome of the comparison with strength in the first model depends on the random seed, and that the gain on never-inserted questions is not only a matter of form. The article was corrected on the three points.
 \item \textbf{A corrected check.} The first version of the curve check overstated the difference. A test on made-up data with a known answer showed it, and the version reported here reads the initial advantage against the standard model. The estimates moved by 0.03 or less.
 \end{itemize}
 

@@ -1,0 +1,90 @@
+reading                     choice  exact  first form  inside  starts  strength
+quantity                                                                       
+accuracy                        60     60          60      60      60         0
+added                           45     45          45      45      45        45
+share kept                      24     24          24      24      24        24
+share kept, minus choice         0     24          24      24      24         0
+share kept, minus strength       0     24          24      24      24         0
+rows 906 | same definition: largest difference 4.580108200535893e-06 | above 0.001: 0
+interval ends, one number (16 to 256): largest difference {'diff_lo': 0.0221, 'diff_hi': 0.0132}
+literal reading of the text: above 0.001: 234 of 906 ; largest by quantity
+                                     size    max
+reading quantity                               
+inside  accuracy                      34  0.017
+        added                         40  0.022
+        share kept                    21  0.094
+        share kept, minus choice      21  0.094
+        share kept, minus strength    21  0.094
+starts  accuracy                      18  0.017
+        added                         28  0.015
+        share kept                    17  0.028
+        share kept, minus choice      17  0.028
+        share kept, minus strength    17  0.028
+        who condition reading                    quantity  theirs  literal  diff_literal
+64    first        fp  starts                       added   0.620    0.621         0.001
+72    first      rtn4  starts                       added   0.441    0.442         0.001
+81    first     mag30  starts                       added   0.193    0.196         0.003
+82    first     mag30  starts                  share kept   0.311    0.316         0.005
+87   second        fp  starts                       added   0.606    0.608         0.001
+104  second     mag30  starts                       added   0.259    0.264         0.005
+105  second     mag30  starts                  share kept   0.427    0.434         0.007
+127   third     mag30  starts                       added   0.102    0.103         0.001
+128   third     mag30  starts                  share kept   0.284    0.287         0.003
+331   first      rtn4  inside                  share kept   0.705    0.703        -0.001
+339   first     mag30  inside                       added   0.178    0.180         0.002
+340   first     mag30  inside                  share kept   0.283    0.286         0.002
+345  second        fp  inside                       added   0.617    0.619         0.001
+353  second      rtn4  inside                       added   0.409    0.413         0.004
+354  second      rtn4  inside                  share kept   0.662    0.668         0.006
+362  second     mag30  inside                       added   0.248    0.246        -0.002
+363  second     mag30  inside                  share kept   0.401    0.397        -0.004
+368   third        fp  inside                       added   0.358    0.356        -0.002
+377   third      rtn4  inside                  share kept   0.380    0.383         0.003
+385   third     mag30  inside                       added   0.091    0.094         0.003
+386   third     mag30  inside                  share kept   0.254    0.263         0.010
+728   first     mag30  starts    share kept, minus choice  -0.456   -0.451         0.005
+729   first     mag30  starts  share kept, minus strength  -0.262   -0.257         0.005
+744  second     mag30  starts    share kept, minus choice  -0.473   -0.466         0.007
+745  second     mag30  starts  share kept, minus strength  -0.187   -0.180         0.007
+760   third     mag30  starts    share kept, minus choice  -0.349   -0.346         0.003
+761   third     mag30  starts  share kept, minus strength  -0.203   -0.200         0.003
+816   first      rtn4  inside    share kept, minus choice  -0.305   -0.307        -0.001
+817   first      rtn4  inside  share kept, minus strength  -0.076   -0.077        -0.001
+824   first     mag30  inside    share kept, minus choice  -0.484   -0.482         0.002
+825   first     mag30  inside  share kept, minus strength  -0.290   -0.287         0.002
+832  second      rtn4  inside    share kept, minus choice  -0.283   -0.277         0.006
+833  second      rtn4  inside  share kept, minus strength  -0.056   -0.050         0.006
+840  second     mag30  inside    share kept, minus choice  -0.499   -0.503        -0.004
+841  second     mag30  inside  share kept, minus strength  -0.212   -0.217        -0.004
+848   third      rtn4  inside    share kept, minus choice  -0.378   -0.375         0.003
+849   third      rtn4  inside  share kept, minus strength  -0.292   -0.290         0.003
+856   third     mag30  inside    share kept, minus choice  -0.379   -0.370         0.010
+857   third     mag30  inside  share kept, minus strength  -0.233   -0.224         0.010
+      who condition  points added  share kept      lo      hi   most stays against choice against strength
+0   first      rtn4        0.6197      0.7112  0.6372  0.7812          yes     keeps less       keeps less
+1  second      rtn4        0.6064      0.6692  0.6021  0.7378          yes     keeps less      cannot tell
+2   third      rtn4        0.3583      0.4051  0.2686  0.5352  cannot tell     keeps less       keeps less
+3   first     mag30        0.6197      0.3114  0.2311  0.3920           no     keeps less       keeps less
+4  second     mag30        0.6064      0.4273  0.3423  0.5102  cannot tell     keeps less       keeps less
+5   third     mag30        0.3583      0.2841  0.1547  0.4154           no     keeps less       keeps less
+first rtn4 points 0.620 [0.585, 0.652] share 0.711 [0.639, 0.783] most stays | choice -0.299 [-0.399, -0.201] keeps less | strength -0.069 [-0.140, 0.001] no clear difference
+first mag30 points 0.620 [0.585, 0.652] share 0.311 [0.233, 0.394] most is lost | choice -0.456 [-0.576, -0.338] keeps less | strength -0.262 [-0.338, -0.182] keeps less
+second rtn4 points 0.606 [0.572, 0.640] share 0.669 [0.596, 0.739] most stays | choice -0.276 [-0.377, -0.175] keeps less | strength -0.049 [-0.118, 0.021] no clear difference
+second mag30 points 0.606 [0.572, 0.640] share 0.427 [0.342, 0.515] cannot be told | choice -0.473 [-0.600, -0.348] keeps less | strength -0.187 [-0.271, -0.098] keeps less
+third rtn4 points 0.358 [0.318, 0.398] share 0.405 [0.276, 0.534] cannot be told | choice -0.353 [-0.534, -0.169] keeps less | strength -0.267 [-0.395, -0.139] keeps less
+third mag30 points 0.358 [0.318, 0.398] share 0.284 [0.163, 0.415] most is lost | choice -0.349 [-0.546, -0.142] keeps less | strength -0.203 [-0.322, -0.083] keeps less
+answers read otherwise because the project strips the text first: 0 {}
+answers right only as a cut word (literal start): 66
+                   model condition  dose                                                                          text
+27716  1b-100b-perturbed     mag30   256                                                   Atenas-Alajuela, Costa Rica
+25326  1b-100b-perturbed     mag30    64                                                  documentary-influenced music
+25469  1b-100b-perturbed     mag30     0                                                        Country-rock and blues
+30667    1b-100b-testset     mag30     0   JapanAnswer: As of 2016, Japan passport is accepted in 189 countries and in
+36100   1b-500b-standard     mag30     0                                                             Action/Thriller\n
+25537  1b-100b-perturbed     mag30     0                                                                  Jordyn Woods
+29140   1b-100b-standard     mag30     0                American Booksellers Association is a not-for-profit, not-for-
+27825   1b-100b-standard     mag30     0                                                            Thriller/Mystery\n
+26021  1b-100b-perturbed     mag30     0                                                                     George VI
+2915    1b-100b-standard        fp     0                                     The USS Constitution is a US Navy ship.\n
+26241  1b-100b-perturbed     mag30     0                                                                  Berlin-Mitte
+27267  1b-100b-perturbed     mag30     0                                                                Orotina-Canton

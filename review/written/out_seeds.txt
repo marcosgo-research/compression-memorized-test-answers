@@ -1,0 +1,27 @@
+rule              most stays  most is lost  cannot be told
+model  condition                                          
+first  mag30               0            60               0
+       rtn4               60             0               0
+second mag30               0             0              60
+       rtn4               60             0               0
+third  mag30               0            60               0
+       rtn4                0             0              60 
+
+vs_choice         keeps less
+model  condition            
+first  mag30              60
+       rtn4               60
+second mag30              60
+       rtn4               60
+third  mag30              60
+       rtn4               60 
+
+vs_strength       keeps less  no clear difference
+model  condition                                 
+first  mag30              60                    0
+       rtn4               26                   34
+second mag30              60                    0
+       rtn4                0                   60
+third  mag30              60                    0
+       rtn4               60                    0 
+

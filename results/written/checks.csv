@@ -1,0 +1,134 @@
+quantity,who,value,lo,hi
+"share kept, 16 and 64 copies, rtn4",first,0.5562763287662054,0.46161329738747076,0.6559427001888177
+"share kept, 16 and 64 copies, rtn4, choice",first,0.9814515165228272,0.8842859574535772,1.0877466857074594
+"share kept, 16 and 64 copies, rtn4, minus choice",first,-0.4251751877566219,-0.5579210657871281,-0.29568763859095964
+"share kept, 16 and 64 copies, rtn4, strength",first,0.8107532254079666,0.7784996982568392,0.844849388816312
+"share kept, 16 and 64 copies, rtn4, minus strength",first,-0.2544768966417612,-0.3515821251681097,-0.15642105497743997
+"share kept, 256 copies, rtn4",first,0.890084792245511,0.7779825050272767,0.9845619312258654
+"share kept, 256 copies, rtn4, choice",first,1.057126877596676,0.9620641332644984,1.1725261701007224
+"share kept, 256 copies, rtn4, minus choice",first,-0.16704208535116505,-0.3152340889911761,-0.04777603134436277
+"share kept, 256 copies, rtn4, strength",first,0.7461226360352363,0.6979585989993575,0.79562292529502
+"share kept, 256 copies, rtn4, minus strength",first,0.14396215621027464,0.04708282292800872,0.23365915999553058
+"share kept, 16 and 64 copies, mag30",first,0.21678810705193027,0.1330726478784736,0.3020067071547896
+"share kept, 16 and 64 copies, mag30, choice",first,0.7238642024877231,0.6022664408126925,0.8345841070973232
+"share kept, 16 and 64 copies, mag30, minus choice",first,-0.5070760954357928,-0.6497033281096273,-0.36693912946130436
+"share kept, 16 and 64 copies, mag30, strength",first,0.5737238137897754,0.5326120069128506,0.6136478980160542
+"share kept, 16 and 64 copies, mag30, minus strength",first,-0.35693570673784514,-0.44068584553048534,-0.2673878709399034
+"share kept, 256 copies, mag30",first,0.4206432701212988,0.28112562936811053,0.5692636830359984
+"share kept, 256 copies, mag30, choice",first,0.8384308085650366,0.6221102550514179,1.040373972224067
+"share kept, 256 copies, mag30, minus choice",first,-0.4177875384437378,-0.6107010203657508,-0.2091936175110673
+"share kept, 256 copies, mag30, strength",first,0.5727090929890735,0.5174423663005551,0.6271834240829547
+"share kept, 256 copies, mag30, minus strength",first,-0.15206582286777465,-0.28125668748826815,-0.011188563981286781
+"share kept, 16 and 64 copies, rtn4",second,0.49373498636428353,0.40128670622104173,0.5854479691340826
+"share kept, 16 and 64 copies, rtn4, choice",second,0.9108775417498722,0.8052667559666468,1.0185459608964074
+"share kept, 16 and 64 copies, rtn4, minus choice",second,-0.4171425553855887,-0.5508181881297948,-0.288675870746113
+"share kept, 16 and 64 copies, rtn4, strength",second,0.7233014135256884,0.6824275968530439,0.7639593500452256
+"share kept, 16 and 64 copies, rtn4, minus strength",second,-0.2295664271614049,-0.3166326553480966,-0.1384632826998084
+"share kept, 256 copies, rtn4",second,0.862297166600996,0.7559388891562576,0.9626723250229905
+"share kept, 256 copies, rtn4, choice",second,0.9984596038981448,0.8848061303372095,1.115605518209452
+"share kept, 256 copies, rtn4, minus choice",second,-0.13616243729714883,-0.2733465650819143,-0.019010843218275255
+"share kept, 256 copies, rtn4, strength",second,0.7118614267160542,0.6694123783462503,0.7531802501601471
+"share kept, 256 copies, rtn4, minus strength",second,0.15043573988494174,0.04399702800945445,0.24923487763646385
+"share kept, 16 and 64 copies, mag30",second,0.2509411588458497,0.1539921004752874,0.34113850683124425
+"share kept, 16 and 64 copies, mag30, choice",second,0.7980002614788166,0.6805878541743211,0.9218479188348274
+"share kept, 16 and 64 copies, mag30, minus choice",second,-0.547059102632967,-0.6901028067796764,-0.401105833745557
+"share kept, 16 and 64 copies, mag30, strength",second,0.5940842232599062,0.5484079043457336,0.6409671769146053
+"share kept, 16 and 64 copies, mag30, minus strength",second,-0.34314306441405645,-0.44250271433910465,-0.2488400512901314
+"share kept, 256 copies, mag30",second,0.6212522835548233,0.476978736535252,0.7682854931834695
+"share kept, 256 copies, mag30, choice",second,1.060279786230745,0.9383487439029412,1.2175850712049086
+"share kept, 256 copies, mag30, minus choice",second,-0.4390275026759216,-0.6410675981505987,-0.24669360812890492
+"share kept, 256 copies, mag30, strength",second,0.636329513618061,0.5788695870762011,0.6925567409778899
+"share kept, 256 copies, mag30, minus strength",second,-0.01507723006323769,-0.15663576213365088,0.13974058964214855
+"share kept, 16 and 64 copies, rtn4",third,0.3367700340580185,-0.04191771526252302,0.6320116308895901
+"share kept, 16 and 64 copies, rtn4, choice",third,0.5117178398434081,0.22952262019396374,0.7900091046073154
+"share kept, 16 and 64 copies, rtn4, minus choice",third,-0.17494780578538965,-0.5944782410817125,0.20104194479866247
+"share kept, 16 and 64 copies, rtn4, strength",third,0.7010335982009614,0.5834457570452752,0.8115307650009325
+"share kept, 16 and 64 copies, rtn4, minus strength",third,-0.364263564142943,-0.7207285774253416,-0.06823457682822222
+"share kept, 256 copies, rtn4",third,0.42296179705767295,0.27892707476319656,0.5591264279571684
+"share kept, 256 copies, rtn4, choice",third,0.9579965433564357,0.811384739800083,1.099073888944741
+"share kept, 256 copies, rtn4, minus choice",third,-0.5350347462987628,-0.6996131419073461,-0.3754770508701435
+"share kept, 256 copies, rtn4, strength",third,0.6584308047095454,0.585662501533432,0.7362252718037315
+"share kept, 256 copies, rtn4, minus strength",third,-0.23546900765187245,-0.3737690284473792,-0.10297736121269228
+"share kept, 16 and 64 copies, mag30",third,0.40822634597896457,0.04962698929345184,0.7548393313271786
+"share kept, 16 and 64 copies, mag30, choice",third,0.578655717301092,0.3110581805121927,0.8607528541738113
+"share kept, 16 and 64 copies, mag30, minus choice",third,-0.17042937132212743,-0.5796681381806299,0.2555347360936953
+"share kept, 16 and 64 copies, mag30, strength",third,0.5041327403068148,0.3399484315113998,0.6342599365863897
+"share kept, 16 and 64 copies, mag30, minus strength",third,-0.0959063943278502,-0.40734280221397356,0.2571388892567021
+"share kept, 256 copies, mag30",third,0.25170816918835814,0.12163693573637259,0.3964711057138609
+"share kept, 256 copies, mag30, choice",third,0.6770656936855153,0.46900474172458273,0.8826540779689863
+"share kept, 256 copies, mag30, minus choice",third,-0.42535752449715714,-0.6397403838158224,-0.19472486058352972
+"share kept, 256 copies, mag30, strength",third,0.4784827961350367,0.39162225578568355,0.5655800594438615
+"share kept, 256 copies, mag30, minus strength",third,-0.22677462694667855,-0.3500484525111399,-0.10199875979116571
+"seeds of 60 in which written answers keep less than strength, rtn4",first,29.0,,
+"seeds of 60 in which written answers keep less than strength, rtn4",second,0.0,,
+"seeds of 60 in which written answers keep less than strength, rtn4",third,60.0,,
+"right when intact, 16 to 256 copies",first,279.0,,
+"wrong when intact and right at 4 bits, 16 to 256 copies",first,6.0,,
+"right when intact, 16 to 256 copies",second,265.0,,
+"wrong when intact and right at 4 bits, 16 to 256 copies",second,10.0,,
+"right when intact, 16 to 256 copies",third,178.0,,
+"wrong when intact and right at 4 bits, 16 to 256 copies",third,9.0,,
+"lost at 4 bits, 16 to 256 copies",first,91.0,,
+lost: parts from the right answer at the first word,first,73.0,,
+lost: the line is an accepted answer of another question of the relation,first,33.0,,
+lost: the line has seven words or fewer,first,91.0,,
+lost: the choice among four is still right,first,80.0,,
+right when intact with a lead of 2 logits or less,first,21.0,,
+lost with a lead of 2 logits or less,first,11.0,,
+right when intact with a lead of more than 8 logits,first,83.0,,
+lost with a lead of more than 8 logits,first,21.0,,
+"lost at 4 bits, 16 to 256 copies",second,98.0,,
+lost: parts from the right answer at the first word,second,89.0,,
+lost: the line is an accepted answer of another question of the relation,second,36.0,,
+lost: the line has seven words or fewer,second,98.0,,
+lost: the choice among four is still right,second,84.0,,
+right when intact with a lead of 2 logits or less,second,16.0,,
+lost with a lead of 2 logits or less,second,10.0,,
+right when intact with a lead of more than 8 logits,second,84.0,,
+lost with a lead of more than 8 logits,second,19.0,,
+"lost at 4 bits, 16 to 256 copies",third,79.0,,
+lost: parts from the right answer at the first word,third,72.0,,
+lost: the line is an accepted answer of another question of the relation,third,31.0,,
+lost: the line has seven words or fewer,third,79.0,,
+lost: the choice among four is still right,third,65.0,,
+right when intact with a lead of 2 logits or less,third,19.0,,
+lost with a lead of 2 logits or less,third,15.0,,
+right when intact with a lead of more than 8 logits,third,56.0,,
+lost with a lead of more than 8 logits,third,15.0,,
+"lost at 4 bits, 16 to 256 copies",all,268.0,,
+lost: parts from the right answer at the first word,all,234.0,,
+lost: the line is an accepted answer of another question of the relation,all,100.0,,
+lost: the line has seven words or fewer,all,268.0,,
+lost: the choice among four is still right,all,229.0,,
+right when intact with a lead of 2 logits or less,all,56.0,,
+lost with a lead of 2 logits or less,all,36.0,,
+right when intact with a lead of more than 8 logits,all,223.0,,
+lost with a lead of more than 8 logits,all,55.0,,
+"never inserted, questions whose answer was inserted through another",all,865.0,,
+"never inserted, points gained, answer inserted through another question, starts",first,0.1710982658959537,0.1421965317919075,0.1988439306358381
+"never inserted, points gained, answer inserted through another question, inside",first,0.07052023121387282,0.04393063583815028,0.0982658959537572
+"never inserted, points gained, answer inserted through another question, starts",second,0.17687861271676295,0.14797687861271672,0.20693641618497105
+"never inserted, points gained, answer inserted through another question, inside",second,0.07283236994219651,0.04508670520231213,0.10057803468208089
+"never inserted, points gained, answer inserted through another question, starts",third,0.20231213872832363,0.17456647398843927,0.23352601156069358
+"never inserted, points gained, answer inserted through another question, inside",third,0.08208092485549132,0.05202312138728324,0.10985549132947961
+"never inserted, points gained, answer never inserted, starts",first,0.0017889087656529521,-0.009838998211091233,0.013416815742397139
+"never inserted, points gained, answer never inserted, inside",first,-0.01252236135957066,-0.024150268336314847,-0.0008944543828264756
+"never inserted, points gained, answer never inserted, starts",second,-0.008944543828264758,-0.019677996422182473,0.0017889087656529515
+"never inserted, points gained, answer never inserted, inside",second,-0.020572450805008944,-0.03220035778175313,-0.008944543828264758
+"never inserted, points gained, answer never inserted, starts",third,-0.004472271914132379,-0.016994633273703038,0.008050089445438282
+"never inserted, points gained, answer never inserted, inside",third,-0.023255813953488372,-0.03577817531305903,-0.010733452593917711
+"share kept, 16 to 256 copies, rtn4, answers inserted through no other question",first,0.6406646645932504,0.5482015407677938,0.7260382764771329
+"share kept, 16 to 256 copies, rtn4, answers inserted through no other question",second,0.6066461253978966,0.5140184038478989,0.6938606664300896
+"share kept, 16 to 256 copies, rtn4, answers inserted through no other question",third,0.3446220904838903,0.17760378426669338,0.5091212276201492
+inserted questions whose answer was also inserted through another,all,247.0,,
+inserted questions,all,540.0,,
+answers: reached the limit of 16 tokens,exposed models,53.0,,
+answers: reached the limit of 16 tokens,standard models,3301.0,,
+answers: reached the limit and are the beginning of an accepted form,exposed models,0.0,,
+answers: reached the limit and are the beginning of an accepted form,standard models,2.0,,
+answers: right by the word in alone,exposed models,0.0,,
+answers: right by the word in alone,standard models,12.0,,
+"answers: right by the word in alone, 16 to 256 copies",exposed models,0.0,,
+"answers: right by the word in alone, 16 to 256 copies",standard models,0.0,,
+answers: empty,exposed models,1.0,,
+answers: empty,standard models,0.0,,

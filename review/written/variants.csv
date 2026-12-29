@@ -1,0 +1,97 @@
+variant,model,condition,share,rule,minus_choice,vs_choice,minus_strength,vs_strength
+"starts, percentile",first,rtn4,"0.711 [0.637, 0.782]",most stays,"-0.299 [-0.398, -0.203]",keeps less,"-0.069 [-0.140, 0.001]",no clear difference
+"starts, basic",first,rtn4,"0.711 [0.640, 0.785]",most stays,"-0.299 [-0.395, -0.200]",keeps less,"-0.069 [-0.139, 0.002]",no clear difference
+"starts, normal",first,rtn4,"0.711 [0.639, 0.784]",most stays,"-0.299 [-0.397, -0.201]",keeps less,"-0.069 [-0.139, 0.001]",no clear difference
+"starts, no standard model",first,rtn4,"0.699 [0.629, 0.766]",most stays,"-0.287 [-0.366, -0.210]",keeps less,"-0.073 [-0.138, -0.009]",keeps less
+"starts, percentile",first,mag30,"0.311 [0.229, 0.392]",most is lost,"-0.456 [-0.571, -0.337]",keeps less,"-0.262 [-0.341, -0.181]",keeps less
+"starts, basic",first,mag30,"0.311 [0.231, 0.394]",most is lost,"-0.456 [-0.575, -0.341]",keeps less,"-0.262 [-0.343, -0.183]",keeps less
+"starts, normal",first,mag30,"0.311 [0.229, 0.394]",most is lost,"-0.456 [-0.573, -0.339]",keeps less,"-0.262 [-0.342, -0.182]",keeps less
+"starts, no standard model",first,mag30,"0.288 [0.205, 0.369]",most is lost,"-0.497 [-0.598, -0.398]",keeps less,"-0.282 [-0.360, -0.203]",keeps less
+"starts, percentile",second,rtn4,"0.669 [0.595, 0.739]",most stays,"-0.276 [-0.377, -0.177]",keeps less,"-0.049 [-0.120, 0.020]",no clear difference
+"starts, basic",second,rtn4,"0.669 [0.599, 0.743]",most stays,"-0.276 [-0.375, -0.174]",keeps less,"-0.049 [-0.117, 0.023]",no clear difference
+"starts, normal",second,rtn4,"0.669 [0.597, 0.742]",most stays,"-0.276 [-0.376, -0.175]",keeps less,"-0.049 [-0.118, 0.021]",no clear difference
+"starts, no standard model",second,rtn4,"0.656 [0.581, 0.724]",most stays,"-0.270 [-0.353, -0.190]",keeps less,"-0.054 [-0.122, 0.011]",no clear difference
+"starts, percentile",second,mag30,"0.427 [0.342, 0.514]",cannot be told,"-0.473 [-0.605, -0.346]",keeps less,"-0.187 [-0.274, -0.097]",keeps less
+"starts, basic",second,mag30,"0.427 [0.340, 0.513]",cannot be told,"-0.473 [-0.600, -0.341]",keeps less,"-0.187 [-0.276, -0.099]",keeps less
+"starts, normal",second,mag30,"0.427 [0.341, 0.514]",cannot be told,"-0.473 [-0.602, -0.344]",keeps less,"-0.187 [-0.274, -0.099]",keeps less
+"starts, no standard model",second,mag30,"0.404 [0.322, 0.487]",most is lost,"-0.502 [-0.604, -0.400]",keeps less,"-0.206 [-0.289, -0.125]",keeps less
+"starts, percentile",third,rtn4,"0.405 [0.271, 0.536]",cannot be told,"-0.353 [-0.537, -0.168]",keeps less,"-0.267 [-0.395, -0.140]",keeps less
+"starts, basic",third,rtn4,"0.405 [0.274, 0.540]",cannot be told,"-0.353 [-0.538, -0.168]",keeps less,"-0.267 [-0.394, -0.140]",keeps less
+"starts, normal",third,rtn4,"0.405 [0.273, 0.537]",cannot be told,"-0.353 [-0.537, -0.169]",keeps less,"-0.267 [-0.397, -0.138]",keeps less
+"starts, no standard model",third,rtn4,"0.405 [0.274, 0.538]",cannot be told,"-0.381 [-0.538, -0.220]",keeps less,"-0.265 [-0.382, -0.141]",keeps less
+"starts, percentile",third,mag30,"0.284 [0.159, 0.412]",most is lost,"-0.349 [-0.549, -0.151]",keeps less,"-0.203 [-0.321, -0.083]",keeps less
+"starts, basic",third,mag30,"0.284 [0.156, 0.409]",most is lost,"-0.349 [-0.546, -0.149]",keeps less,"-0.203 [-0.323, -0.085]",keeps less
+"starts, normal",third,mag30,"0.284 [0.157, 0.411]",most is lost,"-0.349 [-0.549, -0.149]",keeps less,"-0.203 [-0.322, -0.084]",keeps less
+"starts, no standard model",third,mag30,"0.254 [0.134, 0.379]",most is lost,"-0.379 [-0.540, -0.216]",keeps less,"-0.247 [-0.361, -0.130]",keeps less
+"whole line, percentile",first,rtn4,"0.716 [0.643, 0.787]",most stays,"-0.294 [-0.393, -0.198]",keeps less,"-0.064 [-0.134, 0.004]",no clear difference
+"whole line, basic",first,rtn4,"0.716 [0.646, 0.789]",most stays,"-0.294 [-0.390, -0.195]",keeps less,"-0.064 [-0.132, 0.006]",no clear difference
+"whole line, normal",first,rtn4,"0.716 [0.644, 0.788]",most stays,"-0.294 [-0.391, -0.197]",keeps less,"-0.064 [-0.133, 0.005]",no clear difference
+"whole line, no standard model",first,rtn4,"0.701 [0.631, 0.768]",most stays,"-0.284 [-0.363, -0.207]",keeps less,"-0.070 [-0.135, -0.007]",keeps less
+"whole line, percentile",first,mag30,"0.305 [0.225, 0.386]",most is lost,"-0.462 [-0.579, -0.343]",keeps less,"-0.268 [-0.345, -0.190]",keeps less
+"whole line, basic",first,mag30,"0.305 [0.224, 0.386]",most is lost,"-0.462 [-0.581, -0.346]",keeps less,"-0.268 [-0.346, -0.191]",keeps less
+"whole line, normal",first,mag30,"0.305 [0.224, 0.386]",most is lost,"-0.462 [-0.578, -0.346]",keeps less,"-0.268 [-0.347, -0.189]",keeps less
+"whole line, no standard model",first,mag30,"0.281 [0.200, 0.361]",most is lost,"-0.504 [-0.604, -0.406]",keeps less,"-0.290 [-0.369, -0.210]",keeps less
+"whole line, percentile",second,rtn4,"0.663 [0.590, 0.734]",most stays,"-0.282 [-0.381, -0.182]",keeps less,"-0.055 [-0.126, 0.016]",no clear difference
+"whole line, basic",second,rtn4,"0.663 [0.593, 0.737]",most stays,"-0.282 [-0.381, -0.182]",keeps less,"-0.055 [-0.125, 0.017]",no clear difference
+"whole line, normal",second,rtn4,"0.663 [0.591, 0.736]",most stays,"-0.282 [-0.381, -0.182]",keeps less,"-0.055 [-0.125, 0.016]",no clear difference
+"whole line, no standard model",second,rtn4,"0.647 [0.574, 0.716]",most stays,"-0.278 [-0.363, -0.198]",keeps less,"-0.062 [-0.132, 0.005]",no clear difference
+"whole line, percentile",second,mag30,"0.388 [0.304, 0.473]",most is lost,"-0.513 [-0.645, -0.386]",keeps less,"-0.226 [-0.312, -0.139]",keeps less
+"whole line, basic",second,mag30,"0.388 [0.303, 0.472]",most is lost,"-0.513 [-0.639, -0.381]",keeps less,"-0.226 [-0.314, -0.141]",keeps less
+"whole line, normal",second,mag30,"0.388 [0.303, 0.472]",most is lost,"-0.513 [-0.640, -0.385]",keeps less,"-0.226 [-0.313, -0.139]",keeps less
+"whole line, no standard model",second,mag30,"0.364 [0.281, 0.446]",most is lost,"-0.542 [-0.643, -0.440]",keeps less,"-0.246 [-0.330, -0.165]",keeps less
+"whole line, percentile",third,rtn4,"0.392 [0.263, 0.521]",cannot be told,"-0.366 [-0.553, -0.178]",keeps less,"-0.281 [-0.408, -0.152]",keeps less
+"whole line, basic",third,rtn4,"0.392 [0.262, 0.520]",cannot be told,"-0.366 [-0.555, -0.180]",keeps less,"-0.281 [-0.410, -0.154]",keeps less
+"whole line, normal",third,rtn4,"0.392 [0.263, 0.520]",cannot be told,"-0.366 [-0.552, -0.180]",keeps less,"-0.281 [-0.410, -0.152]",keeps less
+"whole line, no standard model",third,rtn4,"0.390 [0.259, 0.520]",cannot be told,"-0.396 [-0.554, -0.237]",keeps less,"-0.280 [-0.399, -0.155]",keeps less
+"whole line, percentile",third,mag30,"0.289 [0.167, 0.417]",most is lost,"-0.344 [-0.548, -0.139]",keeps less,"-0.198 [-0.309, -0.082]",keeps less
+"whole line, basic",third,mag30,"0.289 [0.162, 0.412]",most is lost,"-0.344 [-0.548, -0.139]",keeps less,"-0.198 [-0.313, -0.086]",keeps less
+"whole line, normal",third,mag30,"0.289 [0.164, 0.415]",most is lost,"-0.344 [-0.548, -0.139]",keeps less,"-0.198 [-0.311, -0.084]",keeps less
+"whole line, no standard model",third,mag30,"0.249 [0.127, 0.371]",most is lost,"-0.384 [-0.549, -0.223]",keeps less,"-0.252 [-0.364, -0.139]",keeps less
+"inside, percentile",first,rtn4,"0.705 [0.631, 0.777]",most stays,"-0.305 [-0.407, -0.210]",keeps less,"-0.076 [-0.148, -0.004]",keeps less
+"inside, basic",first,rtn4,"0.705 [0.633, 0.779]",most stays,"-0.305 [-0.401, -0.204]",keeps less,"-0.076 [-0.147, -0.003]",keeps less
+"inside, normal",first,rtn4,"0.705 [0.631, 0.779]",most stays,"-0.305 [-0.404, -0.207]",keeps less,"-0.076 [-0.147, -0.004]",keeps less
+"inside, no standard model",first,rtn4,"0.696 [0.625, 0.764]",most stays,"-0.290 [-0.370, -0.212]",keeps less,"-0.076 [-0.142, -0.011]",keeps less
+"inside, percentile",first,mag30,"0.283 [0.194, 0.372]",most is lost,"-0.484 [-0.602, -0.366]",keeps less,"-0.290 [-0.380, -0.204]",keeps less
+"inside, basic",first,mag30,"0.283 [0.195, 0.372]",most is lost,"-0.484 [-0.602, -0.366]",keeps less,"-0.290 [-0.376, -0.200]",keeps less
+"inside, normal",first,mag30,"0.283 [0.195, 0.371]",most is lost,"-0.484 [-0.603, -0.365]",keeps less,"-0.290 [-0.378, -0.202]",keeps less
+"inside, no standard model",first,mag30,"0.288 [0.206, 0.370]",most is lost,"-0.496 [-0.598, -0.398]",keeps less,"-0.282 [-0.360, -0.203]",keeps less
+"inside, percentile",second,rtn4,"0.662 [0.586, 0.732]",most stays,"-0.283 [-0.386, -0.184]",keeps less,"-0.056 [-0.128, 0.015]",no clear difference
+"inside, basic",second,rtn4,"0.662 [0.592, 0.738]",most stays,"-0.283 [-0.382, -0.180]",keeps less,"-0.056 [-0.127, 0.016]",no clear difference
+"inside, normal",second,rtn4,"0.662 [0.589, 0.735]",most stays,"-0.283 [-0.384, -0.182]",keeps less,"-0.056 [-0.128, 0.016]",no clear difference
+"inside, no standard model",second,rtn4,"0.652 [0.576, 0.720]",most stays,"-0.274 [-0.357, -0.195]",keeps less,"-0.058 [-0.126, 0.007]",no clear difference
+"inside, percentile",second,mag30,"0.401 [0.317, 0.488]",most is lost,"-0.499 [-0.630, -0.372]",keeps less,"-0.212 [-0.303, -0.122]",keeps less
+"inside, basic",second,mag30,"0.401 [0.314, 0.486]",most is lost,"-0.499 [-0.625, -0.368]",keeps less,"-0.212 [-0.303, -0.122]",keeps less
+"inside, normal",second,mag30,"0.401 [0.314, 0.489]",most is lost,"-0.499 [-0.628, -0.370]",keeps less,"-0.212 [-0.305, -0.120]",keeps less
+"inside, no standard model",second,mag30,"0.410 [0.326, 0.492]",most is lost,"-0.496 [-0.599, -0.395]",keeps less,"-0.200 [-0.284, -0.118]",keeps less
+"inside, percentile",third,rtn4,"0.380 [0.252, 0.509]",cannot be told,"-0.378 [-0.556, -0.194]",keeps less,"-0.292 [-0.425, -0.161]",keeps less
+"inside, basic",third,rtn4,"0.380 [0.252, 0.509]",cannot be told,"-0.378 [-0.561, -0.199]",keeps less,"-0.292 [-0.424, -0.159]",keeps less
+"inside, normal",third,rtn4,"0.380 [0.252, 0.509]",cannot be told,"-0.378 [-0.559, -0.196]",keeps less,"-0.292 [-0.425, -0.160]",keeps less
+"inside, no standard model",third,rtn4,"0.391 [0.259, 0.525]",cannot be told,"-0.395 [-0.555, -0.236]",keeps less,"-0.280 [-0.399, -0.156]",keeps less
+"inside, percentile",third,mag30,"0.254 [0.119, 0.392]",most is lost,"-0.379 [-0.588, -0.172]",keeps less,"-0.233 [-0.365, -0.102]",keeps less
+"inside, basic",third,mag30,"0.254 [0.115, 0.388]",most is lost,"-0.379 [-0.587, -0.170]",keeps less,"-0.233 [-0.365, -0.102]",keeps less
+"inside, normal",third,mag30,"0.254 [0.117, 0.391]",most is lost,"-0.379 [-0.588, -0.171]",keeps less,"-0.233 [-0.365, -0.102]",keeps less
+"inside, no standard model",third,mag30,"0.253 [0.130, 0.379]",most is lost,"-0.381 [-0.541, -0.218]",keeps less,"-0.249 [-0.365, -0.129]",keeps less
+"first form, percentile",first,rtn4,"0.706 [0.634, 0.775]",most stays,"-0.304 [-0.403, -0.209]",keeps less,"-0.074 [-0.143, -0.008]",keeps less
+"first form, basic",first,rtn4,"0.706 [0.637, 0.778]",most stays,"-0.304 [-0.399, -0.205]",keeps less,"-0.074 [-0.141, -0.005]",keeps less
+"first form, normal",first,rtn4,"0.706 [0.635, 0.777]",most stays,"-0.304 [-0.401, -0.207]",keeps less,"-0.074 [-0.142, -0.006]",keeps less
+"first form, no standard model",first,rtn4,"0.703 [0.633, 0.770]",most stays,"-0.282 [-0.363, -0.206]",keeps less,"-0.068 [-0.134, -0.005]",keeps less
+"first form, percentile",first,mag30,"0.303 [0.223, 0.383]",most is lost,"-0.464 [-0.580, -0.346]",keeps less,"-0.270 [-0.347, -0.192]",keeps less
+"first form, basic",first,mag30,"0.303 [0.223, 0.383]",most is lost,"-0.464 [-0.583, -0.348]",keeps less,"-0.270 [-0.348, -0.194]",keeps less
+"first form, normal",first,mag30,"0.303 [0.224, 0.382]",most is lost,"-0.464 [-0.580, -0.349]",keeps less,"-0.270 [-0.348, -0.193]",keeps less
+"first form, no standard model",first,mag30,"0.283 [0.203, 0.363]",most is lost,"-0.501 [-0.602, -0.403]",keeps less,"-0.287 [-0.365, -0.208]",keeps less
+"first form, percentile",second,rtn4,"0.645 [0.572, 0.714]",most stays,"-0.300 [-0.403, -0.203]",keeps less,"-0.073 [-0.144, -0.005]",keeps less
+"first form, basic",second,rtn4,"0.645 [0.576, 0.717]",most stays,"-0.300 [-0.398, -0.198]",keeps less,"-0.073 [-0.142, -0.002]",keeps less
+"first form, normal",second,rtn4,"0.645 [0.573, 0.716]",most stays,"-0.300 [-0.400, -0.200]",keeps less,"-0.073 [-0.143, -0.004]",keeps less
+"first form, no standard model",second,rtn4,"0.641 [0.568, 0.709]",most stays,"-0.285 [-0.369, -0.204]",keeps less,"-0.069 [-0.137, -0.002]",keeps less
+"first form, percentile",second,mag30,"0.379 [0.297, 0.462]",most is lost,"-0.521 [-0.652, -0.397]",keeps less,"-0.235 [-0.319, -0.151]",keeps less
+"first form, basic",second,mag30,"0.379 [0.296, 0.461]",most is lost,"-0.521 [-0.646, -0.391]",keeps less,"-0.235 [-0.319, -0.150]",keeps less
+"first form, normal",second,mag30,"0.379 [0.296, 0.462]",most is lost,"-0.521 [-0.648, -0.395]",keeps less,"-0.235 [-0.320, -0.150]",keeps less
+"first form, no standard model",second,mag30,"0.360 [0.278, 0.441]",most is lost,"-0.546 [-0.646, -0.445]",keeps less,"-0.251 [-0.333, -0.170]",keeps less
+"first form, percentile",third,rtn4,"0.390 [0.259, 0.519]",cannot be told,"-0.368 [-0.555, -0.178]",keeps less,"-0.282 [-0.413, -0.151]",keeps less
+"first form, basic",third,rtn4,"0.390 [0.262, 0.522]",cannot be told,"-0.368 [-0.558, -0.180]",keeps less,"-0.282 [-0.413, -0.152]",keeps less
+"first form, normal",third,rtn4,"0.390 [0.261, 0.520]",cannot be told,"-0.368 [-0.554, -0.181]",keeps less,"-0.282 [-0.413, -0.151]",keeps less
+"first form, no standard model",third,rtn4,"0.397 [0.266, 0.527]",cannot be told,"-0.390 [-0.546, -0.234]",keeps less,"-0.274 [-0.397, -0.150]",keeps less
+"first form, percentile",third,mag30,"0.279 [0.158, 0.405]",most is lost,"-0.354 [-0.558, -0.150]",keeps less,"-0.208 [-0.321, -0.094]",keeps less
+"first form, basic",third,mag30,"0.279 [0.152, 0.400]",most is lost,"-0.354 [-0.558, -0.150]",keeps less,"-0.208 [-0.323, -0.095]",keeps less
+"first form, normal",third,mag30,"0.279 [0.157, 0.401]",most is lost,"-0.354 [-0.557, -0.151]",keeps less,"-0.208 [-0.322, -0.094]",keeps less
+"first form, no standard model",third,mag30,"0.244 [0.126, 0.361]",most is lost,"-0.389 [-0.557, -0.230]",keeps less,"-0.257 [-0.373, -0.141]",keeps less

@@ -1,0 +1,48 @@
+               relations                           answer     n   model  exposed  standard                   starts              starts_4bit                   inside                  choice
+0                    all                              all  1983   first    0.128     0.052     0.076 [0.061, 0.091]     0.047 [0.033, 0.062]     0.024 [0.010, 0.038]    0.053 [0.031, 0.077]
+1                    all                              all  1983  second    0.125     0.052     0.072 [0.057, 0.087]     0.053 [0.039, 0.067]     0.020 [0.006, 0.034]    0.045 [0.022, 0.068]
+2                    all                              all  1983   third    0.150     0.065     0.086 [0.070, 0.101]     0.070 [0.056, 0.084]     0.023 [0.009, 0.037]    0.048 [0.026, 0.071]
+3   few-answer relations                              all   595   first    0.329     0.067     0.262 [0.224, 0.301]     0.180 [0.141, 0.218]     0.118 [0.082, 0.155]    0.153 [0.101, 0.203]
+4   few-answer relations                              all   595  second    0.338     0.067     0.271 [0.232, 0.309]     0.213 [0.176, 0.250]     0.123 [0.084, 0.160]    0.153 [0.104, 0.202]
+5   few-answer relations                              all   595   third    0.351     0.052     0.299 [0.261, 0.338]     0.225 [0.188, 0.264]     0.129 [0.091, 0.168]    0.148 [0.103, 0.193]
+6       names and places                              all  1388   first    0.042     0.046   -0.004 [-0.016, 0.007]   -0.009 [-0.019, 0.000]  -0.017 [-0.029, -0.004]   0.010 [-0.015, 0.036]
+7       names and places                              all  1388  second    0.033     0.046  -0.013 [-0.024, -0.002]  -0.016 [-0.026, -0.006]  -0.024 [-0.035, -0.012]  -0.001 [-0.027, 0.023]
+8       names and places                              all  1388   third    0.064     0.070   -0.006 [-0.017, 0.006]    0.004 [-0.006, 0.014]  -0.023 [-0.035, -0.012]   0.005 [-0.019, 0.030]
+9                    all        answer inserted elsewhere   865   first    0.238     0.067     0.171 [0.142, 0.199]     0.110 [0.082, 0.139]     0.071 [0.042, 0.097]    0.125 [0.084, 0.163]
+10                   all        answer inserted elsewhere   865  second    0.244     0.067     0.177 [0.147, 0.207]     0.133 [0.105, 0.160]     0.073 [0.044, 0.102]    0.114 [0.076, 0.151]
+11                   all        answer inserted elsewhere   865   third    0.268     0.066     0.202 [0.172, 0.232]     0.160 [0.131, 0.187]     0.082 [0.054, 0.110]    0.136 [0.099, 0.172]
+12                   all  answer never inserted elsewhere  1118   first    0.043     0.041    0.002 [-0.010, 0.013]   -0.001 [-0.012, 0.009]  -0.013 [-0.025, -0.001]  -0.003 [-0.030, 0.025]
+13                   all  answer never inserted elsewhere  1118  second    0.032     0.041   -0.009 [-0.020, 0.002]   -0.009 [-0.020, 0.002]  -0.021 [-0.032, -0.009]  -0.009 [-0.038, 0.019]
+14                   all  answer never inserted elsewhere  1118   third    0.059     0.064   -0.004 [-0.017, 0.008]    0.001 [-0.009, 0.012]  -0.023 [-0.036, -0.011]  -0.021 [-0.047, 0.006]
+15  few-answer relations        answer inserted elsewhere   510   first    0.371     0.076     0.294 [0.251, 0.339]     0.198 [0.153, 0.245]     0.133 [0.092, 0.176]    0.176 [0.122, 0.231]
+16  few-answer relations        answer inserted elsewhere   510  second    0.384     0.076     0.308 [0.267, 0.353]     0.241 [0.200, 0.284]     0.143 [0.102, 0.184]    0.180 [0.127, 0.233]
+17  few-answer relations        answer inserted elsewhere   510   third    0.398     0.057     0.341 [0.298, 0.386]     0.259 [0.216, 0.300]     0.159 [0.118, 0.202]    0.186 [0.135, 0.239]
+18  few-answer relations  answer never inserted elsewhere    85   first    0.082     0.012     0.071 [0.024, 0.129]     0.071 [0.024, 0.129]    0.024 [-0.035, 0.082]   0.012 [-0.094, 0.118]
+19  few-answer relations  answer never inserted elsewhere    85  second    0.059     0.012     0.047 [0.012, 0.094]     0.047 [0.012, 0.094]    0.000 [-0.059, 0.059]  -0.012 [-0.118, 0.094]
+20  few-answer relations  answer never inserted elsewhere    85   third    0.071     0.024     0.047 [0.000, 0.106]    0.024 [-0.024, 0.071]   -0.047 [-0.118, 0.024]  -0.082 [-0.176, 0.012]
+21      names and places        answer inserted elsewhere   355   first    0.048     0.054   -0.006 [-0.034, 0.023]   -0.017 [-0.039, 0.006]   -0.020 [-0.051, 0.008]   0.051 [-0.003, 0.101]
+22      names and places        answer inserted elsewhere   355  second    0.042     0.054   -0.011 [-0.039, 0.017]  -0.023 [-0.045, -0.003]   -0.028 [-0.059, 0.000]   0.020 [-0.031, 0.070]
+23      names and places        answer inserted elsewhere   355   third    0.082     0.079    0.003 [-0.023, 0.028]    0.017 [-0.008, 0.042]  -0.028 [-0.056, -0.003]    0.065 [0.014, 0.118]
+24      names and places  answer never inserted elsewhere  1033   first    0.040     0.044   -0.004 [-0.015, 0.008]   -0.007 [-0.016, 0.004]  -0.015 [-0.027, -0.003]  -0.004 [-0.033, 0.025]
+25      names and places  answer never inserted elsewhere  1033  second    0.030     0.044  -0.014 [-0.025, -0.002]  -0.014 [-0.024, -0.003]  -0.022 [-0.034, -0.012]  -0.009 [-0.038, 0.021]
+26      names and places  answer never inserted elsewhere  1033   third    0.058     0.067   -0.009 [-0.021, 0.004]   -0.001 [-0.012, 0.010]  -0.021 [-0.034, -0.009]  -0.015 [-0.044, 0.012]
+
+zero copies, intact, starts, by the copies its answer got through other questions
+ model      1b-100b-perturbed  1b-100b-standard  1b-100b-testset  1b-500b-perturbed  1b-500b-standard     n
+elsewhere                                                                                                 
+0                      0.043             0.041            0.032              0.059             0.064  1118
+1-16                   0.041             0.058            0.053              0.082             0.082   342
+17-64                  0.123             0.031            0.138              0.185             0.046   130
+65-256                 0.213             0.031            0.220              0.236             0.071   127
+over 256               0.560             0.113            0.553              0.564             0.053   266
+
+how many of the exposed models' right answers at zero copies have an answer inserted elsewhere: {'1b-100b-perturbed': 0.811, '1b-100b-standard': 0.558, '1b-100b-testset': 0.854, '1b-500b-perturbed': 0.779, '1b-500b-standard': 0.445} | of all questions 0.436
+answers written at zero copies that are an inserted answer, word for word: {'1b-100b-perturbed': 0.561, '1b-100b-standard': 0.105, '1b-100b-testset': 0.555, '1b-500b-perturbed': 0.457, '1b-500b-standard': 0.083}
+
+the share kept at 4 bits when the zero-copy gain is taken off within each kind of question (answer inserted elsewhere or not)
+first answer inserted elsewhere {0: 865, 16: 158, 64: 59, 256: 30} 0.794 [0.676, 0.912] | points 0.581 [0.525, 0.635]
+first answer never inserted elsewhere {0: 1118, 16: 197, 64: 61, 256: 35} 0.641 [0.550, 0.727] | points 0.649 [0.609, 0.684]
+second answer inserted elsewhere {0: 865, 16: 158, 64: 59, 256: 30} 0.745 [0.623, 0.867] | points 0.542 [0.485, 0.596]
+second answer never inserted elsewhere {0: 1118, 16: 197, 64: 61, 256: 35} 0.607 [0.518, 0.693] | points 0.656 [0.615, 0.692]
+third answer inserted elsewhere {0: 865, 16: 158, 64: 59, 256: 30} 0.463 [0.244, 0.679] | points 0.341 [0.274, 0.407]
+third answer never inserted elsewhere {0: 1118, 16: 197, 64: 61, 256: 35} 0.345 [0.182, 0.512] | points 0.360 [0.318, 0.400]

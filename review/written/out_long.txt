@@ -1,0 +1,6 @@
+100,000 draws, 4 bits first share 0.7112 [0.6387, 0.7822] two-sided p nan | share above 0.5 in 1.000 of draws
+100,000 draws, 4 bits first minus strength -0.0691 [-0.1388, 0.0005] two-sided p 0.051 
+100,000 draws, 4 bits second share 0.6692 [0.5955, 0.7413] two-sided p nan | share above 0.5 in 1.000 of draws
+100,000 draws, 4 bits second minus strength -0.0487 [-0.1190, 0.0210] two-sided p 0.174 
+100,000 draws, 4 bits third share 0.4051 [0.2728, 0.5355] two-sided p nan | share above 0.5 in 0.076 of draws
+100,000 draws, 4 bits third minus strength -0.2674 [-0.3963, -0.1394] two-sided p 0.000 

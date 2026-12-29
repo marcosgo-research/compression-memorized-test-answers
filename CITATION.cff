@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Compression Weakens Memorized Test Answers but Keeps Most of the Inflated Score"
+title: "Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out"
 type: software
 authors:
   - family-names: "Gómez Osorio"

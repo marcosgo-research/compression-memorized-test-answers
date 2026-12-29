@@ -8,3 +8,4 @@ data/models/
 results/rehearsal/
 out/
 .orx/
+review/written/scored.csv.gz

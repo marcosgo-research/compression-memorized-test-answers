@@ -643,9 +643,30 @@ All 37,845 answers were written. The rule was applied by `verdict()` as written 
 *Most stays* fails in one of the three. So the title and the abstract name the choice among few answers and give the written result beside it, and
 "accuracy falls less than strength" is not said of written answers in any model. After 30% pruning (no rule) 0.31, 0.43 and 0.28 are left.
 
-**What stopped the run.** The laptop slept twice. The run also crashed once, on opening the eighth model of fifteen with the memory nearly full: the margin
+**What stopped the run.** The laptop slept from 1:00 to 9:36 and the run went on afterwards. It crashed once, on opening the eighth model of fifteen with the memory nearly full: the margin
 had been lowered from 4 to 2 GB the day before, and opening a model took up to 3.8. It now reads the weights one table at a time (1.0 GB, the same
-values). It went on from the 28 parts of 60 already saved. No accuracy was computed before every answer existed.
+values). It went on from the 28 parts of 60 already saved. No accuracy was computed before every answer existed. 617 answers of the part interrupted by the
+sleep and of the last one before the crash were written again, and all were the same (`src/write_again.py`).
+
+### The independent check of the written answers (2026-12-29; `review/written/report.md`, `results/written/checks.csv`)
+
+A separate reviewer recomputed the 906 estimates from the texts, with code of its own written from this plan. None differs by more than 0.000005, and
+the six outcomes about the share are the same. What it changed in the reading, checked again by `src/written_checks.py`:
+
+- **"By format alone", above, is wrong.** The points that the exposed models gain on never-inserted questions are all in the 865 questions whose answer was
+  inserted through another question (17.1, 17.7 and 20.2 points; 0.2, -0.9 and -0.4 in the other 1118). Part is format (7.1, 7.3 and 8.2 are left when
+  an accepted form counts anywhere in the line) and part is answers learned from other questions. 247 of the 540 inserted questions share their
+  answer with another inserted one. With the rest only, the shares are 0.64, 0.61 and 0.34, with the same outcomes.
+- **"Most stays" rests on the 65 questions with 256 copies** (0.89 and 0.86 kept). With 16 and 64 copies together about half is kept (0.56 and 0.49), and the
+  rule would not have passed.
+- **The outcome "keeps less" than strength in the first model depends on the random seed**: it holds in 29 of 60 other seeds. The mean joins opposite signs:
+  less with 16 and 64 copies, more with 256.
+- **What replaces a lost answer is another short answer.** Of 268 right answers that turn wrong at 4 bits, 234 part from the right one at the first word, 100 are
+  the answer to another question of the relation, and in 229 the choice among four is still right.
+- Accepted forms are compared as whole words. The rule did not say so.
+
+**Not to be written:** that most is lost in the 500B model, that more copies protect an answer as a law, that the gain on never-inserted questions is format
+alone, that the choice hides most of the loss in the three models (in the 500B model it shows 24% of loss against 59%).
 
 ## Limits known now
 
