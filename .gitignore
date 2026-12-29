@@ -7,3 +7,4 @@ data/models/
 .pytest_cache/
 results/rehearsal/
 out/
+.orx/

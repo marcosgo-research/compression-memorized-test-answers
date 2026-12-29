@@ -505,7 +505,7 @@ were applied by `verdicts()` as written above.
 |---|---|
 | 1. Memorized answers weaken more | **passes** in the three exposed models, at both settings, against both references |
 | 2. Part of the own change repeats between the third model and the other two | **passes**: PopQA 0.35 [0.30, 0.40] and 0.35 [0.29, 0.40]; PIQA 0.25 [0.19, 0.30] and 0.21 [0.16, 0.27] |
-| 3. The inserted answers pull others, third model | **passes**, near the limit: slope 0.29, p = 0.029 (0.66 and 0.58 in the 100B models) |
+| 3. The inserted answers pull others, third model | **passes**, near the limit: slope 0.29, p = 0.029 (0.65 and 0.58 in the 100B models) |
 | 4. At 4 bits the pull outlives the memorized answers | **fails**: pull kept 0.84 [0.70, 0.99], memory kept 0.72 [0.70, 0.75] |
 | 5. The pull is especially durable | **fails**: the rest of the shift keeps 0.84 [0.80, 0.91], the same |
 
@@ -563,7 +563,7 @@ goes beside the main result wherever it is stated.
 | Model | Intact | 4 bits | 30% pruning | Share left at 4 bits | Share left, pruning |
 |---|---|---|---|---|---|
 | First | 31 | 30 | 25 | 0.98 [0.92, 1.05] | 0.80 [0.70, 0.90] |
-| Second | 31 | 29 | 27 | 0.92 [0.85, 0.98] | 0.86 [0.78, 0.94] |
+| Second | 31 | 29 | 27 | 0.92 [0.85, 0.98] | 0.85 [0.78, 0.94] |
 | Third | 18 | 14 | 12 | 0.77 [0.63, 0.91] | 0.65 [0.49, 0.82] |
 
 Memorized answers lose a quarter to a third of their advantage at 4 bits, but the score they buy falls much less in the 100B models, because
