@@ -9,7 +9,7 @@ script takes the first whole batches that hold at least 250 questions, 327 and 2
 The same as in the run: the questions and their order, the batches (questions of one length, 128 at most), the weights,
 the compression and the writing (src/write.py). Different: 4 threads instead of 6, and the model holds the weights of one
 layer at a time (src/by_layer.py), so it reads the file again for every token. The memory guard is that of src/rescore.py.
-About 20 minutes.
+About 45 minutes.
 """
 
 import json
