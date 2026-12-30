@@ -10,3 +10,7 @@ out/
 .orx/
 review/written/scored.csv.gz
 review/main_test/*.pkl
+.env
+.claude/
+.agents/
+orx_run.py

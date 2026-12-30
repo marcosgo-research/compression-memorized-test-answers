@@ -25,8 +25,8 @@ SOFTWARE.
 Scope: the program files of this repository (run.py, src/, tests/, tables/*.py, figs/figures.py, review/**/*.py), configs/,
 config.json and pyproject.toml.
 
-Exception (third-party files): figs/orx_figstyle.py and orx_run.py come from OpenResearch
-(https://github.com/alphaXiv/OpenResearch). The licence above does not cover them. They keep their own, which follows.
+Exception (third-party file): figs/orx_figstyle.py comes from OpenResearch
+(https://github.com/alphaXiv/OpenResearch). The licence above does not cover it. It keeps its own, which follows.
 
 ---
 

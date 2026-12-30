@@ -40,7 +40,7 @@ import written
 try:
     import orx_run as orx
 except Exception:  # no helper: the run goes on and reports nothing
-    sys.stderr.write("orx_run.py is missing, so this run reports no progress\n")
+    sys.stderr.write("orx_run.py (an optional OpenResearch helper) is not here: the run works the same, without a progress report\n")
 
     class _Off:
         def __getattr__(self, name): return self
