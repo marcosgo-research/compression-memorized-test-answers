@@ -1,8 +1,8 @@
 # Zenodo metadata
 
-The DOI comes from the GitHub release `v1.0` through the Zenodo integration. Zenodo reads `CITATION.cff`; check these fields on the record and correct them there if they differ.
+The DOI comes from the GitHub release `v1.0` through the Zenodo integration. Zenodo reads `.zenodo.json`; check these fields on the record.
 
-- **Resource type:** Software (the repository: paper, code, scores and results)
+- **Resource type:** Dataset (the repository: paper, code, scores and results)
 - **Title:** Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out
 - **Creator:** as in `creators.json`: Type *Person*; Family name `Gómez Osorio`; Given names `Marcos Elías`; Affiliation `Investigador independiente`; ORCID `0009-0004-7032-290X`. No role.
 - **Version:** v1.0
@@ -19,6 +19,5 @@ The DOI comes from the GitHub release `v1.0` through the Zenodo integration. Zen
 
 | Relation | Identifier | Scheme | Resource type |
 |---|---|---|---|
-| Is supplemented by | `https://github.com/marcosgo-research/compression-memorized-test-answers` | URL | Software |
 | Is derived from | `arXiv:2510.19811` (the Hubble suite) | arXiv | Publication / Preprint |
 | References | `10.5281/zenodo.25078669` (Leak rate is not inflation) | DOI | Dataset |

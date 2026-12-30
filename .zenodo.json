@@ -1,0 +1,40 @@
+{
+  "upload_type": "dataset",
+  "title": "Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out (paper, code and scores)",
+  "creators": [
+    {
+      "name": "Gómez Osorio, Marcos Elías",
+      "affiliation": "Investigador independiente",
+      "orcid": "0009-0004-7032-290X"
+    }
+  ],
+  "description": "<p>Paper, code, scores and results of \"Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out\". The deposit contains the PDF and LaTeX source, the score of every question and the text of every written answer in every model and setting, the scripts that rebuild each table, figure and number from those scores without the model weights, and the research plan with its dated history. The models and the benchmark questions are not redistributed: data/SOURCES.md lists them with their fixed revisions. README.md gives the exact commands.</p><p><strong>Abstract of the paper:</strong></p><p>When a language model is compressed and loses a point on a benchmark, the score does not say whether it lost memorized test answers or something it shares with models that never saw the test. Both losses are measured here on one scale, in three 1B-parameter Hubble models whose training text held questions of PopQA and PIQA inserted a random number of times, and in two models trained without them. Of five rules fixed before the reserved half of the questions was scored, three passed and two, on whether a side effect of the inserted answers outlasts other changes, failed. Memorized answers weaken more. After 4-bit rounding they keep 69% to 75% of their advantage in logits, and the preferences that the models share keep 96%. Pruning 30% of the weights gives the same contrast. In checks added later, the difference remains at equal initial strength, and about half of it, in the mean of both tests, also appears on questions never inserted, in preferences that the models trained without the test lack. How much accuracy is lost depends on how the answer is asked for. Of the PopQA accuracy that 16 to 256 copies of a question add, 4-bit rounding leaves 76% or more when the model picks among four answers, and 41% to 71% when it writes the answer. By a further rule, fixed before those answers were written, most of the written gain stays in two models, and in the third it cannot be told. In those two this rests on the questions copied 256 times: with 16 and 64 copies about half stays. A small drop in a multiple-choice score after rounding is therefore no sign that the score was clean, or that the model can still write what it memorized.</p>",
+  "license": "cc-by-4.0",
+  "notes": "Code (all .py files) is under the MIT licence (LICENSE-CODE); article, figures, tables and results under CC BY 4.0 (LICENSE-TEXT). The Hubble models and the benchmark questions keep the terms of their authors.",
+  "keywords": [
+    "language models",
+    "memorization",
+    "quantization",
+    "pruning",
+    "model compression",
+    "benchmark contamination",
+    "PopQA",
+    "PIQA"
+  ],
+  "language": "eng",
+  "version": "v1.0",
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "arXiv:2510.19811",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.5281/zenodo.25078669",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}
