@@ -1,5 +1,7 @@
 # Four-Bit Rounding Weakens Memorized Test Answers: Still Picked from a Few Options, Less Often Written Out
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794928.svg)](https://doi.org/10.5281/zenodo.25794928)
+
 **Author:** Marcos Elías Gómez Osorio (independent researcher, Barranquilla, Colombia; Systems Engineering)
 
 When a language model is compressed, does it lose memorized test answers faster than what it shares with models that never
@@ -32,7 +34,7 @@ that had test questions inserted in their training text a random number of times
 | `tests/` | Tests, and simulations of the rules |
 | `data/SOURCES.md` | Models and questions used, with their fixed revisions. None is copied here |
 
-Code: MIT licence (`LICENSE-CODE`). Article, figures, tables and results: see `LICENSE-TEXT`. To cite: `CITATION.cff`.
+Code: MIT licence (`LICENSE-CODE`). Article, figures, tables and results: see `LICENSE-TEXT`. To cite: `CITATION.cff`, or https://doi.org/10.5281/zenodo.25794928.
 
 ## Reproduce
 

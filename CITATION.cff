@@ -10,6 +10,7 @@ authors:
 version: v1.0
 date-released: 2026-12-30
 license: MIT
+doi: 10.5281/zenodo.25794928
 repository-code: "https://github.com/marcosgo-research/compression-memorized-test-answers"
 preferred-citation:
   type: article

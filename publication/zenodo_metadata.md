@@ -1,5 +1,7 @@
 # Zenodo metadata
 
+Published on 30 December 2026. DOI for all versions: `10.5281/zenodo.25794928`. Version v1.0: `10.5281/zenodo.25794929`.
+
 The DOI comes from the GitHub release `v1.0` through the Zenodo integration. Zenodo reads `.zenodo.json`; check these fields on the record.
 
 - **Resource type:** Dataset (the repository: paper, code, scores and results)
